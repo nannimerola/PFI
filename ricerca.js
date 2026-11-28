@@ -151,6 +151,9 @@ async function geocodeAddress(site, region) {
 }
 
 function locateSite(site, region) {
+  if (Array.isArray(site.coords) && site.coords.length === 2 && site.coords.every(Number.isFinite)) {
+    return site.coords;
+  }
   const key = [region, norm(site.name), norm(site.street || "")].join("|");
   if (!addressQueries.has(key)) {
     const point = new Promise(resolve => {
@@ -224,7 +227,8 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
       const label=site.kind==="course"?"Sede PFI 2026/27":site.kind==="institution"?"Sede istituzionale · sede del corso da confermare":"Centro del comune indicato per il PFI";
       const address=[site.street,site.name].filter(Boolean).join(", ");
       const source=site.source?.startsWith("https://")?"<br><a class='small' href='"+esc(site.source).replace(/'/g,"&#39;")+"' target='_blank' rel='noopener noreferrer'>Fonte della sede</a>":"";
-      return "<td>"+Math.round(x.distance)+" km<br><span class='small'>"+esc(address)+"<br>"+esc(label)+"</span>"+source+"</td>";
+      const map=site.mapSource?.startsWith("https://")?" · <a class='small' href='"+esc(site.mapSource).replace(/'/g,"&#39;")+"' target='_blank' rel='noopener noreferrer'>Mappa</a>":"";
+      return "<td>"+Math.round(x.distance)+" km<br><span class='small'>"+esc(address)+"<br>"+esc(label)+"</span>"+source+map+"</td>";
     }return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
  async function search(){
  $("#results").innerHTML='<div class="empty">Ricerca in corso…</div>';$("#resultSummary").textContent="";$("#duplicateNote").innerHTML="";$("#duplicateNote").classList.add("hidden");

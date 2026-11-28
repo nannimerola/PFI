@@ -3,19 +3,34 @@
     "name": "Roma",
     "street": "Via Cracovia 50",
     "source": "https://web.uniroma2.it/it/contenuto/contatti_e_pec",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.8525777,
+      12.6294052
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/1013221807"
   },
   "universitadeglistudidifoggia-puglia": {
     "name": "Foggia",
-    "street": "Via Arpi 155",
-    "source": "https://www.unifg.it/sites/default/files/2026-02/60-36-30-cfu-ammissione-2026--faq.pdf",
-    "kind": "institution"
+    "street": "Via Antonio Gramsci 89/91",
+    "source": "https://www.unifg.it/it/ateneo/organizzazione/urp-ufficio-relazioni-con-il-pubblico",
+    "kind": "institution",
+    "coords": [
+      41.4499069,
+      15.5664685
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4151"
   },
   "conservatoriodimusicadifoggia-puglia": {
     "name": "Foggia",
     "street": "Piazza Vincenzo Nigri 13",
     "source": "https://www.conservatoriofoggia.it/contatti/",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.46526,
+      15.54511
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4150"
   },
   "accademiadibelleartidicatanzaro-calabria": {
     "name": "Catanzaro",
@@ -27,67 +42,122 @@
     "name": "Napoli",
     "street": "Corso Umberto I 40",
     "source": "https://www.scuolasus.unina.it/contatti/",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      40.84556,
+      14.25772
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/184008159"
   },
   "universitadeglistudisuororsolabenincasanapoli-campania": {
     "name": "Napoli",
     "street": "Corso Vittorio Emanuele 292",
     "source": "https://www.unisob.na.it/recapiti.htm?vr=1",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      40.83977,
+      14.24243
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4212"
   },
   "universitadeglistudidelsanniodibenevento-campania": {
     "name": "Benevento",
     "street": "Piazza Guerrazzi",
     "source": "https://www.unisannio.it/sites/default/files/ateneo/documenti/PIAO%202025%20-%202027.pdf",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.1302837,
+      14.7794916
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4078"
   },
   "universitadeglistudiditeramo-abruzzo": {
     "name": "Teramo",
     "street": "Via Renato Balzarini 1",
     "source": "https://www.unite.it/UniTE/Engine/RAServePG.php/P/26251UTE0404",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      42.6702094,
+      13.7014908
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4356"
   },
   "universitadeglistudidiperugia-umbria": {
     "name": "Perugia",
     "street": "Piazza dell’Università 1",
     "source": "https://www.unipg.it/files/pagine/502/all.-sub-lett.-a---piao-2026-2028_def.pdf",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      43.1164268,
+      12.3868984
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4236"
   },
   "linkcampusuniversity-lazio": {
     "name": "Roma",
     "street": "Via del Casale di San Pio V 44",
     "source": "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-30cfu-ex-art13-aa26-27",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.8924813,
+      12.4323052
+    ],
+    "mapSource": "https://www.turismoroma.it/it/node/31722"
   },
   "universitadeglistudidisalerno-campania": {
     "name": "Fisciano",
     "street": "Via Giovanni Paolo II 132",
     "source": "https://www.placement.unisa.it/",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      40.77194,
+      14.7907
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/588793407"
   },
   "almamaterstudiorumuniversitadibologna-emiliaromagna": {
     "name": "Bologna",
     "street": "Via Zamboni 33",
     "source": "https://www.unibo.it/it/ateneo/organizzazione-e-sedi/organi/rettore",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      44.49661,
+      11.3526
+    ],
+    "mapSource": "https://mapcarta.com/36025310"
   },
   "universitadeglistudidimilano-lombardia": {
     "name": "Milano",
     "street": "Via Festa del Perdono 7",
     "source": "https://studistorici.unimi.it/it/dipartimento/sedi-e-spazi/dove-siamo/mappa-dei-settori-di-festa-del-perdono",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      45.46016,
+      9.19451
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/211713905"
   },
   "universitadeglistudiditorino-piemonte": {
     "name": "Torino",
     "street": "Via Verdi 8",
     "source": "https://www.unito.it/ateneo/organizzazione-strutture-e-sedi/sedi/palazzo-del-rettorato",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      45.069428,
+      7.6889006
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/5783"
   },
   "universitadeglistudidipadova-veneto": {
     "name": "Padova",
     "street": "Via VIII Febbraio 2",
     "source": "https://biblio.unipd.it/biblioteche",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      45.4067959,
+      11.8775429
+    ],
+    "mapSource": "https://inclusivemobility.eu/countries/it/heis/4221"
   },
   "universitadeglistudidipisa-toscana": {
     "name": "Pisa",
@@ -99,31 +169,56 @@
     "name": "Pavia",
     "street": "Corso Strada Nuova 65",
     "source": "https://cla.unipv.it/?page_id=49513",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      45.18687,
+      9.15684
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/579806935"
   },
   "universitadeglistudidiromalasapienza-lazio": {
     "name": "Roma",
     "street": "Piazzale Aldo Moro 5",
     "source": "https://polomuseale.web.uniroma1.it/it/contatti",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.90307,
+      12.51506
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/24240718"
   },
   "universitadeglistudidiromatre-lazio": {
     "name": "Roma",
     "street": "Via Ostiense 133",
     "source": "https://www.uniroma3.it/ateneo/utilizzo-degli-spazi-universitari/",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      41.86471,
+      12.48011
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/1422836179"
   },
   "universitadeglistudidipalermo-sicilia": {
     "name": "Palermo",
     "street": "Piazza Marina 61",
     "source": "https://www.unipa.it/amministrazione/areatecnicaepatrimonioimmobiliare/.content/documenti/patrimonio-immobiliare_6.2.2024.pdf",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      38.11761,
+      13.37003
+    ],
+    "mapSource": "https://mapcarta.com/33097802"
   },
   "universitadeglistudidigenova-liguria": {
     "name": "Genova",
     "street": "Via Balbi 5",
     "source": "https://fosca.unige.it/Palazzo%20dell%27Universit%C3%A0",
-    "kind": "institution"
+    "kind": "institution",
+    "coords": [
+      44.41405,
+      8.92773
+    ],
+    "mapSource": "https://www.openstreetmap.org/way/41725189"
   },
   "universitadellacalabria-calabria": {
     "name": "Rende",
