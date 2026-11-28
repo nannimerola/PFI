@@ -1,6 +1,7 @@
 "use strict";
 
 let PFI_DETAILS = {};
+let PFI_ADDRESSES = {};
 const searchButton = document.querySelector("#searchBtn");
 const exportButton = document.querySelector("#exportBtn");
 const dataStatus = document.querySelector("#dataStatus");
@@ -16,6 +17,7 @@ async function readJson(path) {
 
 async function loadSearch() {
   const details = readJson("dati/istituzioni.json").catch(() => null);
+  const addresses = readJson("dati/indirizzi.json").catch(() => ({}));
   try {
     const data = await readJson("dati/posti.json");
     if (data.versione !== 1 || !Array.isArray(data.righe) || !data.righe.length) {
@@ -34,6 +36,7 @@ async function loadSearch() {
       return [code, title, name, data.regioni[regionId], seats, role, page, profile, matches ? center : null];
     });
     PFI_DETAILS = await details || {};
+    PFI_ADDRESSES = await addresses;
     avviaRicerca(rows);
     searchButton.disabled = false;
     exportButton.disabled = false;
@@ -98,18 +101,73 @@ const cityCoords=Object.fromEntries(Object.entries(city).map(([name,coords])=>[n
 function localitaDellaRiga(row) {
   const profile = PFI_DETAILS[row.detailId];
   const currentSites = (profile?.sediCorsi || []).filter(site => site.anno === "2026/27");
-  if (currentSites.length) {
-    return [...new Set(currentSites.flatMap(site => site.sedi).map(address =>
-      address.split(" — ")[0].replace(/\s*\([A-Z]{2}\)\s*$/, "").trim()
-    ).filter(Boolean))].map(name => ({ name, official: true }));
-  }
-  if (profile?.tipologia?.toLowerCase().includes("telematica")) return [];
-  const institution = norm(row.universita);
-  const candidates = (capitalsByRegion[row.regione] || []).filter(name =>
-    cityCoords[norm(name)] && institution.includes(norm(name))
+  const courseSites = currentSites.flatMap(site => site.sedi.map(address => {
+    const [city, street] = address.split(/\s+[—–-]\s+/, 2);
+    return { name: city.replace(/\s*\([A-Z]{2}\)\s*$/, "").trim(),
+      street: street?.replace(/,\s*terzo piano$/i, "").trim() || "", source: site.fonte,
+      kind: street ? "course" : "town" };
+  })).filter(site => site.name);
+  const known = PFI_ADDRESSES[row.detailId];
+  if (!courseSites.length) return known ? [known] : [];
+  return courseSites.map(site =>
+    site.kind === "town" && known && norm(site.name) === norm(known.name) ? known : site
   );
-  // With multiple cities in the institution's name, the venue is ambiguous.
-  return candidates.length === 1 ? [{ name: candidates[0], official: false }] : [];
+}
+
+const addressQueries = new Map();
+const addressQueue = [];
+let activeAddressQueries = 0;
+function runAddressQueue() {
+  while (activeAddressQueries < 4 && addressQueue.length) {
+    const next = addressQueue.shift();
+    activeAddressQueries++;
+    next().finally(() => { activeAddressQueries--; runAddressQueue(); });
+  }
+}
+
+function matchesStreet(result, requested) {
+  const split = requested.match(/^(.*?)(?:\s+(\d+[a-z]?(?:\/\d+[a-z]?)?))?$/i);
+  const street = norm(split[1].replace(/\bVIII\b/gi, "8"));
+  const resultStreet = norm((result.street || result.name || "").replace(/\bVIII\b/gi, "8"));
+  if (street !== resultStreet) return false;
+  if (!split[2]) return true;
+  const number = norm(result.housenumber || "");
+  return number === norm(split[2]) || split[2].split("/").some(part => norm(part) === number);
+}
+
+async function geocodeAddress(site, region) {
+  const params = new URLSearchParams({ q: site.street + ", " + site.name + ", Italia", countrycode: "IT", limit: "6" });
+  try {
+    const response = await fetch("https://photon.komoot.io/api/?" + params, { signal: AbortSignal.timeout(3500) });
+    if (!response.ok) return null;
+    const { features } = await response.json();
+    const match = features?.find(({ properties: p }) => p &&
+      norm(p.countrycode || "") === "it" &&
+      [p.city, p.locality, p.district].some(place => norm(place || "") === norm(site.name)) &&
+      norm(p.state || "") === norm(region) && matchesStreet(p, site.street));
+    const [lon, lat] = match?.geometry?.coordinates || [];
+    return Number.isFinite(lat) && Number.isFinite(lon) ? [lat, lon] : null;
+  } catch { return null; }
+}
+
+function locateSite(site, region) {
+  const key = [region, norm(site.name), norm(site.street || "")].join("|");
+  if (!addressQueries.has(key)) {
+    const point = new Promise(resolve => {
+      addressQueue.push(async () => {
+        let coords = null;
+        try {
+          coords = site.street ? await geocodeAddress(site, region)
+            : cityCoords[norm(site.name)] || await geocode(site.name, region, true);
+        } catch { /* The address remains ungeocoded. */ }
+        resolve(coords);
+      });
+      runAddressQueue();
+    });
+    addressQueries.set(key, point);
+    point.then(coords => { if (!coords) addressQueries.delete(key); });
+  }
+  return addressQueries.get(key);
 }
 
 function distance(a, b) {
@@ -121,30 +179,22 @@ function distance(a, b) {
 }
 
 async function filterByDistance(rows, origin, radius) {
-  const coordinates = new Map();
-  function locate(site, region) {
-    const key = norm(site.name) + "|" + region;
-    if (!coordinates.has(key)) {
-      coordinates.set(key, cityCoords[norm(site.name)] || geocode(site.name, region, true));
-    }
-    return coordinates.get(key);
-  }
   const ranked = await Promise.all(rows.map(async row => {
     const sites = await Promise.all(localitaDellaRiga(row).map(async site => {
-      const point = await locate(site, row.regione);
+      const point = await locateSite(site, row.regione);
       return point ? { ...site, km: distance(origin, point) } : null;
     }));
     const nearest = sites.filter(Boolean).sort((a, b) => a.km - b.km)[0];
-    return nearest ? { ...row, distance: nearest.km, distanceCity: nearest.name, officialSite: nearest.official } : null;
+    return nearest ? { ...row, distance: nearest.km, distanceSite: nearest } : null;
   }));
   const matched = ranked.filter(Boolean);
   const within = matched.filter(row => row.distance <= radius).sort((a, b) =>
-    a.distance - b.distance || Number(b.officialSite) - Number(a.officialSite)
+    a.distance - b.distance || Number(b.distanceSite.kind === "course") - Number(a.distanceSite.kind === "course")
   );
   const closest = new Map();
   const selected = within.filter(row => {
     const key = row.cdc + "|" + norm(row.universita);
-    const place = row.regione + "|" + norm(row.distanceCity);
+    const place = row.regione + "|" + norm(row.distanceSite.name + (row.distanceSite.street || ""));
     if (!closest.has(key)) closest.set(key, place);
     // Preserve separate lines in the decree for the same closest venue.
     return closest.get(key) === place;
@@ -168,7 +218,14 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
         return "<td>"+(seats==null?"<span class='small'>Quota non indicata</span>":"<strong>"+esc(seats)+"</strong><br><span class='small'>Totale condiviso del centro. Quota individuale non indicata.</span>")+"</td>";
       }
       return "<td>"+esc(x.posti)+(x.repeatInfo?"*":"")+(x.center?.aggregates?"<br><span class='small'>Totale del centro, condiviso con le istituzioni aggregate.</span>":"")+"</td>";
-    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza")return "<td>"+(x.distance==null?"-":Math.round(x.distance)+" km<br><span class='small'>"+esc(x.distanceCity)+(x.officialSite?"":" · dal nome dell’istituzione")+"</span>")+"</td>";return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
+    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza"){
+      const site=x.distanceSite;
+      if(!site)return "<td>–</td>";
+      const label=site.kind==="course"?"Sede PFI 2026/27":site.kind==="institution"?"Sede istituzionale · sede del corso da confermare":"Centro del comune indicato per il PFI";
+      const address=[site.street,site.name].filter(Boolean).join(", ");
+      const source=site.source?.startsWith("https://")?"<br><a class='small' href='"+esc(site.source).replace(/'/g,"&#39;")+"' target='_blank' rel='noopener noreferrer'>Fonte della sede</a>":"";
+      return "<td>"+Math.round(x.distance)+" km<br><span class='small'>"+esc(address)+"<br>"+esc(label)+"</span>"+source+"</td>";
+    }return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
  async function search(){
  $("#results").innerHTML='<div class="empty">Ricerca in corso…</div>';$("#resultSummary").textContent="";$("#duplicateNote").innerHTML="";$("#duplicateNote").classList.add("hidden");
  let cdc=$("#cdc").value.trim().toUpperCase().replace(/-FI$/,""),selection=$("#university").value,selectedUni=null;try{selectedUni=selection?JSON.parse(selection):null}catch{}let uni=selectedUni?.[0]||"",uniReg=selectedUni?.[1]||"",reg=mode==="cdc"?$("#region").value:$("#uniRegion").value;
@@ -183,8 +240,8 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
  if(!o)throw Error("Coordinate non trovate per il capoluogo selezionato.");
  const {selected, unlocated}=await filterByDistance(arr,o,radius);
  arr=selected;
- $("#searchStatus").textContent="Distanza indicativa in linea d’aria dal centro della località. Per ogni istituzione e CDC è mostrata la località più vicina nel raggio."+
-   (unlocated?" "+unlocated+" righe senza una località utilizzabile sono escluse.":"");
+ $("#searchStatus").textContent="Distanza indicativa in linea d’aria dal centro del comune di partenza. Per ogni istituzione e CDC è mostrata la sede più vicina nel raggio."+
+   (unlocated?" "+unlocated+" righe senza un indirizzo o una località geocodificabile sono escluse.":"");
  }catch(e){arr=[];const localFile=location.protocol==="file:";$("#searchStatus").textContent="Ricerca per distanza non riuscita: "+(e.message==="Failed to fetch"?(localFile?"il browser potrebbe bloccare il geolocalizzatore perché il programma è aperto come file locale. Prova la versione online HTTPS o verifica la connessione.":"geolocalizzatore non raggiungibile. Verifica la connessione e riprova."):e.message);render(arr,"Nessuna istituzione universitaria trovata.");return}
  }
  render(arr);

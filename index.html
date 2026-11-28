@@ -11,7 +11,7 @@
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Le istituzioni sono raggruppate per regione; le sedi della stessa università in regioni diverse compaiono separatamente.</p></div><div><label for="uniRegion">Regione (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
 <div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
 <section class="card"><h2 id="resultTitle">Risultati</h2><div id="resultSummary" class="summary"></div><div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
-<section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Si usa la località del corso 2026/27, se disponibile. Per le altre istituzioni si può usare una città riconoscibile nel nome, se appartiene alla regione della riga. A parità di istituzione e CDC, il filtro mostra le righe della località più vicina.</p></details></section>
+<section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Si usa l’indirizzo PFI del 2026/27, quando disponibile. Negli altri casi il risultato indica se è stata usata una sede istituzionale documentata o il centro del comune segnalato per il PFI. I punti si ricavano con Photon e dati © OpenStreetMap contributors. A parità di istituzione e CDC, il filtro mostra le righe della sede più vicina.</p></details></section>
 </main>
 <style>
 .pfiInstitution{font:inherit;color:#075985;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
@@ -31,5 +31,5 @@
 </dialog>
 
 
-<script src="ricerca.js?v=3" defer></script>
+<script src="ricerca.js?v=4" defer></script>
 </body></html>

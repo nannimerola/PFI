@@ -22,6 +22,10 @@ Una voce di orario:
 
 Utilizza `null` per un dato singolo non verificato ed elenchi vuoti per sedi o calendari senza fonti. L’anno 2025/26 viene mostrato come ciclo precedente. Verifica sempre se un orario vale per una determinata CDC o sede e specifica la limitazione nella nota.
 
+## Aggiornare gli indirizzi usati dal filtro per distanza
+
+Gli indirizzi PFI del 2026/27 si aggiornano in `sediCorsi` dentro `dati/istituzioni.json`. Il formato usato dal filtro è `Comune — Via e civico` e il campo `fonte` contiene la pagina ufficiale. Per un indirizzo istituzionale generico, aggiorna `dati/indirizzi.json` usando la stessa chiave della scheda istituzione–regione. Compila `name` (comune), `street` (via e civico), `source` (fonte ufficiale) e `kind` (`institution`). Verifica il risultato sul sito. Un indirizzo istituzionale viene etichettato come tale e la sede delle lezioni va confermata dal bando.
+
 ## Nuovi posti o nuovo ciclo
 
 Riestrai i posti dal nuovo Allegato A e confronta CDC, numero dei posti, regione e pagina con il PDF prima di sostituire `dati/posti.json`. Mantieni i legami alle schede e rivedi gli avvisi di possibile doppia occorrenza. Pubblica la nuova versione dopo aver controllato un campione di risultati.
