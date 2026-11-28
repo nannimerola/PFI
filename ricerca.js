@@ -253,7 +253,15 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
         return "<td>"+(seats==null?"<span class='small'>Quota non indicata</span>":"<strong>"+esc(seats)+"</strong><br><span class='small'>Totale condiviso del centro. Quota individuale non indicata.</span>")+"</td>";
       }
       return "<td>"+esc(x.posti)+(x.repeatInfo?"*":"")+(x.center?.aggregates?"<br><span class='small'>Totale del centro, condiviso con le istituzioni aggregate.</span>":"")+"</td>";
-    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza"){
+    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita"){
+      const profile = PFI_DETAILS[x.detailId];
+      const type = profile?.tipologia;
+      const label = type === "Università telematica non statale" ? "Telematica" :
+        type === "Università statale" ? "Statale" :
+        type === "Università non statale riconosciuta" ? "Non statale riconosciuta" : type;
+      return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+
+        esc(x.universita)+"</button>"+(label?" <span class='badge institution-type'>"+esc(label)+"</span>":"")+"</td>";
+    }if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza"){
       const site=x.distanceSite;
       if(!site)return "<td>–</td>";
       const label=site.kind==="course"?"Sede PFI 2026/27":site.kind==="institution"?"Sede istituzionale · sede del corso da confermare":"Centro del comune indicato per il PFI";
