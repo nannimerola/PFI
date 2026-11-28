@@ -1,0 +1,192 @@
+"use strict";
+
+let PFI_DETAILS = {};
+const searchButton = document.querySelector("#searchBtn");
+const exportButton = document.querySelector("#exportBtn");
+const dataStatus = document.querySelector("#dataStatus");
+searchButton.disabled = true;
+exportButton.disabled = true;
+dataStatus.textContent = "Caricamento dei dati…";
+
+async function readJson(path) {
+  const response = await fetch(path, { cache: "no-cache" });
+  if (!response.ok) throw new Error("Dati indisponibili");
+  return response.json();
+}
+
+async function loadSearch() {
+  const details = readJson("dati/istituzioni.json").catch(() => null);
+  try {
+    const data = await readJson("dati/posti.json");
+    if (data.versione !== 1 || !Array.isArray(data.righe) || !data.righe.length) {
+      throw new Error("Formato dati non valido");
+    }
+    const rows = data.righe.map(([courseId, institutionId, regionId, seats, role, page]) => {
+      const [code, title] = data.corsi[courseId];
+      const [name, profile] = data.istituzioni[institutionId];
+      return [code, title, name, data.regioni[regionId], seats, role, page, profile];
+    });
+    PFI_DETAILS = await details || {};
+    avviaRicerca(rows);
+    searchButton.disabled = false;
+    exportButton.disabled = false;
+    if (!Object.keys(PFI_DETAILS).length) dataStatus.append(" Schede delle istituzioni temporaneamente indisponibili.");
+  } catch {
+    dataStatus.textContent = "Impossibile caricare i dati. Ricarica la pagina per riprovare.";
+    document.querySelector("#results").textContent = "Dati temporaneamente indisponibili.";
+  }
+}
+
+loadSearch();
+
+function avviaRicerca(DATA) {
+
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let rows=DATA.map(a=>({cdc:a[0],descrizione:a[1],universita:a[2],regione:a[3],posti:a[4],tipo:a[5],pagina:a[6],detailId:a[7]})),mode="cdc";
+const regions=[...new Set(rows.map(x=>x.regione).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function incomplete(s){return /(?:\bdi|\bdel|\bdella|\bdegli|\bof|^universita degli studi$|^universita degli studi di$|^universita per stranieri di$|^conservatorio di musica di$|^accademia di belle arti di)$/i.test((s||"").toLowerCase().trim())}
+function quality(row){return incomplete(row.universita)}
+const repeatGroups=[
+{cdc:"B015",institution:"Università Telematica E-CAMPUS",region:"Campania",pages:[134],seats:[5,10]},
+{cdc:"B015",institution:"Università Telematica E-CAMPUS",region:"Lazio",pages:[247,248],seats:[10,2]},
+{cdc:"AI55",institution:"Conservatorio di Musica D’Alessandria",region:"Piemonte",pages:[355],seats:[10,10]},
+{cdc:"A009",institution:"Università Telematica E-CAMPUS",region:"Piemonte",pages:[374,375],seats:[7,5]},
+{cdc:"B015",institution:"Università Telematica E-CAMPUS",region:"Piemonte",pages:[386],seats:[10,20]},
+{cdc:"A054",institution:"Università Telematica E-CAMPUS",region:"Sicilia",pages:[488],seats:[8,6]},
+...["A001","A011","A012","A013","A023"].map(cdc=>({cdc,institution:"Università degli Studi di Roma UnitelmaSapienza",region:"Lazio",pages:[226,227],seats:[10,10]}))
+];
+for(const group of repeatGroups){group.id=group.cdc+"|"+norm(group.institution)+"|"+norm(group.region);for(const row of rows){if(row.cdc===group.cdc&&norm(row.universita)===norm(group.institution)&&row.regione===group.region&&group.pages.includes(row.pagina)&&row.tipo!==2&&group.seats.includes(row.posti))row.repeatInfo=group}}
+ function isInstitutionName(name){const s=(name||"").trim();if(!s||/^(?:[A-Z]{1,3}\d{2,3})(?:-FI)?\b/.test(s)||/^\([^)]*\)$/.test(s))return false;return /^(?:universit[aà]|politecnico|conservatorio|accademia|istituto\b|scuola superiore|libera universit[aà]|link campus|e-campus|ecampus)/i.test(s)}
+ const institutionRows=rows.filter(x=>x.tipo!==2&&isInstitutionName(x.universita));
+ function options(){const cd=[...new Set(rows.map(x=>x.cdc))].sort(),pairs=[...new Map(institutionRows.map(x=>[norm(x.universita)+"|"+norm(x.regione),{name:x.universita,region:x.regione}])).values()].sort((a,b)=>a.region.localeCompare(b.region,"it")||a.name.localeCompare(b.name,"it"));$("#cdcList").innerHTML=cd.map(x=>'<option value="'+x+'">').join("");const sel=$("#university");sel.innerHTML='<option value="">Tutte le istituzioni</option>';for(const r of regions){const items=pairs.filter(x=>x.region===r);if(!items.length)continue;const group=document.createElement("optgroup");group.label=r;for(const item of items){const option=document.createElement("option");option.value=JSON.stringify([item.name,item.region]);option.textContent=item.name+" — "+item.region;group.appendChild(option)}sel.appendChild(group)}for(const id of ["region","uniRegion"]){const old=$("#"+id).value;$("#"+id).innerHTML='<option value="">Tutte le regioni</option>'+regions.map(r=>'<option>'+r+'</option>').join("");$("#"+id).value=old}}
+ const insts=new Set(institutionRows.map(x=>norm(x.universita)+"|"+norm(x.regione))),cdcs=new Set(rows.map(x=>x.cdc));
+ $("#dataStatus").textContent=rows.length.toLocaleString("it-IT")+" righe del database · "+cdcs.size+" CDC · "+insts.size+" coppie istituzione-regione. Gli asterischi rimandano alle note sulle righe da verificare.";
+const capitalsByRegion={
+"Abruzzo":["Chieti","L'Aquila","Pescara","Teramo"],
+"Basilicata":["Matera","Potenza"],
+"Calabria":["Catanzaro","Cosenza","Crotone","Reggio Calabria","Vibo Valentia"],
+"Campania":["Avellino","Benevento","Caserta","Napoli","Salerno"],
+"Emilia-Romagna":["Bologna","Cesena","Ferrara","Forlì","Modena","Parma","Piacenza","Ravenna","Reggio Emilia","Rimini"],
+"Friuli-Venezia Giulia":["Gorizia","Pordenone","Trieste","Udine"],
+"Lazio":["Frosinone","Latina","Rieti","Roma","Viterbo"],
+"Liguria":["Genova","Imperia","La Spezia","Savona"],
+"Lombardia":["Bergamo","Brescia","Como","Cremona","Lecco","Lodi","Mantova","Milano","Monza","Pavia","Sondrio","Varese"],
+"Marche":["Ancona","Ascoli Piceno","Fermo","Macerata","Pesaro","Urbino"],
+"Molise":["Campobasso","Isernia"],
+"Piemonte":["Alessandria","Asti","Biella","Cuneo","Novara","Torino","Verbania","Vercelli"],
+"Puglia":["Andria","Bari","Barletta","Brindisi","Foggia","Lecce","Taranto","Trani"],
+"Sardegna":["Cagliari","Carbonia","Iglesias","Lanusei","Nuoro","Olbia","Oristano","Sanluri","Sassari","Tempio Pausania","Tortolì","Villacidro"],
+"Sicilia":["Agrigento","Caltanissetta","Catania","Enna","Messina","Palermo","Ragusa","Siracusa","Trapani"],
+"Trentino-Alto Adige":["Bolzano","Trento"],
+"Toscana":["Arezzo","Carrara","Firenze","Grosseto","Livorno","Lucca","Massa","Pisa","Pistoia","Prato","Siena"],
+"Umbria":["Perugia","Terni"],
+"Valle d'Aosta":["Aosta"],
+"Veneto":["Belluno","Padova","Rovigo","Treviso","Venezia","Verona","Vicenza"]
+};
+function populateOrigins(){const select=document.querySelector("#origin");for(const [region,cities] of Object.entries(capitalsByRegion)){const group=document.createElement("optgroup");group.label=region;for(const city of cities){const option=document.createElement("option");option.value=city+"|"+region;option.textContent=city;group.appendChild(option)}select.appendChild(group)}}
+const city={"colleferro":[41.728,13.004],"roma":[41.9028,12.4964],"l'aquila":[42.3498,13.3995],"aquila":[42.3498,13.3995],"teramo":[42.6612,13.699],"pescara":[42.4618,14.2161],"bologna":[44.4949,11.3426],"ferrara":[44.8381,11.6198],"modena":[44.6471,10.9252],"parma":[44.8015,10.3279],"trieste":[45.6495,13.7768],"udine":[46.0712,13.2346],"milano":[45.4642,9.19],"camerino":[43.1388,13.0689],"torino":[45.0703,7.6869],"bari":[41.1171,16.8719],"foggia":[41.4621,15.5444],"lecce":[40.3515,18.175],"cagliari":[39.2238,9.1217],"sassari":[40.7259,8.5557],"catania":[37.5079,15.083],"messina":[38.1938,15.554],"palermo":[38.1157,13.3615],"firenze":[43.7696,11.2558],"siena":[43.3188,11.3308],"pisa":[43.7228,10.4017],"perugia":[43.1107,12.3908],"venezia":[45.4408,12.3155],"padova":[45.4064,11.8768],"napoli":[40.8518,14.2681],"salerno":[40.6824,14.7681],"cosenza":[39.2983,16.253],"reggio calabria":[38.1113,15.6473],"catanzaro":[38.9098,16.5877],"vibo valentia":[38.6762,16.1009],"roma":[41.9028,12.4964],"bergamo":[45.6983,9.6773],"brescia":[45.5416,10.2118],"pavia":[45.1847,9.1582],"como":[45.8081,9.0852],"verona":[45.4384,10.9916],"vicenza":[45.5455,11.5354],"trento":[46.0748,11.1217],"aosta":[45.7375,7.3201]};
+const cityCoords=Object.fromEntries(Object.entries(city).map(([name,coords])=>[norm(name),coords]));
+const cityNames=Object.keys(city).sort((a,b)=>b.length-a.length);
+function coordUni(x){let n=norm(x.universita);if(n.includes("linkcampus")||n.includes("unicamillus"))return city.roma;for(const c of cityNames)if(n.includes(norm(c)))return city[c];return null}
+async function geocode(cityName,regionName){const params=new URLSearchParams({name:cityName+", "+regionName,countryCode:"IT",count:"10",language:"it",format:"json"});try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?"+params);if(r.ok){const j=await r.json(),results=(j.results||[]).filter(x=>x.country_code==="IT");const exact=results.find(x=>norm(x.admin1||"")===norm(regionName));const chosen=exact||results[0];if(chosen)return[+chosen.latitude,+chosen.longitude]}}catch(e){}try{const q=cityName+", "+regionName+", Italia",r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=3&country=Italia&q="+encodeURIComponent(q));if(!r.ok)return null;const a=await r.json();const best=a.find(x=>norm(x.display_name||"").includes(norm(regionName)))||a[0];return best?[+best.lat,+best.lon]:null}catch(e){return null}}
+function distance(a,b){const rad=n=>n*Math.PI/180,d1=rad(b[0]-a[0]),d2=rad(b[1]-a[1]),v=Math.sin(d1/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(d2/2)**2;return Math.round(12742*Math.asin(Math.sqrt(v)))}
+function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+ function render(arr,emptyMessage="Nessuna istituzione universitaria trovata con i criteri selezionati."){ $("#resultTitle").textContent=mode==="cdc"?"Università e posti per CDC":"CDC autorizzate per istituzione";const total=arr.filter(x=>x.tipo!==2&&!x.repeatInfo).reduce((s,x)=>s+(Number(x.posti)||0),0),alerts=[...new Map(arr.filter(x=>x.repeatInfo).map(x=>[x.repeatInfo.id,x.repeatInfo])).values()];$("#resultSummary").textContent=arr.length?arr.length.toLocaleString("it-IT")+" righe · "+total.toLocaleString("it-IT")+(alerts.length?" posti nelle righe senza avviso":" posti riportati"):"";$("#duplicateNote").innerHTML=alerts.length?"<strong>⚠ Nota sui posti:</strong> "+alerts.map(g=>"<span>"+esc(g.cdc)+" - "+esc(g.institution)+" ("+esc(g.region)+"): possibile doppia occorrenza nell’Allegato A ("+g.seats.join(" e ")+"; pagg. "+g.pages.join(" e ")+ "). Verificare il decreto.</span>").join("<br>")+"<br>Le righe con asterisco sono riportate separatamente e i relativi posti sono esclusi dal riepilogo.":"";$("#duplicateNote").classList.toggle("hidden",!alerts.length);if(!arr.length){$("#results").innerHTML='<div class="empty">'+esc(emptyMessage)+'</div>';return}
+ let cols=mode==="cdc"?["cdc","descrizione","universita","regione","posti","tipo","distanza","avviso","pagina"]:["universita","regione","cdc","descrizione","posti","tipo","avviso","pagina"];
+ let heads={cdc:"CDC",descrizione:"Denominazione",universita:"Università / istituzione",regione:"Regione",posti:"Posti",tipo:"Nel decreto",distanza:"Distanza",avviso:"Controllo",pagina:"Pagina"};
+ let html="<table><thead><tr>"+cols.map(c=>"<th>"+heads[c]+"</th>").join("")+"</tr></thead><tbody>";
+ for(const x of arr){html+="<tr>"+cols.map(c=>{if(c==="tipo")return "<td><span class='badge "+(x.tipo===1?"center":x.tipo===2?"aggregate":"")+"'>"+(x.tipo===1?"Centro capofila":x.tipo===2?"Sede aggregata":"Istituzione")+"</span></td>";if(c==="posti")return "<td>"+(x.tipo===2?"-":esc(x.posti)+(x.repeatInfo?"*":""))+"</td>";if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza")return "<td>"+(x.distance==null?"-":x.distance+" km")+"</td>";return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
+ async function search(){
+ $("#results").innerHTML='<div class="empty">Ricerca in corso…</div>';$("#resultSummary").textContent="";$("#duplicateNote").innerHTML="";$("#duplicateNote").classList.add("hidden");
+ let cdc=$("#cdc").value.trim().toUpperCase().replace(/-FI$/,""),selection=$("#university").value,selectedUni=null;try{selectedUni=selection?JSON.parse(selection):null}catch{}let uni=selectedUni?.[0]||"",uniReg=selectedUni?.[1]||"",reg=mode==="cdc"?$("#region").value:$("#uniRegion").value;
+ let arr=rows.filter(x=>(!reg||x.regione===reg)&&(mode==="cdc"?(!cdc||x.cdc===cdc):(!uni||(norm(x.universita)===norm(uni)&&x.regione===uniReg))));
+ let radius=Number($("#radius").value),originValue=$("#origin").value,parts=originValue?originValue.split("|"):[],origin=parts[0]||"",originRegion=parts[1]||"";
+ $("#searchStatus").textContent="";
+ if(mode==="cdc"&&radius&&origin){
+ $("#searchStatus").textContent="Cerco le coordinate di "+origin+" ("+originRegion+").";
+ try{
+ let o=cityCoords[norm(origin)];
+ if(!o)o=await geocode(origin,originRegion);
+ if(!o)throw Error("Coordinate non trovate per il capoluogo selezionato.");
+ let withCoords=0;
+ arr=arr.map(x=>{let a=coordUni(x);x.distance=a?distance(o,a):null;if(a)withCoords++;return x;}).filter(x=>x.distance!==null&&x.distance<=radius).sort((a,b)=>a.distance-b.distance);
+ $("#searchStatus").textContent="Distanze in linea d'aria. Coordinate disponibili per "+withCoords+" righe; le altre istituzioni non sono incluse nel filtro per raggio.";
+ }catch(e){arr=[];const localFile=location.protocol==="file:";$("#searchStatus").textContent="Ricerca per distanza non riuscita: "+(e.message==="Failed to fetch"?(localFile?"il browser potrebbe bloccare il geolocalizzatore perché il programma è aperto come file locale. Prova la versione online HTTPS o verifica la connessione.":"geolocalizzatore non raggiungibile. Verifica la connessione e riprova."):e.message);render(arr,"Nessuna istituzione universitaria trovata.");return}
+ }
+ render(arr);
+ }
+populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";$("#searchStatus").textContent="";render([])};
+$$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(q=>q.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;$("#cdcFilters").classList.toggle("hidden",mode!=="cdc");$("#uniFilters").classList.toggle("hidden",mode!=="uni");render([])});
+$("#exportBtn").onclick=()=>{const head=["cdc","descrizione","universita","regione","posti","tipo","pagine"];const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const csv=[head.join(","),...rows.map(x=>[x.cdc,x.descrizione,x.universita,x.regione,x.tipo===2?"":x.posti,x.tipo===1?"centro capofila":x.tipo===2?"sede aggregata":"istituzione",x.pagina].map(q).join(","))].join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="posti_autorizzati_PFI_IV_ciclo_2026_27.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+options();
+})();
+
+}
+
+(() => {
+  const dialog = document.querySelector("#pfiDetailsDialog");
+  const title = document.querySelector("#pfiDetailsTitle");
+  const body = document.querySelector("#pfiDetailsBody");
+  function element(tag, text, parent = body) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function link(text, url, parent = body) {
+    if (!url) return;
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return;
+    const anchor = element("a", text, parent);
+    anchor.href = parsed.href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
+  function academicYear(year) {
+    if (!year) return "Anno da verificare nella fonte";
+    if (year === "2026/27") return "A.A. 2026/27 · IV ciclo";
+    if (year === "2025/26") return "A.A. 2025/26 · ciclo precedente";
+    return "A.A. " + year + " · archivio";
+  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-pfi-id]");
+    if (!button) return;
+    const details = PFI_DETAILS[button.dataset.pfiId];
+    if (!details) return;
+    title.textContent = details.institution;
+    body.replaceChildren();
+    element("p", [details.region, details.tipologia].filter(Boolean).join(" · "));
+    const resources = element("ul", "");
+    if (details.sitoUfficiale) link("Sito ufficiale", details.sitoUfficiale, element("li", "", resources));
+    if (details.paginaPFI) {
+      const year = details.annoPaginaPFI ? " — " + academicYear(details.annoPaginaPFI) : "";
+      const label = new URL(details.paginaPFI).pathname.toLowerCase().endsWith(".pdf") ? "Documento ufficiale PFI (PDF)" : "Pagina dei percorsi PFI";
+      link(label + year, details.paginaPFI, element("li", "", resources));
+    }
+    if (details.fonteTipologia) link("Fonte della tipologia", details.fonteTipologia, element("li", "", resources));
+    if (details.sedeLegale) {
+      element("h3", "Sede legale");
+      element("p", details.sedeLegale);
+      link("Fonte della sede legale", details.fonteSedeLegale);
+    }
+    if (details.sediCorsi.length) {
+      element("h3", "Sedi dei corsi");
+      for (const locations of details.sediCorsi) {
+        element("p", academicYear(locations.anno) + " — " + locations.percorsi);
+        const list = element("ul", "");
+        for (const location of locations.sedi) element("li", location, list);
+        if (locations.nota) element("p", locations.nota);
+        link("Fonte delle sedi", locations.fonte, element("p", ""));
+      }
+    }
+    if (details.orariCalendari.length) {
+      element("h3", "Orari e calendari");
+      for (const calendar of details.orariCalendari) {
+        element("p", academicYear(calendar.anno) + " — " + calendar.nota);
+        link("Consulta il calendario o l’avviso", calendar.fonte, element("p", ""));
+      }
+    }
+    dialog.showModal();
+  });
+})();
