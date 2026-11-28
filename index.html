@@ -44,6 +44,12 @@
 <section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Si usa l’indirizzo PFI del 2026/27, quando disponibile. Negli altri casi il risultato indica se è stata usata una sede istituzionale documentata o il centro del comune segnalato per il PFI. Per le coordinate si usano le mappe indicate nelle schede o Photon su dati © OpenStreetMap contributors. A parità di istituzione e CDC, il filtro mostra le righe della sede più vicina.</p></details></section>
 </main>
 <style>
+.institutionResults{list-style:none;padding:0;margin:0}
+.institutionResults li+li{border-top:1px solid var(--line)}
+.pfiInstitutionChoice{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);border-radius:0;padding:12px 14px}
+.pfiInstitutionChoice:hover{background:#eef4fa}
+.pfiInstitutionChoice:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.backToInstitutions{margin:10px}
 .pfiInstitution{font:inherit;color:#075985;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 #pfiDetailsDialog{width:min(670px,calc(100% - 2rem));max-height:85dvh;overflow:auto;padding:1.25rem;border:1px solid #a8b9c6;border-radius:14px;color:#173047;background:#fff}
 #pfiDetailsDialog::backdrop{background:#14283caa}
@@ -61,5 +67,5 @@
 </dialog>
 
 
-<script src="ricerca.js?v=7" defer></script>
+<script src="ricerca.js?v=8" defer></script>
 </body></html>
