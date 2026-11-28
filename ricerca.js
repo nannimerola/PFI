@@ -21,10 +21,17 @@ async function loadSearch() {
     if (data.versione !== 1 || !Array.isArray(data.righe) || !data.righe.length) {
       throw new Error("Formato dati non valido");
     }
+    let center = null;
     const rows = data.righe.map(([courseId, institutionId, regionId, seats, role, page]) => {
       const [code, title] = data.corsi[courseId];
       const [name, profile] = data.istituzioni[institutionId];
-      return [code, title, name, data.regioni[regionId], seats, role, page, profile];
+      if (role !== 2) {
+        center = { courseId, regionId, page, name, seats, isLead: role === 1, aggregates: 0 };
+      }
+      // The export keeps each aggregate immediately after its authorizing row.
+      const matches = center && center.courseId === courseId && center.regionId === regionId && center.page === page;
+      if (role === 2 && matches) center.aggregates++;
+      return [code, title, name, data.regioni[regionId], seats, role, page, profile, matches ? center : null];
     });
     PFI_DETAILS = await details || {};
     avviaRicerca(rows);
@@ -42,7 +49,7 @@ loadSearch();
 function avviaRicerca(DATA) {
 
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let rows=DATA.map(a=>({cdc:a[0],descrizione:a[1],universita:a[2],regione:a[3],posti:a[4],tipo:a[5],pagina:a[6],detailId:a[7]})),mode="cdc";
+let rows=DATA.map(a=>({cdc:a[0],descrizione:a[1],universita:a[2],regione:a[3],posti:a[4],tipo:a[5],pagina:a[6],detailId:a[7],center:a[8]})),mode="cdc";
 const regions=[...new Set(rows.map(x=>x.regione).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
 function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function incomplete(s){return /(?:\bdi|\bdel|\bdella|\bdegli|\bof|^universita degli studi$|^universita degli studi di$|^universita per stranieri di$|^conservatorio di musica di$|^accademia di belle arti di)$/i.test((s||"").toLowerCase().trim())}
@@ -151,7 +158,17 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
  let cols=mode==="cdc"?["cdc","descrizione","universita","regione","posti","tipo","distanza","avviso","pagina"]:["universita","regione","cdc","descrizione","posti","tipo","avviso","pagina"];
  let heads={cdc:"CDC",descrizione:"Denominazione",universita:"Università / istituzione",regione:"Regione",posti:"Posti",tipo:"Nel decreto",distanza:"Distanza",avviso:"Controllo",pagina:"Pagina"};
  let html="<table><thead><tr>"+cols.map(c=>"<th>"+heads[c]+"</th>").join("")+"</tr></thead><tbody>";
- for(const x of arr){html+="<tr>"+cols.map(c=>{if(c==="tipo")return "<td><span class='badge "+(x.tipo===1?"center":x.tipo===2?"aggregate":"")+"'>"+(x.tipo===1?"Centro capofila":x.tipo===2?"Sede aggregata":"Istituzione")+"</span></td>";if(c==="posti")return "<td>"+(x.tipo===2?"-":esc(x.posti)+(x.repeatInfo?"*":""))+"</td>";if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza")return "<td>"+(x.distance==null?"-":Math.round(x.distance)+" km<br><span class='small'>"+esc(x.distanceCity)+(x.officialSite?"":" · dal nome dell’istituzione")+"</span>")+"</td>";return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
+ for(const x of arr){html+="<tr>"+cols.map(c=>{if(c==="tipo"){
+      const role=x.tipo===1?"Istituzione capofila":x.tipo===2?"Istituzione aggregata":"Istituzione";
+      const lead=x.tipo===2&&x.center?"<br><span class='small'>"+(x.center.isLead?"Capofila: ":"Riferimento nel decreto: ")+esc(x.center.name)+"</span>":"";
+      return "<td><span class='badge "+(x.tipo===1?"center":x.tipo===2?"aggregate":"")+"'>"+role+"</span>"+lead+"</td>";
+    }if(c==="posti"){
+      if(x.tipo===2){
+        const seats=x.center?.seats;
+        return "<td>"+(seats==null?"<span class='small'>Quota non indicata</span>":"<strong>"+esc(seats)+"</strong><br><span class='small'>Totale condiviso del centro. Quota individuale non indicata.</span>")+"</td>";
+      }
+      return "<td>"+esc(x.posti)+(x.repeatInfo?"*":"")+(x.center?.aggregates?"<br><span class='small'>Totale del centro, condiviso con le istituzioni aggregate.</span>":"")+"</td>";
+    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita")return "<td><button type='button' class='pfiInstitution' data-pfi-id='"+esc(x.detailId)+"'>"+esc(x.universita)+"</button></td>";if(c==="pagina")return "<td>"+x.pagina+"</td>";if(c==="distanza")return "<td>"+(x.distance==null?"-":Math.round(x.distance)+" km<br><span class='small'>"+esc(x.distanceCity)+(x.officialSite?"":" · dal nome dell’istituzione")+"</span>")+"</td>";return "<td>"+esc(x[c])+"</td>"}).join("")+"</tr>"}$("#results").innerHTML=html+"</tbody></table>"}
  async function search(){
  $("#results").innerHTML='<div class="empty">Ricerca in corso…</div>';$("#resultSummary").textContent="";$("#duplicateNote").innerHTML="";$("#duplicateNote").classList.add("hidden");
  let cdc=$("#cdc").value.trim().toUpperCase().replace(/-FI$/,""),selection=$("#university").value,selectedUni=null;try{selectedUni=selection?JSON.parse(selection):null}catch{}let uni=selectedUni?.[0]||"",uniReg=selectedUni?.[1]||"",reg=mode==="cdc"?$("#region").value:$("#uniRegion").value;

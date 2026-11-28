@@ -5,7 +5,7 @@
 </style></head><body>
 <header><h1>Posti autorizzati – Percorsi di formazione iniziale docenti</h1><p class="sub">PFI 30 e 60 CFU · IV ciclo 2026/27</p><p>Consulta i posti per classe di concorso, istituzione, regione e distanza.</p></header>
 <main class="wrap">
-<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><div class="actions"><button id="exportBtn" class="secondary">Esporta dati in CSV</button></div><p class="note">Per i centri capofila, il numero è assegnato al centro; le sedi aggregate sono mostrate senza duplicare il totale. L’indicazione del decreto va distinta dalla successiva ripartizione interna dell’ateneo.</p></section>
+<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><div class="actions"><button id="exportBtn" class="secondary">Esporta dati in CSV</button></div><p class="note">Il totale di un centro compare anche accanto alle istituzioni aggregate. Il riepilogo conta i posti una sola volta. Il decreto indica il totale del centro; per conoscere la ripartizione e la sede effettiva delle lezioni, consulta il bando.</p></section>
 <section class="card"><h2>Cerca</h2><div class="tabs"><button class="active" data-mode="cdc">Per classe di concorso</button><button data-mode="uni">Per università</button></div>
 <div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034"><datalist id="cdcList"></datalist></div><div><label for="region">Regione</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Le istituzioni sono raggruppate per regione; le sedi della stessa università in regioni diverse compaiono separatamente.</p></div><div><label for="uniRegion">Regione (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
@@ -31,5 +31,5 @@
 </dialog>
 
 
-<script src="ricerca.js?v=2" defer></script>
+<script src="ricerca.js?v=3" defer></script>
 </body></html>
