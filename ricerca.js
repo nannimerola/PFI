@@ -254,7 +254,7 @@ function esc(s){return String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
         return "<td>"+(seats==null?"<span class='small'>Quota non indicata</span>":"<strong>"+esc(seats)+"</strong><br><span class='small'>Totale condiviso del centro. Quota individuale non indicata.</span>")+"</td>";
       }
       return "<td>"+esc(x.posti)+(x.repeatInfo?"*":"")+(x.center?.aggregates?"<br><span class='small'>Totale del centro, condiviso con le istituzioni aggregate.</span>":"")+"</td>";
-    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"-")+"</td>";if(c==="universita"){
+    }if(c==="avviso")return "<td>"+(x.repeatInfo?"<span class='badge alert'>Possibile doppia occorrenza · "+(x.repeatInfo.pages.length===1?"p. ":"pagg. ")+x.repeatInfo.pages.join(", ")+"</span>":quality(x)?"<span class='badge alert'>Denominazione da verificare</span>":"OK")+"</td>";if(c==="universita"){
       const profile = PFI_DETAILS[x.detailId];
       const type = profile?.tipologia;
       const label = type === "Università telematica non statale" ? "Telematica" :
