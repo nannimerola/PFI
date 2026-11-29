@@ -176,10 +176,12 @@ function attachAggregates(rows) {
     if (row.tipo !== 2) {
       parent = row;
       row.partners = [];
+      row.partnerProfiles = new Map();
     } else if (parent && row.center && parent.cdc === row.cdc && parent.regione === row.regione &&
         parent.pagina === row.pagina && norm(parent.universita) === norm(row.center.name) &&
         !parent.partners.some(name => norm(name) === norm(row.universita))) {
       parent.partners.push(row.universita);
+      parent.partnerProfiles.set(row.universita, row.detailId);
     }
   }
   return rows.filter(row => row.tipo !== 2);
@@ -243,7 +245,13 @@ function renderPartners(row) {
   if (row.tipo !== 1 || !row.partners.length) return "";
   const state = includeAggregates ? " open" : "";
   const count = row.partners.length;
-  const names = row.partners.map(name => "<li>" + esc(name) + "</li>").join("");
+  const names = row.partners.map(name => {
+    const id = row.partnerProfiles.get(name);
+    return '<li><button type="button" class="pfiInstitution aggregateInstitution" data-pfi-id="' + esc(id || "") +
+      '" data-partner-name="' + esc(name) + '" data-capofila="' + esc(row.universita) +
+      '" data-cdc="' + esc(row.cdc) + '" data-region="' + esc(row.regione) +
+      '">' + esc(name) + '</button></li>';
+  }).join("");
   return "<details class='aggregateDetails'" + state + "><summary>" +
     "<span class='showAggregates'>Mostra aggregate</span><span class='hideAggregates'>Nascondi aggregate</span> (" +
     count + ")</summary><ul>" + names + "</ul></details>";
@@ -489,11 +497,24 @@ syncInstitutionFilter();
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-pfi-id]");
     if (!button) return;
-    const details = PFI_DETAILS[button.dataset.pfiId];
-    if (!details) return;
-    title.textContent = details.institution;
+    const { pfiId, partnerName, capofila, cdc, region } = button.dataset;
+    const details = Object.hasOwn(PFI_DETAILS, pfiId) ? PFI_DETAILS[pfiId] : null;
+    if (!details && !partnerName) return;
+    title.textContent = details?.institution || partnerName;
     body.replaceChildren();
-    element("p", [details.region, details.tipologia].filter(Boolean).join(" · "));
+    if (partnerName) {
+      const context = element("div", "");
+      context.className = "aggregateContext";
+      element("p", "Istituzione aggregata · " + cdc + " · Regione dei posti autorizzati: " + region, context);
+      element("strong", "Capofila: " + capofila, context);
+    }
+    if (!details) {
+      element("p", "Scheda dell’istituzione non disponibile nei dati attuali.");
+      dialog.showModal();
+      return;
+    }
+    const profileLabel = partnerName ? details.tipologia : [details.region, details.tipologia].filter(Boolean).join(" · ");
+    if (profileLabel) element("p", profileLabel);
     const resources = element("ul", "");
     if (details.sitoUfficiale) link("Sito ufficiale", details.sitoUfficiale, element("li", "", resources));
     if (details.paginaPFI) {
