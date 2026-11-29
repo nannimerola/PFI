@@ -1,0 +1,116 @@
+{
+  "versione": 1,
+  "annoAccademico": "2026/27",
+  "fonti": [
+    {
+      "istituzione": "Link Campus University",
+      "chiavi": [
+        "linkcampusuniversity",
+        "linkcampusuniversityv"
+      ],
+      "fonte": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
+      "percorsi": "60 CFU Allegato 1 e 30 CFU Allegato 2",
+      "sedi": {
+        "Abruzzo": [
+          {
+            "name": "Pescara",
+            "street": "Via Manzoni 29"
+          }
+        ],
+        "Basilicata": [
+          {
+            "name": "Matera",
+            "street": "Via Pasquale Vena 66"
+          }
+        ],
+        "Calabria": [
+          {
+            "name": "Nocera Terinese",
+            "street": "Via Dante Alighieri 13"
+          }
+        ],
+        "Campania": [
+          {
+            "name": "Napoli",
+            "street": "Via Cesare Battisti 15"
+          }
+        ],
+        "Lazio": [
+          {
+            "name": "Roma",
+            "street": "Via del Casale di San Pio V 44",
+            "coords": [
+              41.8924813,
+              12.4323052
+            ]
+          }
+        ],
+        "Liguria": [
+          {
+            "name": "Pietra Ligure",
+            "street": "Viale 25 Aprile 38"
+          }
+        ],
+        "Lombardia": [
+          {
+            "name": "Novedrate",
+            "street": "Via Europa Unita 18"
+          }
+        ],
+        "Marche": [
+          {
+            "name": "Macerata",
+            "street": "Viale Martiri della Libertà 59"
+          },
+          {
+            "name": "Fano",
+            "street": "Via Adolfo Apolloni 15"
+          }
+        ],
+        "Sicilia": [
+          {
+            "name": "Catania",
+            "street": "Via Martino Cilestri 106"
+          }
+        ],
+        "Toscana": [
+          {
+            "name": "Firenze",
+            "street": "Via San Gallo 103"
+          }
+        ],
+        "Umbria": [
+          {
+            "name": "Città di Castello",
+            "street": "Via Carlo Marx 20"
+          }
+        ]
+      },
+      "eccezioni": [
+        {
+          "regione": "Lazio",
+          "cdc": [
+            "A003",
+            "A004",
+            "A010"
+          ],
+          "sede": {
+            "name": "Roma",
+            "street": "Via Monza 21"
+          }
+        },
+        {
+          "regione": "Lazio",
+          "cdc": [
+            "B22",
+            "B022"
+          ],
+          "sede": {
+            "name": "Roma",
+            "street": "Via Crescenzio 17/A"
+          }
+        }
+      ]
+    }
+  ]
+}
