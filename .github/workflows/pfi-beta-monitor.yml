@@ -1,0 +1,30 @@
+name: Controllo fonti PFI beta
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7,19 * * *'
+      timezone: Europe/Rome
+permissions:
+  contents: read
+concurrency:
+  group: pfi-beta-monitor
+  cancel-in-progress: false
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .monitor-pfi
+          key: pfi-beta-fonti-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pfi-beta-fonti-v1-
+      - run: |
+          python3 beta/monitoraggio/controlla.py --state .monitor-pfi/stato.json --report risultati/rapporto.md
+          cat risultati/rapporto.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pfi-beta-novita-da-verificare
+          path: risultati/
+          retention-days: 14

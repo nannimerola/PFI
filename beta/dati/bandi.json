@@ -1,0 +1,40 @@
+{
+  "versione": 1,
+  "annoAccademico": "2026/27",
+  "aggiornatoIl": "2026-11-29",
+  "bandi": [
+    {
+      "istituzione": "linkcampusuniversity",
+      "regioni": [
+        "Lazio",
+        "Calabria"
+      ],
+      "titolo": "PF60 e PF30 riservato",
+      "apertura": "2026-11-27T17:00:00+01:00",
+      "scadenza": "2026-12-18T18:00:00+01:00",
+      "fonte": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
+      "riferimento": "D.R. 4087 del 27/11/2026, artt. 6 e 9",
+      "costo": "PF60: €2.500 + bollo; PF30: €2.000 + bollo. Il bando indica separatamente contributo di selezione ed esame finale.",
+      "cdc": [
+        "A034",
+        "A028",
+        "A050"
+      ]
+    },
+    {
+      "istituzione": "unicamillus",
+      "regioni": [
+        "Lazio"
+      ],
+      "titolo": "PF60 e PF30 riservato",
+      "stato": "in_apertura",
+      "fonte": "https://unicamillus.org/corsi/formazione-insegnanti/60-30-cfu-dpcm/",
+      "riferimento": "Pagina ufficiale per il Lazio",
+      "cdc": [
+        "A034",
+        "A028",
+        "A050"
+      ]
+    }
+  ]
+}

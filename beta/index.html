@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14365d"><title>Posti autorizzati – PFI 30 e 60 CFU, IV ciclo 2026/27</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="beta.css?v=1">
+<style>
+:root{--navy:#14365d;--blue:#245ea8;--ink:#172b42;--muted:#61748a;--line:#d9e2ec;--bg:#f3f6fa;--white:#fff;--amber:#8a5800;--red:#9a3022}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:var(--navy);color:#fff;padding:22px max(18px,calc((100vw - 1120px)/2))}header h1{font-size:clamp(1.25rem,4vw,2rem);margin:0 0 4px}header .sub{font-size:1.08rem;font-weight:700;color:#d9e8f8;margin:0 0 4px}header p:last-child{margin:0;color:#e5edf6}.wrap{max-width:1120px;margin:auto;padding:18px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 3px 12px #17304b0a}.card h2{font-size:1.08rem;margin:0 0 12px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:.88rem;font-weight:650;margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid #b9c8d8;border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink)}button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}.secondary{background:#eaf1f8!important;color:var(--navy)!important;border:1px solid #c8d8e9!important}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.note{font-size:.9rem;color:var(--muted);margin:10px 0 0}.status{padding:10px 12px;border-radius:9px;background:#eef4fa;margin-top:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e8eef5;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}.summary{font-size:.92rem;color:var(--muted);margin:5px 0 12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:870px;background:white}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f8;color:#23415f;font-size:.83rem;position:sticky;top:0}tr:last-child td{border-bottom:0}.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#e8f0fb;color:#254f80;font-size:.78rem;white-space:nowrap}.badge.center{background:#e9f3ec;color:#226044}.badge.aggregate{background:#fff2d8;color:#795000}.badge.alert{background:#fff0ea;color:#963c25;white-space:normal}.empty{padding:22px;text-align:center;color:var(--muted)}.hidden{display:none!important}.small{font-size:.82rem;color:var(--muted)}.check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.9rem}.check input{width:auto}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.card{padding:14px}}@media(max-width:440px){.grid,.grid.two{grid-template-columns:1fr}header{padding:18px}}
+
+.path-guide{border-left:4px solid var(--blue)}
+.path-guide p{margin:0 0 .7rem}
+.path-guide ul{margin:.65rem 0;padding-left:1.25rem}
+.path-guide li+li{margin-top:.4rem}
+.path-guide summary{cursor:pointer;color:var(--navy);font-weight:700}
+.path-guide a{color:#174f86;text-decoration:underline}
+.path-guide .note{margin:0}
+.institution-type{background:#edf3f8;color:#2d465f;vertical-align:baseline;white-space:normal}
+.resultActions{margin-bottom:12px}
+.resultActions button:disabled{opacity:.55;cursor:default}
+.printOnly{display:none}
+.searchCriteria::before{content:"Criteri di ricerca · ";font-weight:700}
+.searchCriteria{margin:4px 0 8px;color:var(--muted);font-size:.86rem}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body,header{background:#fff;color:#000;font-size:8pt;margin:0}
+  header,.wrap{padding:0;max-width:none}
+  header h1{font-size:13pt;margin:0}
+  header .sub{color:#000;font-size:8pt;margin:2pt 0 5pt}
+  header p:last-child,main>.card:not(.searchResults),.resultActions,.backToInstitutions,.screenOnly{display:none!important}
+  .printOnly{display:inline}
+  .searchResults{border:0;box-shadow:none;margin:0;padding:0}
+  .searchResults h2{font-size:10pt;margin:0 0 3pt}
+  .searchCriteria,.searchResults .summary{font-size:7.5pt;color:#000;margin:0 0 4pt}
+  .searchResults .tablewrap{overflow:visible;border:0}
+  .searchResults table{width:100%;min-width:0;table-layout:fixed;font-size:7.3pt;line-height:1.2}
+  .searchResults th,.searchResults td{padding:2pt 2.2pt;overflow-wrap:anywhere}
+  .searchResults th{position:static;white-space:nowrap;font-size:7pt;overflow-wrap:normal}
+  .searchResults thead{display:table-header-group}
+  .searchResults tbody{display:table-row-group}
+  .searchResults tr,.institutionResults li{break-inside:avoid;page-break-inside:avoid}
+  .searchResults col[data-column="cdc"]{width:4.5%}
+  .searchResults col[data-column="descrizione"]{width:14%}
+  .searchResults col[data-column="universita"]{width:22%}
+  .searchResults col[data-column="regione"]{width:9%}
+  .searchResults col[data-column="sede"]{width:20%}
+  .searchResults col[data-column="posti"]{width:6%}
+  .searchResults col[data-column="tipo"]{width:10%}
+  .searchResults col[data-column="distanza"]{width:4.5%}
+  .searchResults col[data-column="avviso"]{width:6%}
+  .searchResults col[data-column="pagina"]{width:4%}
+  .searchResults td:is([data-column="cdc"],[data-column="posti"],[data-column="distanza"],[data-column="pagina"]){white-space:nowrap;overflow-wrap:normal}
+  .searchResults .badge,.searchResults .small,.searchResults .aggregateDetails,.searchResults .sharedSeats{font-size:inherit;line-height:inherit}
+  .searchResults .badge,.searchResults .sharedSeats{display:inline;background:transparent;border:0;margin:0;padding:0;white-space:normal}
+  .searchResults .sharedSeats::before,.searchResults .institution-type::before{content:" · "}
+  .searchResults .aggregateDetails:not([open]){display:none}
+  .searchResults:has(.sharedSeats) .sharedPrintNote{display:block;font-size:7pt;margin:0 0 4pt}
+  .pfiInstitutionChoice{display:block;width:100%;color:#000;background:transparent;text-align:left;font-size:8pt;padding:2pt 0}
+  .releaseFooter{margin-top:5pt;font-size:6.5pt}
+}
+.sharedSeats{display:block;color:#7c4300;background:#fff2d8;border-left:3px solid #c47e18;padding:5px 7px;margin-top:4px;font-size:.82rem}.aggregateDetails{margin-top:5px;font-size:.83rem}.aggregateDetails summary{display:list-item;cursor:pointer;color:var(--blue);font-weight:650;width:fit-content}
+.aggregateDetails summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.aggregateDetails .hideAggregates,.aggregateDetails[open] .showAggregates{display:none}
+.aggregateDetails[open] .hideAggregates{display:inline}
+.aggregateDetails ul{margin:4px 0 0;padding-left:1.2em}
+.aggregateInstitution{white-space:normal;overflow-wrap:anywhere}
+.aggregateContext{padding:8px 12px;margin:0 0 12px;background:#eef4fa;border-left:3px solid var(--blue)}
+.aggregateContext p{margin:0 0 4px}
+@media print{.aggregateDetails summary{display:none}}
+</style></head><body>
+<header><h1>Posti autorizzati – Percorsi di formazione iniziale docenti</h1><p class="sub">PFI 30 e 60 CFU · IV ciclo 2026/27</p><p>Consulta i posti per classe di concorso, istituzione, regione e distanza.</p></header>
+<div class="betaBanner"><strong>Versione 10 beta · In collaudo</strong> <a href="https://nannimerola.github.io/PFI/">Apri la versione stabile v9</a></div>
+<main class="wrap">
+<section class="card path-guide" aria-labelledby="pathGuideTitle">
+  <h2 id="pathGuideTitle">Come leggere i posti e scegliere il percorso</h2>
+  <p>I <strong>posti autorizzati dell’Allegato A</strong> sono il contingente complessivo per <strong>PF60 e PF30 riservato</strong>. Il <strong>45%</strong> dei posti è riservato ai beneficiari del D.M. 1609/2026. All’interno di questa riserva, il 5% è destinato ai docenti dei percorsi regionali IeFP, che seguono il PF60.</p>
+  <details>
+    <summary>Requisiti, percorsi fuori quota e modalità delle lezioni</summary>
+    <ul>
+      <li><strong>PF60 (Allegato 1 del D.P.C.M.)</strong> · Percorso ordinario da 60 CFU/CFA per conseguire l’abilitazione, con il titolo richiesto per la classe di concorso.</li>
+      <li><strong>PF30 riservato (Allegato 2)</strong> · Per chi ha almeno tre anni di servizio negli ultimi cinque in scuole statali o paritarie, anche non consecutivi, con almeno un anno nella classe di concorso richiesta, o ha sostenuto la prova dello straordinario bis.</li>
+      <li><strong>Completamento da 30 o 36 CFU/CFA, fuori quota</strong> · Per i vincitori di concorso che devono completare l’abilitazione. Il percorso da 30 CFU/CFA dipende dal requisito con cui si è partecipato al concorso. Quello da 36 CFU/CFA riguarda chi aveva conseguito i 24 CFU/CFA entro il 31 ottobre 2022, nei casi previsti dal decreto.</li>
+      <li><strong>Frequenza per PF60, PF30 riservato e percorsi di completamento</strong> · Nel IV ciclo (2026/27), <strong>almeno l’80% delle attività formative si svolge in presenza</strong> e <strong>fino al 20% può svolgersi a distanza in modalità sincrona</strong>. Tirocini e laboratori si svolgono interamente in presenza. Nei cicli precedenti, una deroga consentiva fino al 50% delle attività a distanza.</li>
+      <li><strong>30 CFU/CFA ex art. 13 del D.P.C.M., fuori quota</strong> · Per conseguire un’ulteriore abilitazione se si è già abilitati su un’altra classe o un altro grado, oppure specializzati sul sostegno, con il titolo richiesto per la classe di destinazione. Le lezioni possono svolgersi interamente online in diretta. Il bando indica la modalità della prova finale.</li>
+    </ul>
+    <p class="note">Fonti ufficiali ·
+      <a href="https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-1611-del-26-11-2026">D.M. 1611/2026 e Allegato A</a> ·
+      <a href="https://www.mur.gov.it/sites/default/files/2026-11/DM%201609.24-11-2026.pdf">D.M. 1609/2026 sulla riserva</a> ·
+      <a href="https://www.gazzettaufficiale.it/eli/id/2023/09/25/23A05274/SG">D.P.C.M. 4 agosto 2023</a> ·
+      <a href="https://www.mur.gov.it/sites/default/files/2026-01/Decreto%20Ministeriale%20n.%20137%20del%2026-01-2026.pdf">D.M. 137/2026 sul ciclo 2025/26</a>
+    </p>
+  </details>
+</section>
+
+<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><p class="note" id="bandoFreshness" role="status"></p><button type="button" id="refreshBandi" class="secondary">Aggiorna bandi</button><p class="note">I posti dei centri sono riportati sulla riga della capofila. Puoi mostrare le istituzioni aggregate nei dettagli dei risultati.</p></section>
+<section class="card" id="searchFilters"><h2>Cerca</h2><div class="tabs"><button class="active" data-mode="cdc">Per classe di concorso</button><button data-mode="uni">Per università</button></div>
+<div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione dei posti autorizzati</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
+<div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><input id="institutionText" type="search" placeholder="Es. Tor Vergata" aria-label="Filtra università per nome"><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
+<label class="check" for="onlyHolders"><input id="onlyHolders" type="checkbox" aria-describedby="holdersHint" checked> Solo istituzioni titolari dei posti</label>
+<p class="small" id="holdersHint" style="margin:4px 0 0">Apri «Mostra aggregate» nella riga della capofila. Togli la spunta e premi Cerca per aprire tutte le liste e, in «Per università», cercare anche per nome dell’aggregata.</p>
+<div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
+<section class="card searchResults"><h2 id="resultTitle">Risultati</h2><p id="resultCriteria" class="searchCriteria" aria-label="Criteri di ricerca" hidden></p><div id="resultSummary" class="summary"></div><p class="printOnly sharedPrintNote">Il simbolo † indica i posti assegnati alla capofila per il centro, da ripartire tra le aggregate che attivano il percorso.</p>
+<div class="actions resultActions">
+  <button type="button" id="printResultsBtn" class="secondary" disabled>Stampa risultati</button>
+  <button type="button" id="exportResultsBtn" class="secondary" disabled>Esporta risultati CSV</button>
+</div>
+<div class="resultsToolbar">
+  <label for="resultLayout">Vista</label>
+  <select id="resultLayout"><option value="auto">Automatica</option><option value="cards">Schede</option><option value="table">Tabella</option></select>
+  <button type="button" id="copySearch" class="secondary" disabled>Copia link alla ricerca</button>
+  <button type="button" id="openComparison" class="secondary" disabled>Confronta (0/3)</button>
+  <a href="#searchFilters">Modifica filtri</a>
+  <span id="betaFeedback" class="small" role="status"></span>
+</div>
+<div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
+<section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Il raggio si applica alle sedi delle lezioni documentate con un indirizzo localizzabile. Le sedi da confermare rimangono consultabili nella ricerca per regione.</p></details></section>
+<section class="card">
+  <details>
+    <summary>Esporta database completo</summary>
+    <p class="note">Tutte le righe dell’Allegato A, le schede delle istituzioni e le sedi raccolte con le fonti. L’esportazione include tutte le regioni e le classi di concorso.</p>
+    <div class="actions">
+      <button type="button" class="secondary" data-database-format="xlsx" disabled>Excel (.xlsx)</button>
+      <button type="button" class="secondary" data-database-format="json" disabled>JSON (.json)</button>
+      <button type="button" class="secondary" data-database-format="csv" disabled>CSV (.zip)</button>
+    </div>
+  </details>
+</section>
+</main>
+<footer class="wrap small releaseFooter">Versione 10 beta · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
+<style>
+.releaseFooter{padding-top:0;padding-bottom:18px}
+.institutionResults{list-style:none;padding:0;margin:0}
+.institutionResults li+li{border-top:1px solid var(--line)}
+.pfiInstitutionChoice{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);border-radius:0;padding:12px 14px}
+.pfiInstitutionChoice:hover{background:#eef4fa}
+.pfiInstitutionChoice:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.backToInstitutions{margin:10px}
+.pfiInstitution{font:inherit;color:#075985;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+#pfiDetailsDialog{width:min(670px,calc(100% - 2rem));max-height:85dvh;overflow:auto;padding:1.25rem;border:1px solid #a8b9c6;border-radius:14px;color:#173047;background:#fff}
+#pfiDetailsDialog::backdrop{background:#14283caa}
+#pfiDetailsDialog form{float:right;margin:0 0 .25rem 1rem}
+#pfiDetailsDialog h2{margin:0 0 .4rem}
+#pfiDetailsDialog h3{margin:1rem 0 .35rem;font-size:1rem}
+#pfiDetailsDialog ul{padding-left:1.25rem}
+#pfiDetailsDialog a{color:#075985}
+#pfiDetailsDialog p{margin:.35rem 0}
+</style>
+<dialog id="pfiDetailsDialog" aria-labelledby="pfiDetailsTitle">
+  <form method="dialog"><button type="submit" autofocus>Chiudi</button></form>
+  <h2 id="pfiDetailsTitle"></h2>
+  <div id="pfiDetailsBody"></div>
+</dialog>
+
+
+<script src="database-export.js?v=1" defer></script>
+<dialog id="comparisonDialog" aria-labelledby="comparisonTitle">
+<form method="dialog"><button class="secondary">Chiudi confronto</button></form>
+<h2 id="comparisonTitle">Confronta percorsi</h2><div id="comparisonBody" class="comparisonGrid"></div>
+</dialog>
+<script src="beta-ui.js?v=1" defer></script>
+<script src="ricerca.js?v=16" defer></script>
+<script>
+(() => {
+  const results = document.querySelector("#results");
+  const printButton = document.querySelector("#printResultsBtn");
+  const exportButton = document.querySelector("#exportResultsBtn");
+  const table = () => results.querySelector("table");
+  const institutions = () => results.querySelectorAll(".pfiInstitutionChoice");
+
+  function syncActions() {
+    const hasResults = Boolean(table()?.tBodies[0]?.rows.length || institutions().length);
+    printButton.disabled = !hasResults;
+    exportButton.disabled = !hasResults;
+  }
+
+  new MutationObserver(syncActions).observe(results, { childList: true });
+  syncActions();
+  printButton.addEventListener("click", () => window.print());
+  exportButton.addEventListener("click", () => {
+    const currentTable = table();
+    const clean = element => element.innerText.replace(/\s+/g, " ").trim();
+    const rows = currentTable
+      ? Array.from(currentTable.rows, row => Array.from(row.cells, clean))
+      : [["Istituzione"], ...Array.from(institutions(), button => [clean(button)])];
+    if (rows.length < 2) return;
+
+    const quote = value => '"' + value.replace(/"/g, '""') + '"';
+    const searchCriteria = JSON.parse(document.querySelector("#resultCriteria").dataset.criteria || "[]");
+    const csv = rows.map((row, index) => {
+      const criteria = searchCriteria.map(([key, value]) => index === 0 ? "Criterio: " + key : value);
+      return [...row, ...criteria].map(quote).join(";");
+    }).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = currentTable ? "pfi-posti-ricerca.csv" : "pfi-istituzioni-ricerca.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body></html>
