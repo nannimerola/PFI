@@ -1,6 +1,7 @@
 "use strict";
 window.PfiBeta = (() => {
   const publicUrl = "https://nannimerola.github.io/PFI/beta/";
+  const liveData = "https://raw.githubusercontent.com/nannimerola/PFI/refs/heads/main/beta/dati/bandi.json";
   const $ = id => document.getElementById(id);
   const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const normalized = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -24,6 +25,9 @@ window.PfiBeta = (() => {
       (!b.regioni?.length || b.regioni.includes(row.regione)) && (!b.cdc?.length || b.cdc.includes(row.cdc)));
   }
   function status(b, now=Date.now()){
+    if (b.verificaSospesa) return ["Controllo non concluso · consulta la fonte", "pending"];
+    if (b.stato === "avviso_successivo") return ["Avviso successivo · consulta la fonte", "pending"];
+    if (b.stato === "pagina_aggiornata") return ["Sezione bando aggiornata · consulta la fonte", "pending"];
     if (b.apertura && now < Date.parse(b.apertura)) return ["In apertura dal " + displayDate(b.apertura),"pending"];
     if (b.scadenza && now >= Date.parse(b.scadenza)) return ["Domande chiuse · " + displayDate(b.scadenza),"pending"];
     if (b.apertura && b.scadenza) return ["Domande aperte fino al " + displayDate(b.scadenza),"confirmed"];
@@ -108,23 +112,39 @@ window.PfiBeta = (() => {
     }
   };
   function showFreshness(note=""){
-    $("bandoFreshness").textContent=(bandi.aggiornatoIl ? "Bandi verificati · " + bandi.aggiornatoIl : "Dati sui bandi non disponibili.")+(note?" "+note:"");
+    const timestamp = bandi.controllatoIl && Number.isFinite(Date.parse(bandi.controllatoIl));
+    const last = timestamp ? "Ultimo controllo automatico · " + displayDate(bandi.controllatoIl)
+      : bandi.aggiornatoIl ? "Bandi verificati · " + bandi.aggiornatoIl : "Dati sui bandi non disponibili.";
+    $("bandoFreshness").textContent = last + (note ? " " + note : "");
+    const notices = Array.isArray(bandi.avvisi) ? bandi.avvisi.filter(a =>
+      typeof a?.url === "string" && a.url.startsWith("https://") && typeof a.titolo === "string") : [];
+    $("betaNotices").hidden = notices.length === 0;
+    $("betaNoticesList").innerHTML = notices.map(a =>
+      "<li>"+escape(a.fonte)+" ·"+officialLink(a.url,a.titolo)+"</li>").join("");
+  }
+  async function readBandi(url){
+    const response = await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(6000)});
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if(data.versione!==1||data.annoAccademico!=="2026/27"||!Array.isArray(data.bandi)||
+      !data.bandi.every(b=>typeof b.istituzione==="string" && typeof b.titolo==="string" &&
+        (!b.apertura || Number.isFinite(Date.parse(b.apertura))) && (!b.scadenza || Number.isFinite(Date.parse(b.scadenza))))) throw Error();
+    return data;
   }
   async function refresh(){
     const button=$("refreshBandi");
     button.disabled=true;
-    try {
-      const response=await fetch(new URL("dati/bandi.json",publicUrl),{cache:"no-store",signal:AbortSignal.timeout(8000)});
-      if(!response.ok) throw Error();
-      const data=await response.json();
-      if(data.versione!==1||data.annoAccademico!=="2026/27"||!Array.isArray(data.bandi)||
-        !data.bandi.every(b=>typeof b.istituzione==="string" && typeof b.titolo==="string" &&
-          (!b.apertura || Number.isFinite(Date.parse(b.apertura))) && (!b.scadenza || Number.isFinite(Date.parse(b.scadenza))))) throw Error();
-      bandi=data;
+    try{
+      bandi=await readBandi(liveData);
       showFreshness();
       rerunSearch?.();
-    } catch {showFreshness("Aggiornamento non raggiungibile. È in uso l’ultima copia disponibile.");}
-    finally{button.disabled=false;}
+    }catch{
+      try{
+        if (!bandi.controllatoIl) bandi=await readBandi(new URL("dati/bandi.json",publicUrl));
+        rerunSearch?.();
+      }catch{}
+      showFreshness("Aggiornamento non raggiungibile. È in uso l’ultima copia disponibile.");
+    }finally{button.disabled=false;}
   }
   $("refreshBandi").onclick=refresh;
   showFreshness();

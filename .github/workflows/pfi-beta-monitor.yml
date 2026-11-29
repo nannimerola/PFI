@@ -1,30 +1,51 @@
-name: Controllo fonti PFI beta
+name: Aggiornamento automatico PFI beta
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pfi-beta-monitor.yml'
+      - 'beta/monitoraggio/*.py'
+      - 'beta/monitoraggio/fonti.json'
   schedule:
     - cron: '17 7,19 * * *'
       timezone: Europe/Rome
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: pfi-beta-monitor
   cancel-in-progress: false
 jobs:
-  controlla:
+  aggiorna:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/cache@v4
         with:
           path: .monitor-pfi
           key: pfi-beta-fonti-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: pfi-beta-fonti-v1-
-      - run: |
-          python3 beta/monitoraggio/controlla.py --state .monitor-pfi/stato.json --report risultati/rapporto.md
-          cat risultati/rapporto.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Controlla fonti e genera i dati pubblici
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 beta/monitoraggio/controlla.py --state .monitor-pfi/stato.json --report risultati/diagnostica.md
+          python3 beta/monitoraggio/pubblica.py --state .monitor-pfi/stato.json --diagnostica risultati/diagnostica.json --output beta/dati/bandi.json --report beta/dati/rapporto-aggiornamento.md
+          cat beta/dati/rapporto-aggiornamento.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Pubblica i dati della beta
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- beta/dati/bandi.json beta/dati/rapporto-aggiornamento.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Aggiorna bandi e rapporto PFI beta'
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: pfi-beta-novita-da-verificare
+          name: pfi-beta-diagnostica-fonti
           path: risultati/
           retention-days: 14
