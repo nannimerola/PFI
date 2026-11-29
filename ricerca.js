@@ -75,6 +75,7 @@ for(const group of repeatGroups){group.id=group.cdc+"|"+norm(group.institution)+
  const cdcByLabel = new Map();
  let searchRevision = 0;
 let searchCriteria = [];
+ let includeAggregates = false;
 
 function showCriteria(selectedInstitution = "") {
   const area = $("#resultCriteria");
@@ -239,9 +240,8 @@ function renderCourseSite(row) {
 }
 
 function renderPartners(row) {
-  if (!row.partners.length) return "";
-  return "<details class='aggregateDetails'" + ($("#onlyHolders").checked ? "" : " open") +
-    "><summary>Istituzioni aggregate (" + row.partners.length + ")</summary><div>" +
+  if (!includeAggregates || !row.partners.length) return "";
+  return "<details class='aggregateDetails' open><summary>Istituzioni aggregate (" + row.partners.length + ")</summary><div>" +
     row.partners.map(esc).join(" · ") + "</div></details>";
 }
 
@@ -423,9 +423,10 @@ function showInstitutionPosts(institution, matches) {
  if (mode === "cdc" && radius > 0 && origin) {
    searchCriteria.push(["Partenza", origin + " (" + originRegion + ")"], ["Raggio", radius + " km in linea d’aria"]);
  }
- searchCriteria.push(["Solo titolari dei posti", $("#onlyHolders").checked ? "Sì" : "No"]);
+ includeAggregates = !$("#onlyHolders").checked;
+ searchCriteria.push(["Solo titolari dei posti", includeAggregates ? "No" : "Sì"]);
  showCriteria();
- let arr=searchRows.filter(x=>(!reg||x.regione===reg)&&(mode==="cdc"?(!cdc||x.cdc===cdc):(!uni||((norm(x.universita)===norm(uni)||(!$("#onlyHolders").checked&&x.partners.some(name=>norm(name)===norm(uni))))&&x.regione===uniReg))));
+ let arr=searchRows.filter(x=>(!reg||x.regione===reg)&&(mode==="cdc"?(!cdc||x.cdc===cdc):(!uni||((norm(x.universita)===norm(uni)||(includeAggregates&&x.partners.some(name=>norm(name)===norm(uni))))&&x.regione===uniReg))));
  if (mode === "uni") {
    $("#searchStatus").textContent = "";
    renderInstitutions(arr);
@@ -447,7 +448,7 @@ function showInstitutionPosts(institution, matches) {
  }
  render(arr);
  }
-populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#uniRegion").onchange=syncInstitutionFilter;$("#onlyHolders").onchange=()=>{updateInstitutionOptions();search();};$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{++searchRevision;searchCriteria=[];showCriteria();$("#onlyHolders").checked=true;updateInstitutionOptions();$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";syncInstitutionFilter();$("#searchStatus").textContent="";render([])};
+populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#uniRegion").onchange=syncInstitutionFilter;$("#onlyHolders").onchange=updateInstitutionOptions;$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{++searchRevision;searchCriteria=[];showCriteria();$("#onlyHolders").checked=true;updateInstitutionOptions();$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";syncInstitutionFilter();$("#searchStatus").textContent="";render([])};
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(q=>q.classList.remove("active"));b.classList.add("active");++searchRevision;searchCriteria=[];showCriteria();$("#searchStatus").textContent="";mode=b.dataset.mode;$("#cdcFilters").classList.toggle("hidden",mode!=="cdc");$("#uniFilters").classList.toggle("hidden",mode!=="uni");render([])});
 window.PfiDatabaseExport?.bind(rows, courseSites, PFI_DETAILS, PFI_ADDRESSES, PFI_BANDO_SITES, quality);
 options();
