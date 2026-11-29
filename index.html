@@ -29,6 +29,7 @@
   .pfiInstitutionChoice{display:block;width:100%;color:#000;background:transparent;text-align:left}
   .releaseFooter{margin-top:12px}
 }
+.sharedSeats{display:block;color:#7c4300;background:#fff2d8;border-left:3px solid #c47e18;padding:5px 7px;margin-top:4px;font-size:.82rem}.aggregateDetails{margin-top:5px;font-size:.83rem}.aggregateDetails summary{cursor:pointer}
 </style></head><body>
 <header><h1>Posti autorizzati – Percorsi di formazione iniziale docenti</h1><p class="sub">PFI 30 e 60 CFU · IV ciclo 2026/27</p><p>Consulta i posti per classe di concorso, istituzione, regione e distanza.</p></header>
 <main class="wrap">
@@ -53,10 +54,11 @@
   </details>
 </section>
 
-<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><div class="actions"><button id="exportBtn" class="secondary">Esporta dati in CSV</button></div><p class="note">Il totale di un centro compare anche accanto alle istituzioni aggregate. Il riepilogo conta i posti una sola volta. Il decreto indica il totale del centro; per conoscere la ripartizione e la sede effettiva delle lezioni, consulta il bando.</p></section>
+<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><div class="actions"><button id="exportBtn" class="secondary">Esporta dati in CSV</button></div><p class="note">Le righe dei risultati mostrano i titolari dei posti. I partner del centro si possono consultare sotto la capofila. Per cercare anche per nome di un’aggregata, togli la spunta a «Solo istituzioni titolari dei posti».</p></section>
 <section class="card"><h2>Cerca</h2><div class="tabs"><button class="active" data-mode="cdc">Per classe di concorso</button><button data-mode="uni">Per università</button></div>
-<div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
-<div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
+<div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione dei posti autorizzati</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
+<div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
+<label class="check" for="onlyHolders"><input id="onlyHolders" type="checkbox" checked> Solo istituzioni titolari dei posti</label>
 <div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
 <section class="card searchResults"><h2 id="resultTitle">Risultati</h2><div id="resultSummary" class="summary"></div>
 <div class="actions resultActions">
@@ -64,9 +66,9 @@
   <button type="button" id="exportResultsBtn" class="secondary" disabled>Esporta risultati CSV</button>
 </div>
 <div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
-<section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Si usa l’indirizzo PFI del 2026/27, quando disponibile. Negli altri casi il risultato indica se è stata usata una sede istituzionale documentata o il centro del comune segnalato per il PFI. Per le coordinate si usano le mappe indicate nelle schede o Photon su dati © OpenStreetMap contributors. A parità di istituzione e CDC, il filtro mostra le righe della sede più vicina.</p></details></section>
+<section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Il raggio si applica alle sedi delle lezioni documentate con un indirizzo localizzabile. Le sedi da confermare rimangono consultabili nella ricerca per regione.</p></details></section>
 </main>
-<footer class="wrap small releaseFooter">Versione 3 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
+<footer class="wrap small releaseFooter">Versione 4 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
 <style>
 .releaseFooter{padding-top:0;padding-bottom:18px}
 .institutionResults{list-style:none;padding:0;margin:0}
@@ -92,7 +94,7 @@
 </dialog>
 
 
-<script src="ricerca.js?v=9" defer></script>
+<script src="ricerca.js?v=10" defer></script>
 <script>
 (() => {
   const results = document.querySelector("#results");
