@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 29/11/2026 alle 13:30 (ora italiana).
+Controllo eseguito il 29/11/2026 alle 13:31 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -9,7 +9,7 @@ Controllo eseguito il 29/11/2026 alle 13:30 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-6 documenti nella prima rilevazione.
+6 documenti, di cui 0 nuovi rispetto al rapporto precedente.
 
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf>
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf>
