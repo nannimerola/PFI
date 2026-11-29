@@ -54,7 +54,7 @@
   </details>
 </section>
 
-<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><div class="actions"><button id="exportBtn" class="secondary">Esporta dati in CSV</button></div><p class="note">Le righe dei risultati mostrano i titolari dei posti. I partner del centro si possono consultare sotto la capofila. Per cercare anche per nome di un’aggregata, togli la spunta a «Solo istituzioni titolari dei posti».</p></section>
+<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><p class="note">Le righe dei risultati mostrano i titolari dei posti. I partner del centro si possono consultare sotto la capofila. Per cercare anche per nome di un’aggregata, togli la spunta a «Solo istituzioni titolari dei posti».</p></section>
 <section class="card"><h2>Cerca</h2><div class="tabs"><button class="active" data-mode="cdc">Per classe di concorso</button><button data-mode="uni">Per università</button></div>
 <div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione dei posti autorizzati</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
@@ -67,8 +67,19 @@
 </div>
 <div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
 <section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Il raggio si applica alle sedi delle lezioni documentate con un indirizzo localizzabile. Le sedi da confermare rimangono consultabili nella ricerca per regione.</p></details></section>
+<section class="card">
+  <details>
+    <summary>Esporta database completo</summary>
+    <p class="note">Tutte le righe dell’Allegato A, le schede delle istituzioni e le sedi raccolte con le fonti. L’esportazione include tutte le regioni e le classi di concorso.</p>
+    <div class="actions">
+      <button type="button" class="secondary" data-database-format="xlsx" disabled>Excel (.xlsx)</button>
+      <button type="button" class="secondary" data-database-format="json" disabled>JSON (.json)</button>
+      <button type="button" class="secondary" data-database-format="csv" disabled>CSV (.zip)</button>
+    </div>
+  </details>
+</section>
 </main>
-<footer class="wrap small releaseFooter">Versione 4 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
+<footer class="wrap small releaseFooter">Versione 5 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
 <style>
 .releaseFooter{padding-top:0;padding-bottom:18px}
 .institutionResults{list-style:none;padding:0;margin:0}
@@ -94,7 +105,8 @@
 </dialog>
 
 
-<script src="ricerca.js?v=10" defer></script>
+<script src="database-export.js?v=1" defer></script>
+<script src="ricerca.js?v=11" defer></script>
 <script>
 (() => {
   const results = document.querySelector("#results");
