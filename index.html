@@ -11,6 +11,24 @@
 .path-guide a{color:#174f86;text-decoration:underline}
 .path-guide .note{margin:0}
 .institution-type{background:#edf3f8;color:#2d465f;vertical-align:baseline;white-space:normal}
+.resultActions{margin-bottom:12px}
+.resultActions button:disabled{opacity:.55;cursor:default}
+@media print{
+  @page{size:landscape;margin:12mm}
+  body,header{background:#fff;color:#000}
+  header,.wrap{padding:0;max-width:none}
+  header .sub{color:#000}
+  header p:last-child,main>.card:not(.searchResults),.resultActions,.backToInstitutions{display:none!important}
+  main>.searchResults{border:0;box-shadow:none;margin:0;padding:0}
+  .searchResults .tablewrap{overflow:visible;border:0}
+  .searchResults table{width:100%;min-width:0;font-size:9pt}
+  .searchResults th,.searchResults td{padding:4px;overflow-wrap:anywhere}
+  .searchResults th{position:static}
+  .searchResults thead{display:table-header-group}
+  .searchResults tr,.institutionResults li{break-inside:avoid}
+  .pfiInstitutionChoice{display:block;width:100%;color:#000;background:transparent;text-align:left}
+  .releaseFooter{margin-top:12px}
+}
 </style></head><body>
 <header><h1>Posti autorizzati – Percorsi di formazione iniziale docenti</h1><p class="sub">PFI 30 e 60 CFU · IV ciclo 2026/27</p><p>Consulta i posti per classe di concorso, istituzione, regione e distanza.</p></header>
 <main class="wrap">
@@ -40,10 +58,15 @@
 <div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
 <div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
-<section class="card"><h2 id="resultTitle">Risultati</h2><div id="resultSummary" class="summary"></div><div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
+<section class="card searchResults"><h2 id="resultTitle">Risultati</h2><div id="resultSummary" class="summary"></div>
+<div class="actions resultActions">
+  <button type="button" id="printResultsBtn" class="secondary" disabled>Stampa risultati</button>
+  <button type="button" id="exportResultsBtn" class="secondary" disabled>Esporta risultati CSV</button>
+</div>
+<div id="duplicateNote" class="small alert hidden" style="padding:12px;margin:10px 0;border-radius:8px"></div><div id="results" class="tablewrap"><div class="empty">Scegli una CDC o un’università e premi Cerca.</div></div></section>
 <section class="card"><details><summary>Avvisi sui doppioni e sulle distanze</summary><p class="small">L’asterisco segnala le CDC per cui l’Allegato A sembra riportare i posti in due righe per la stessa istituzione e regione. La nota indica le pagine e i valori da confrontare: i risultati restano visibili come nel decreto e il programma non somma né corregge automaticamente i posti. La distanza è indicativa e in linea d’aria. Si usa l’indirizzo PFI del 2026/27, quando disponibile. Negli altri casi il risultato indica se è stata usata una sede istituzionale documentata o il centro del comune segnalato per il PFI. Per le coordinate si usano le mappe indicate nelle schede o Photon su dati © OpenStreetMap contributors. A parità di istituzione e CDC, il filtro mostra le righe della sede più vicina.</p></details></section>
 </main>
-<footer class="wrap small releaseFooter">Versione 2 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
+<footer class="wrap small releaseFooter">Versione 3 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
 <style>
 .releaseFooter{padding-top:0;padding-bottom:18px}
 .institutionResults{list-style:none;padding:0;margin:0}
@@ -70,4 +93,40 @@
 
 
 <script src="ricerca.js?v=8" defer></script>
+<script>
+(() => {
+  const results = document.querySelector("#results");
+  const printButton = document.querySelector("#printResultsBtn");
+  const exportButton = document.querySelector("#exportResultsBtn");
+  const table = () => results.querySelector("table");
+  const institutions = () => results.querySelectorAll(".pfiInstitutionChoice");
+
+  function syncActions() {
+    const hasResults = Boolean(table()?.tBodies[0]?.rows.length || institutions().length);
+    printButton.disabled = !hasResults;
+    exportButton.disabled = !hasResults;
+  }
+
+  new MutationObserver(syncActions).observe(results, { childList: true });
+  syncActions();
+  printButton.addEventListener("click", () => window.print());
+  exportButton.addEventListener("click", () => {
+    const currentTable = table();
+    const clean = element => element.innerText.replace(/\s+/g, " ").trim();
+    const rows = currentTable
+      ? Array.from(currentTable.rows, row => Array.from(row.cells, clean))
+      : [["Istituzione"], ...Array.from(institutions(), button => [clean(button)])];
+    if (rows.length < 2) return;
+
+    const quote = value => '"' + value.replace(/"/g, '""') + '"';
+    const csv = rows.map(row => row.map(quote).join(";")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = currentTable ? "pfi-posti-ricerca.csv" : "pfi-istituzioni-ricerca.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
 </body></html>
