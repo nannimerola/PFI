@@ -240,9 +240,13 @@ function renderCourseSite(row) {
 }
 
 function renderPartners(row) {
-  if (!includeAggregates || !row.partners.length) return "";
-  return "<details class='aggregateDetails' open><summary>Istituzioni aggregate (" + row.partners.length + ")</summary><div>" +
-    row.partners.map(esc).join(" · ") + "</div></details>";
+  if (row.tipo !== 1 || !row.partners.length) return "";
+  const state = includeAggregates ? " open" : "";
+  const count = row.partners.length;
+  const names = row.partners.map(name => "<li>" + esc(name) + "</li>").join("");
+  return "<details class='aggregateDetails'" + state + "><summary>" +
+    "<span class='showAggregates'>Mostra aggregate</span><span class='hideAggregates'>Nascondi aggregate</span> (" +
+    count + ")</summary><ul>" + names + "</ul></details>";
 }
 
 const addressQueries = new Map();
