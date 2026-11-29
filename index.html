@@ -13,21 +13,45 @@
 .institution-type{background:#edf3f8;color:#2d465f;vertical-align:baseline;white-space:normal}
 .resultActions{margin-bottom:12px}
 .resultActions button:disabled{opacity:.55;cursor:default}
+.printOnly{display:none}
+.searchCriteria::before{content:"Criteri di ricerca · ";font-weight:700}
+.searchCriteria{margin:4px 0 8px;color:var(--muted);font-size:.86rem}
 @media print{
-  @page{size:landscape;margin:12mm}
-  body,header{background:#fff;color:#000}
+  @page{size:A4 landscape;margin:8mm}
+  body,header{background:#fff;color:#000;font-size:8pt;margin:0}
   header,.wrap{padding:0;max-width:none}
-  header .sub{color:#000}
-  header p:last-child,main>.card:not(.searchResults),.resultActions,.backToInstitutions{display:none!important}
-  main>.searchResults{border:0;box-shadow:none;margin:0;padding:0}
+  header h1{font-size:13pt;margin:0}
+  header .sub{color:#000;font-size:8pt;margin:2pt 0 5pt}
+  header p:last-child,main>.card:not(.searchResults),.resultActions,.backToInstitutions,.screenOnly{display:none!important}
+  .printOnly{display:inline}
+  .searchResults{border:0;box-shadow:none;margin:0;padding:0}
+  .searchResults h2{font-size:10pt;margin:0 0 3pt}
+  .searchCriteria,.searchResults .summary{font-size:7.5pt;color:#000;margin:0 0 4pt}
   .searchResults .tablewrap{overflow:visible;border:0}
-  .searchResults table{width:100%;min-width:0;font-size:9pt}
-  .searchResults th,.searchResults td{padding:4px;overflow-wrap:anywhere}
-  .searchResults th{position:static}
+  .searchResults table{width:100%;min-width:0;table-layout:fixed;font-size:7.3pt;line-height:1.2}
+  .searchResults th,.searchResults td{padding:2pt 2.2pt;overflow-wrap:anywhere}
+  .searchResults th{position:static;white-space:nowrap;font-size:7pt;overflow-wrap:normal}
   .searchResults thead{display:table-header-group}
-  .searchResults tr,.institutionResults li{break-inside:avoid}
-  .pfiInstitutionChoice{display:block;width:100%;color:#000;background:transparent;text-align:left}
-  .releaseFooter{margin-top:12px}
+  .searchResults tbody{display:table-row-group}
+  .searchResults tr,.institutionResults li{break-inside:avoid;page-break-inside:avoid}
+  .searchResults col[data-column="cdc"]{width:4.5%}
+  .searchResults col[data-column="descrizione"]{width:14%}
+  .searchResults col[data-column="universita"]{width:22%}
+  .searchResults col[data-column="regione"]{width:9%}
+  .searchResults col[data-column="sede"]{width:20%}
+  .searchResults col[data-column="posti"]{width:6%}
+  .searchResults col[data-column="tipo"]{width:10%}
+  .searchResults col[data-column="distanza"]{width:4.5%}
+  .searchResults col[data-column="avviso"]{width:6%}
+  .searchResults col[data-column="pagina"]{width:4%}
+  .searchResults td:is([data-column="cdc"],[data-column="posti"],[data-column="distanza"],[data-column="pagina"]){white-space:nowrap;overflow-wrap:normal}
+  .searchResults .badge,.searchResults .small,.searchResults .aggregateDetails,.searchResults .sharedSeats{font-size:inherit;line-height:inherit}
+  .searchResults .badge,.searchResults .sharedSeats{display:inline;background:transparent;border:0;margin:0;padding:0;white-space:normal}
+  .searchResults .sharedSeats::before,.searchResults .institution-type::before{content:" · "}
+  .searchResults .aggregateDetails:not([open]){display:none}
+  .searchResults:has(.sharedSeats) .sharedPrintNote{display:block;font-size:7pt;margin:0 0 4pt}
+  .pfiInstitutionChoice{display:block;width:100%;color:#000;background:transparent;text-align:left;font-size:8pt;padding:2pt 0}
+  .releaseFooter{margin-top:5pt;font-size:6.5pt}
 }
 .sharedSeats{display:block;color:#7c4300;background:#fff2d8;border-left:3px solid #c47e18;padding:5px 7px;margin-top:4px;font-size:.82rem}.aggregateDetails{margin-top:5px;font-size:.83rem}.aggregateDetails summary{cursor:pointer}
 </style></head><body>
@@ -60,7 +84,7 @@
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
 <label class="check" for="onlyHolders"><input id="onlyHolders" type="checkbox" checked> Solo istituzioni titolari dei posti</label>
 <div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
-<section class="card searchResults"><h2 id="resultTitle">Risultati</h2><div id="resultSummary" class="summary"></div>
+<section class="card searchResults"><h2 id="resultTitle">Risultati</h2><p id="resultCriteria" class="searchCriteria" aria-label="Criteri di ricerca" hidden></p><div id="resultSummary" class="summary"></div><p class="printOnly sharedPrintNote">Il simbolo † indica i posti assegnati alla capofila per il centro, da ripartire tra le aggregate che attivano il percorso.</p>
 <div class="actions resultActions">
   <button type="button" id="printResultsBtn" class="secondary" disabled>Stampa risultati</button>
   <button type="button" id="exportResultsBtn" class="secondary" disabled>Esporta risultati CSV</button>
@@ -79,7 +103,7 @@
   </details>
 </section>
 </main>
-<footer class="wrap small releaseFooter">Versione 5 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
+<footer class="wrap small releaseFooter">Versione 6 · Autore: Giovanni Merola · Docente di Chimica (A034), ITS Cannizzaro di Colleferro · Tutor coordinatore A034, Teaching and Learning Center (TLC), Università di Roma Tor Vergata.</footer>
 <style>
 .releaseFooter{padding-top:0;padding-bottom:18px}
 .institutionResults{list-style:none;padding:0;margin:0}
@@ -106,7 +130,7 @@
 
 
 <script src="database-export.js?v=1" defer></script>
-<script src="ricerca.js?v=11" defer></script>
+<script src="ricerca.js?v=12" defer></script>
 <script>
 (() => {
   const results = document.querySelector("#results");
@@ -133,7 +157,11 @@
     if (rows.length < 2) return;
 
     const quote = value => '"' + value.replace(/"/g, '""') + '"';
-    const csv = rows.map(row => row.map(quote).join(";")).join("\r\n");
+    const searchCriteria = JSON.parse(document.querySelector("#resultCriteria").dataset.criteria || "[]");
+    const csv = rows.map((row, index) => {
+      const criteria = searchCriteria.map(([key, value]) => index === 0 ? "Criterio: " + key : value);
+      return [...row, ...criteria].map(quote).join(";");
+    }).join("\r\n");
     const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
