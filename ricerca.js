@@ -2,11 +2,10 @@
 
 let PFI_DETAILS = {};
 let PFI_ADDRESSES = {};
+let PFI_BANDO_SITES = { fonti: [] };
 const searchButton = document.querySelector("#searchBtn");
-const exportButton = document.querySelector("#exportBtn");
 const dataStatus = document.querySelector("#dataStatus");
 searchButton.disabled = true;
-exportButton.disabled = true;
 dataStatus.textContent = "Caricamento dei dati…";
 
 async function readJson(path) {
@@ -18,6 +17,7 @@ async function readJson(path) {
 async function loadSearch() {
   const details = readJson("dati/istituzioni.json").catch(() => null);
   const addresses = readJson("dati/indirizzi.json").catch(() => ({}));
+  const bandoSites = readJson("dati/sedi-bando.json").catch(() => null);
   try {
     const data = await readJson("dati/posti.json");
     if (data.versione !== 1 || !Array.isArray(data.righe) || !data.righe.length) {
@@ -37,9 +37,11 @@ async function loadSearch() {
     });
     PFI_DETAILS = await details || {};
     PFI_ADDRESSES = await addresses;
+    const officialSites = await bandoSites;
+    if (Array.isArray(officialSites?.fonti)) PFI_BANDO_SITES = officialSites;
     avviaRicerca(rows);
     searchButton.disabled = false;
-    exportButton.disabled = false;
+    if (!officialSites) dataStatus.append(" Sedi da bando temporaneamente indisponibili.");
     if (!Object.keys(PFI_DETAILS).length) dataStatus.append(" Schede delle istituzioni temporaneamente indisponibili.");
   } catch {
     dataStatus.textContent = "Impossibile caricare i dati. Ricarica la pagina per riprovare.";
@@ -171,27 +173,14 @@ function attachAggregates(rows) {
   return rows.filter(row => row.tipo !== 2);
 }
 
-const linkCampusCall = "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf";
-const linkCampusSites = {
-  Abruzzo: [["Pescara", "Via Manzoni 29"]],
-  Basilicata: [["Matera", "Via Pasquale Vena 66"]],
-  Calabria: [["Nocera Terinese", "Via Dante Alighieri 13"]],
-  Campania: [["Napoli", "Via Cesare Battisti 15"]],
-  Lazio: [["Roma", "Via del Casale di San Pio V 44", [41.8924813, 12.4323052]]],
-  Liguria: [["Pietra Ligure", "Viale 25 Aprile 38"]],
-  Lombardia: [["Novedrate", "Via Europa Unita 18"]],
-  Marche: [["Macerata", "Viale Martiri della Libertà 59"], ["Fano", "Via Adolfo Apolloni 15"]],
-  Sicilia: [["Catania", "Via Martino Cilestri 106"]],
-  Toscana: [["Firenze", "Via San Gallo 103"]],
-  Umbria: [["Città di Castello", "Via Carlo Marx 20"]]
-};
-
 function courseSites(row) {
-  if (/^linkcampusuniversityv?$/.test(norm(row.universita)) && Object.hasOwn(linkCampusSites, row.regione)) {
-    const locations = [...linkCampusSites[row.regione]];
-    if (row.regione === "Lazio" && ["A003", "A004", "A010"].includes(row.cdc)) locations.push(["Roma", "Via Monza 21"]);
-    if (row.regione === "Lazio" && ["B22", "B022"].includes(row.cdc)) locations.push(["Roma", "Via Crescenzio 17/A"]);
-    return locations.map(([name, street, coords]) => ({ name, street, coords, source: linkCampusCall }));
+  const official = PFI_BANDO_SITES.fonti.find(item =>
+    item.chiavi.includes(norm(row.universita)) && Object.hasOwn(item.sedi, row.regione)
+  );
+  if (official) {
+    const extra = official.eccezioni.filter(item => item.regione === row.regione && item.cdc.includes(row.cdc));
+    return [...official.sedi[row.regione], ...extra.map(item => item.sede)]
+      .map(site => ({ ...site, source: official.fonte }));
   }
   const locations = new Map();
   for (const entry of PFI_DETAILS[row.detailId]?.sediCorsi || []) {
@@ -429,7 +418,7 @@ function showInstitutionPosts(institution, matches) {
  }
 populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#uniRegion").onchange=syncInstitutionFilter;$("#onlyHolders").onchange=()=>{updateInstitutionOptions();search();};$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{++searchRevision;$("#onlyHolders").checked=true;updateInstitutionOptions();$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";syncInstitutionFilter();$("#searchStatus").textContent="";render([])};
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(q=>q.classList.remove("active"));b.classList.add("active");++searchRevision;$("#searchStatus").textContent="";mode=b.dataset.mode;$("#cdcFilters").classList.toggle("hidden",mode!=="cdc");$("#uniFilters").classList.toggle("hidden",mode!=="uni");render([])});
-$("#exportBtn").onclick=()=>{const head=["cdc","descrizione","universita","regione","posti","tipo","pagine"];const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const csv=[head.join(","),...rows.map(x=>[x.cdc,x.descrizione,x.universita,x.regione,x.tipo===2?"":x.posti,x.tipo===1?"centro capofila":x.tipo===2?"sede aggregata":"istituzione",x.pagina].map(q).join(","))].join("\r\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="posti_autorizzati_PFI_IV_ciclo_2026_27.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+window.PfiDatabaseExport?.bind(rows, courseSites, PFI_DETAILS, PFI_ADDRESSES, PFI_BANDO_SITES, quality);
 options();
 syncInstitutionFilter();
 })();
