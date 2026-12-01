@@ -1,11 +1,11 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 01/12/2026 alle 09:49 (ora italiana).
+Controllo eseguito il 01/12/2026 alle 21:25 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
 - **Link Campus University** — Domande dal 27/11/2026 17:00 al 18/12/2026 18:00 (ora italiana).
-- **UniCamillus Lazio** — Bando in definizione. 27 classi elencate dalla pagina Lazio.
+- **UniCamillus Lazio** — Sezione bando aggiornata. Visualizzato il collegamento ufficiale.
 
 ## Documenti ufficiali individuati
 
