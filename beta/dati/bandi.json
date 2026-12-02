@@ -1,7 +1,7 @@
 {
   "versione": 1,
   "annoAccademico": "2026/27",
-  "aggiornatoIl": "2026-12-01",
+  "aggiornatoIl": "2026-12-02",
   "bandi": [
     {
       "istituzione": "linkcampusuniversity",
@@ -10,16 +10,15 @@
         "Calabria"
       ],
       "titolo": "PF60 e PF30 riservato",
-      "apertura": "2026-11-27T17:00:00+01:00",
-      "scadenza": "2026-12-18T18:00:00+01:00",
-      "fonte": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
+      "fonte": "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27",
       "riferimento": "D.R. 4087 del 27/11/2026, artt. 6 e 9",
       "costo": "PF60: €2.500 + bollo; PF30: €2.000 + bollo. Il bando indica separatamente contributo di selezione ed esame finale.",
       "cdc": [
         "A034",
         "A028",
         "A050"
-      ]
+      ],
+      "stato": "avviso_successivo"
     },
     {
       "istituzione": "unicamillus",
@@ -61,7 +60,7 @@
       ]
     }
   ],
-  "controllatoIl": "2026-12-02T09:51+01:00",
+  "controllatoIl": "2026-12-02T21:19+01:00",
   "avvisi": [
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
@@ -75,7 +74,12 @@
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Decreto_integrazione_bando_n4045_19novembre2026.pdf",
-      "titolo": "Integrazione BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
+      "titolo": "[INTEGRAZIONE] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
+      "fonte": "Link Campus · PFI 2026/27"
+    },
+    {
+      "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/PROROGA_BANDO181226_30CFUAll2-36CFU_All5.pdf",
+      "titolo": "[PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
       "fonte": "Link Campus · PFI 2026/27"
     },
     {
