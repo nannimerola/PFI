@@ -1,7 +1,7 @@
 {
   "versione": 1,
   "annoAccademico": "2026/27",
-  "aggiornatoIl": "2026-12-02",
+  "aggiornatoIl": "2026-12-03",
   "bandi": [
     {
       "istituzione": "linkcampusuniversity",
@@ -11,8 +11,7 @@
       ],
       "titolo": "PF60 e PF30 riservato",
       "fonte": "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27",
-      "riferimento": "D.R. 4087 del 27/11/2026, artt. 6 e 9",
-      "costo": "PF60: €2.500 + bollo; PF30: €2.000 + bollo. Il bando indica separatamente contributo di selezione ed esame finale.",
+      "riferimento": "Bando ordinario, art. 6",
       "cdc": [
         "A034",
         "A028",
@@ -60,7 +59,7 @@
       ]
     }
   ],
-  "controllatoIl": "2026-12-02T21:19+01:00",
+  "controllatoIl": "2026-12-03T09:59+01:00",
   "avvisi": [
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
