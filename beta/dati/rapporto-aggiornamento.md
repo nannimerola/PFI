@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 06/12/2026 alle 20:16 (ora italiana).
+Controllo eseguito il 07/12/2026 alle 08:58 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -22,6 +22,7 @@ Controllo eseguito il 06/12/2026 alle 20:16 (ora italiana).
 
 ## Copertura delle fonti
 
-8 fonti senza errori registrati su 8.
+7 fonti senza errori registrati su 8.
+- Sapienza · TLC 2026/27 · [Errno 104] Connection reset by peer
 
 Le fonti giornalistiche servono alla scoperta. Le pagine senza estrazione strutturata alimentano l’elenco dei documenti ufficiali. I posti autorizzati dell’Allegato A restano nel database ministeriale originale.
