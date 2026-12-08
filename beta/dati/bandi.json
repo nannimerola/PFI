@@ -712,23 +712,8 @@
       "scadenza": "2026-12-18T15:00:00+01:00"
     }
   ],
-  "controllatoIl": "2026-12-08T20:24+01:00",
+  "controllatoIl": "2026-12-08T20:58+01:00",
   "avvisi": [
-    {
-      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/664-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Vincitori_di_concorso.pdf",
-      "titolo": "Bando 26-27 percorsi abilitanti docenti",
-      "fonte": "eCampus · PFI 2026/27"
-    },
-    {
-      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/735-26_Bando_Proroga_percorsi_abilitanti_-_Vincitori_di_concorso.pdf",
-      "titolo": "Bando Proroga percorsi abilitanti - Vincitori di concorso",
-      "fonte": "eCampus · PFI 2026/27"
-    },
-    {
-      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/720-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Contingentati.pdf",
-      "titolo": "Bando percorsi abilitanti A.A. 2026-2027 - Contingentati",
-      "fonte": "eCampus · PFI 2026/27"
-    },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
       "titolo": "BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati)",
@@ -768,6 +753,21 @@
       "url": "https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-1609-del-24-11-2026",
       "titolo": "Decreto Ministeriale n. 1609 del 24-11-2026 - Riserva dei posti per l’attivazione dei percorsi di formazione iniziale docenti per l’a.a. 2026/2027",
       "fonte": "MUR · D.M. 1611 e Allegato A"
+    },
+    {
+      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/664-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Vincitori_di_concorso.pdf",
+      "titolo": "Bando 26-27 percorsi abilitanti docenti",
+      "fonte": "eCampus · PFI 2026/27"
+    },
+    {
+      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/735-26_Bando_Proroga_percorsi_abilitanti_-_Vincitori_di_concorso.pdf",
+      "titolo": "Bando Proroga percorsi abilitanti - Vincitori di concorso",
+      "fonte": "eCampus · PFI 2026/27"
+    },
+    {
+      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/720-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Contingentati.pdf",
+      "titolo": "Bando percorsi abilitanti A.A. 2026-2027 - Contingentati",
+      "fonte": "eCampus · PFI 2026/27"
     }
   ]
 }
