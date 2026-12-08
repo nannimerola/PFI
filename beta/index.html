@@ -89,7 +89,7 @@
   </details>
 </section>
 
-<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><p class="note" id="bandoFreshness" role="status"></p><button type="button" id="refreshBandi" class="secondary">Aggiorna bandi</button> <a href="https://github.com/nannimerola/PFI/blob/main/beta/dati/rapporto-aggiornamento.md">Rapporto di aggiornamento</a><details id="betaNotices" hidden><summary>Documenti ufficiali individuati</summary><ul id="betaNoticesList"></ul></details><p class="note">I posti dei centri sono riportati sulla riga della capofila. Puoi mostrare le istituzioni aggregate nei dettagli dei risultati.</p></section>
+<section class="card"><h2>Fonte dei dati</h2><p>Il programma contiene le righe ricavate dall’Allegato A del decreto di autorizzazione dei posti. Non è necessario caricare il documento.</p><div id="dataStatus" class="status"></div><p class="note" id="bandoFreshness" role="status"></p><button type="button" id="refreshBandi" class="secondary">Cerca bandi</button> <a href="https://github.com/nannimerola/PFI/blob/main/beta/dati/rapporto-aggiornamento.md">Rapporto di aggiornamento</a><details id="betaNotices" hidden><summary>Documenti ufficiali individuati</summary><ul id="betaNoticesList"></ul></details><p class="note">I posti dei centri sono riportati sulla riga della capofila. Puoi mostrare le istituzioni aggregate nei dettagli dei risultati.</p></section>
 <section class="card" id="searchFilters"><h2>Cerca</h2><div class="tabs"><button class="active" data-mode="cdc">Per classe di concorso</button><button data-mode="uni">Per università</button></div>
 <div id="cdcFilters" class="grid"><div><label for="cdc">Classe di concorso</label><input id="cdc" list="cdcList" placeholder="Es. A034 o Chimiche"><datalist id="cdcList"></datalist></div><div><label for="region">Regione dei posti autorizzati</label><select id="region"><option value="">Tutte le regioni</option></select></div><div><label for="origin">Capoluogo di provincia di partenza</label><select id="origin"><option value="">Seleziona una località</option></select><p class="small" style="margin:5px 0 0">Elenco dei capoluoghi diviso per regione. Selezionando una località, il filtro dei risultati passa a “Tutte le regioni” e si disattiva.</p></div><div><label for="radius">Raggio massimo (km)</label><input id="radius" type="number" min="1" max="1500" placeholder="Es. 100"></div></div>
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><input id="institutionText" type="search" placeholder="Es. Tor Vergata" aria-label="Filtra università per nome"><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
@@ -154,7 +154,7 @@
 <form method="dialog"><button class="secondary">Chiudi confronto</button></form>
 <h2 id="comparisonTitle">Confronta percorsi</h2><div id="comparisonBody" class="comparisonGrid"></div>
 </dialog>
-<script src="beta-ui.js?v=2" defer></script>
+<script src="beta-ui.js?v=3" defer></script>
 <script src="ricerca.js?v=16" defer></script>
 <script>
 (() => {

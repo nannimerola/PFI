@@ -14,7 +14,9 @@ ROME = ZoneInfo("Europe/Rome")
 CYCLE = re.compile(r"2026\s*[/_–-]\s*(?:2027|27)|\b26[/_-]27\b|20262027", re.I)
 PFI = re.compile(r"abilitant|formazione\s+(?:iniziale|insegnanti)|\bpfi\b|(?:30|36|60)\s*cf[ua]", re.I)
 NOTICE = re.compile(r"\b(?:bando|rettifica|proroga|avviso|allegato|decreto)\b", re.I)
-OFFICIAL_HOSTS = ("mur.gov.it", "uniroma2.it", "uniroma1.it", "unilink.it", "unicamillus.org")
+OFFICIAL_HOSTS = ("mur.gov.it", "uniroma2.it", "uniroma1.it", "unilink.it", "unicamillus.org", "uniecampus.it")
+ECAMPUS_NAME = 'eCampus · PFI 2026/27'
+ECAMPUS_PAGE = 'https://www.uniecampus.it/didattica/formazione-post-lauream-mondo-scuola-e-percorsi-abilitanti-docenti/percorsi-abilitanti-di-formazione-iniziale-degli-insegnanti-dpcm-4/8/23'
 LINK_PAGE = "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27"
 
 
@@ -46,6 +48,8 @@ def official_notices(sources, state):
                 relevant = re.search(r"\b(?:1611|1609)\b|allegato[ _]+[ab](?:\b|_)", label, re.I)
             else:
                 relevant = CYCLE.search(description) and PFI.search(description) and NOTICE.search(description)
+            if source["nome"] == ECAMPUS_NAME:
+                relevant = relevant and re.match(r"bando\b", label, re.I) and not re.search(r"tutor", path, re.I)
             if relevant:
                 found[url] = {"url": url, "titolo": label, "fonte": source["nome"]}
     return sorted(found.values(), key=lambda record: (record["fonte"], record["titolo"]))
@@ -111,6 +115,112 @@ def apply_unicamillus(bando):
     return "Sezione bando aggiornata. Visualizzato il collegamento ufficiale."
 
 
+def ecampus_pdf_table(pdf):
+    if not pdf.startswith(b"%PDF-"):
+        raise ValueError("Il bando eCampus non è un PDF leggibile")
+    result = subprocess.run(["pdftotext", "-layout", "-", "-"], input=pdf,
+                            capture_output=True, check=True, timeout=20)
+    _, marker, table = result.stdout.decode().replace("\f", "\n").partition("TABELLA A")
+    if not marker:
+        raise ValueError("Tabella A eCampus non identificata")
+    return table
+
+
+def ecampus_classes(pdf):
+    table = ecampus_pdf_table(pdf)
+    regions = json.loads((ROOT.parent.parent / "dati" / "posti.json").read_text())["regioni"]
+    region_pattern = "|".join(re.escape(region.upper()) for region in regions)
+    header = r"^ *REGIONE +CLASSI DI CONCORSO +POSTI *$"
+    code = r"^\s*(?:[A-Z-]+(?: +[A-Z-]+)* +)?([A-Z]{1,2}\d{2,3})\s*[-–]"
+    result = {}
+    for block in re.split(header, table, flags=re.M)[1:]:
+        region = re.findall(rf"^ *(?:({region_pattern}))(?: +.*)? *$", block, re.M)
+        if not region and re.search(r"^ *EMILIA {2,}", block, re.M) and re.search(r"^ *ROMAGNA +", block, re.M):
+            region = ["EMILIA-ROMAGNA"]
+        if len(set(region)) != 1:
+            raise ValueError("Regione eCampus non identificata in una sezione")
+        name = next(item for item in regions if item.upper() == region[0])
+        if name in result:
+            raise ValueError("Regione eCampus ripetuta")
+        rows = re.split(code, block, flags=re.M)[1:]
+        classes = set()
+        total = None
+        subtotal = 0
+        for index, (raw, details) in enumerate(zip(rows[::2], rows[1::2])):
+            places = re.findall(r"^.* {3,}(\d+) *$", details, re.M)
+            if index == len(rows)//2-1 and len(places) == 2:
+                total = int(places.pop())
+            if len(places) != 1:
+                raise ValueError(f"{name}, {raw}: numero di posti del bando non univoco")
+            subtotal += int(places[0])
+            if int(places[0]) > 0:
+                classes.add(re.sub(r"^([AB])(\d{2})$", r"\g<1>0\2", raw))
+        if not rows or subtotal != total:
+            raise ValueError(f"{name}: totale dei posti non verificabile ({subtotal}, {total})")
+        result[name] = sorted(classes)
+    if not result:
+        raise ValueError("Nessuna regione nella tabella eCampus")
+    return result
+
+
+def apply_ecampus(bando, notices):
+    winners = bando["tipo"] == "vincitori"
+    selection = (r"proroga.*vincitori" if winners else r"\bcontingentati\b")
+    charset, payload = official_read(ECAMPUS_PAGE)
+    page = payload.decode(charset, errors="replace")
+    if not re.search(r"BANDI DI ATTIVAZIONE 2026/2027", page, re.I):
+        raise ValueError("Sezione eCampus del ciclo non riconosciuta")
+    candidates = [row for row in notices if row["fonte"] == ECAMPUS_NAME and
+                  re.search(selection, row["titolo"], re.I) and
+                  urlsplit(row["url"]).path.lower().endswith(".pdf")]
+    if len(candidates) != 1:
+        raise ValueError("Documento eCampus non univoco nella pagina ufficiale")
+    date = r"(\d{1,2})\s+([a-z]+)\s+(\d{4})"
+    hour = r"(\d{1,2}[:.]\d{2})"
+    interval = re.compile(r"è attiva\s+dal\s+"+date+r"\s+(?:alle\s+)?ore\s+"+hour+
+                          r".*?entro\s+e\s+non\s+oltre\s+le\s+ore\s+"+hour+r"\s+del\s+"+date, re.I)
+    matches = []
+    for item in re.findall(r"<li\b[^>]*>(.*?)</li>", page, re.I | re.S):
+        text = " ".join(re.sub(r"<[^>]*>", " ", item).split())
+        if re.search(selection, text, re.I):
+            matches.extend(interval.findall(text))
+    if len(matches) != 1:
+        raise ValueError("Date eCampus non univoche")
+    months = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+
+    def parse(day, month, year, time):
+        if month.lower() not in months:
+            raise ValueError("Mese eCampus non riconosciuto")
+        month_number = months.index(month.lower()) + 1
+        return datetime.strptime(f"{day}/{month_number}/{year} {time.replace('.', ':')}",
+                                 "%d/%m/%Y %H:%M").replace(tzinfo=ROME)
+
+    day, month, year, start_time, end_time, end_day, end_month, end_year = matches[0]
+    start = parse(day, month, year, start_time)
+    end = parse(end_day, end_month, end_year, end_time)
+    if start.year != 2026 or end.year not in (2026, 2027) or end <= start:
+        raise ValueError("Intervallo eCampus incompatibile con il ciclo")
+    _, pdf = official_read(candidates[0]["url"])
+    if not pdf.startswith(b"%PDF-"):
+        raise ValueError("Documento eCampus non leggibile")
+    if winners:
+        originals = [row["url"] for row in notices if row["fonte"] == ECAMPUS_NAME and
+                     re.search(r"vincitori", urlsplit(row["url"]).path, re.I) and
+                     not re.search(r"proroga|rettifica", row["titolo"], re.I)]
+        if len(originals) != 1:
+            raise ValueError("Bando originario eCampus per vincitori non univoco")
+        _, original = official_read(originals[0])
+        table = ecampus_pdf_table(original)
+        classes = sorted(set(re.findall(r"^ *([AB]\d{3}|[A-Z]{2}\d{2}) +", table, re.M)))
+        if not classes:
+            raise ValueError("Classi del bando eCampus per vincitori non riconosciute")
+        bando.update(cdc=classes, bandoOriginario=originals[0])
+    else:
+        bando["cdcPerRegione"] = ecampus_classes(pdf)
+    bando.update(apertura=start.isoformat(), scadenza=end.isoformat(), fonte=candidates[0]["url"])
+    bando.pop("stato", None)
+    return f"Domande dal {start:%d/%m/%Y %H:%M} al {end:%d/%m/%Y %H:%M} (ora italiana)."
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", type=Path, required=True)
@@ -131,7 +241,8 @@ def main():
     lines = ["# Rapporto aggiornamento automatico PFI · beta", "",
              f"Controllo eseguito il {now:%d/%m/%Y alle %H:%M} (ora italiana).", "",
              "## Bandi nelle schede di ricerca", ""]
-    names = {"linkcampusuniversity": "Link Campus University", "unicamillus": "UniCamillus Lazio"}
+    names = {"linkcampusuniversity": "Link Campus University", "unicamillus": "UniCamillus Lazio",
+             "universitatelematicaecampus": "eCampus"}
     changed = False
     for bando in data["bandi"]:
         before = dict(bando)
@@ -140,6 +251,8 @@ def main():
                 message = apply_link(bando, notices)
             elif bando["istituzione"] == "unicamillus":
                 message = apply_unicamillus(bando)
+            elif bando["istituzione"] == "universitatelematicaecampus":
+                message = apply_ecampus(bando, notices)
             else:
                 continue
         except (OSError, ValueError, subprocess.SubprocessError) as error:

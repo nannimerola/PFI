@@ -22,7 +22,9 @@ window.PfiBeta = (() => {
   function offers(row){
     const key = normalized(row.universita);
     return bandi.bandi.filter(b => key.startsWith(b.istituzione) &&
-      (!b.regioni?.length || b.regioni.includes(row.regione)) && (!b.cdc?.length || b.cdc.includes(row.cdc)));
+      (!b.regioni?.length || b.regioni.includes(row.regione)) && (!b.cdc?.length || b.cdc.includes(row.cdc)) &&
+      (!b.cdcPerRegione || b.cdcPerRegione[row.regione]?.includes(row.cdc)) &&
+      (b.tipo!=="contingentati" || b.cdcPerRegione) && (b.tipo!=="vincitori" || b.cdc?.length));
   }
   function status(b, now=Date.now()){
     if (b.verificaSospesa) return ["Controllo non concluso · consulta la fonte", "pending"];
@@ -43,7 +45,7 @@ window.PfiBeta = (() => {
     if (!found.length) return '<div class="callInfo small"><span class="statusTag pending">Bando da verificare</span>'+officialLink(profile?.paginaPFI,"Pagina PFI")+'</div>';
     return found.map(b => {
       const [label, kind] = status(b);
-      return '<div class="callInfo small"><strong>'+escape(b.titolo)+'</strong><br><span class="statusTag '+kind+'">'+escape(label)+'</span>'+officialLink(b.fonte,"Fonte ufficiale")+'</div>';
+      return '<div class="callInfo small"><strong>'+escape(b.titolo)+'</strong><br><span class="statusTag '+kind+'">'+escape(label)+'</span>'+officialLink(b.fonte,b.bandoOriginario ? "Proroga" : "Bando ufficiale")+officialLink(b.bandoOriginario,"Bando originario")+'</div>';
     }).join("");
   }
   function beginResults(){available.clear();}
@@ -140,13 +142,19 @@ window.PfiBeta = (() => {
       rerunSearch?.();
     }catch{
       try{
-        if (!bandi.controllatoIl) bandi=await readBandi(new URL("dati/bandi.json",publicUrl));
+        const published=await readBandi(new URL("dati/bandi.json",publicUrl));
+        if (!bandi.controllatoIl || Date.parse(published.controllatoIl)>=Date.parse(bandi.controllatoIl)) bandi=published;
+        showFreshness();
         rerunSearch?.();
-      }catch{}
-      showFreshness("Aggiornamento non raggiungibile. È in uso l’ultima copia disponibile.");
+      }catch{
+        showFreshness("Aggiornamento non raggiungibile. È in uso l’ultima copia disponibile.");
+      }
     }finally{button.disabled=false;}
   }
-  $("refreshBandi").onclick=refresh;
+  $("refreshBandi").onclick=async()=>{
+    await refresh();
+    if (!$("betaNotices").hidden) $("betaNotices").open=true;
+  };
   showFreshness();
   void refresh();
   return {callInfo,beginResults,compareControl,searchLink,clearSearchLink,onRefresh:fn=>{rerunSearch=fn;}};
