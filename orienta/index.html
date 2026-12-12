@@ -56,9 +56,10 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 <label class="tick" id="student-flag"><input type="checkbox" id="enrolled">Sono laureando/a o frequento un corso AFAM di II livello</label>
 <p class="hint" id="student-hint" hidden>Per il PF60 puoi fare domanda con riserva se sei già iscritto al corso che dà accesso alla classe. Per un corso di laurea a ciclo unico servono almeno 180 CFU. Per sostenere la prova finale devi aver conseguito il titolo e i CFU disciplinari richiesti, entro il termine indicato dall’ateneo.</p>
 <div id="degree-box" class="catalog-picker" hidden>
-<label for="degree">Codice o nome del titolo</label>
-<input id="degree" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pfi-suggerimenti" autocomplete="off" placeholder="Es. LM-54, Lettere, Biotecnologie sanitarie">
+<label for="degree">Titolo di laurea o di studio (codice e denominazione)</label>
+<input id="degree" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pfi-suggerimenti" aria-describedby="degree-search-help" autocomplete="off" placeholder="Es. LM-54, Lettere, Biotecnologie sanitarie">
 <ul id="pfi-suggerimenti" role="listbox" aria-label="Titoli di studio suggeriti" hidden></ul>
+<small id="degree-search-help">Cerca per codice (es. LM-54, 62/S) o per nome, anche parziale (es. chimica, ingegneria). Seleziona un suggerimento: il campo mostrerà codice e denominazione.</small>
 </div>
 <div id="matches" hidden><label class="tick"><input id="confirmed-only" type="checkbox">Mostra solo le classi con requisiti soddisfatti</label><div id="catalog-matches"></div></div>
 <label id="diploma-box" hidden>Diploma o combinazione di titoli nella classe<select id="diploma"></select></label>
@@ -259,24 +260,45 @@ function buildSuggestionIndex() {
 }
 const titleIndex = buildSuggestionIndex();
 const italianOrder = new Intl.Collator('it',{numeric:true,sensitivity:'base'});
-const suggestionLimit = 12;
+const suggestionLimit = 25;
+const titleDisplay = item => item.code ? item.code+" — "+item.name : item.name;
+function categoryMatches(item, category) {
+ return category==='diploma' ? ['diploma','diploma_vo','its'].includes(item.type) : item.type===category;
+}
+function currentTitle(item, classRecord) {
+ return [...item.entries].some(({r})=>r.corrente&&(!classRecord||r===classRecord));
+}
+function resolveDegree(value, category) {
+ const raw = value.trim(), key = normalized(raw), code = degreeCode(raw);
+ if (!raw) return '';
+ if (code) return code;
+ const matches = titleIndex.filter(item=>item.code&&categoryMatches(item,category)&&currentTitle(item,null)&&
+   (normalized(titleDisplay(item))===key || item.terms.includes(key)));
+ const codes = [...new Set(matches.map(item=>degreeCode(item.code)||packed(item.code)))];
+ return codes.length===1 ? codes[0] : '';
+}
+function wordMatches(query, word) {
+ if (word.startsWith(query)) return true;
+ // Italian adjective inflections: chimica/chimiche/chimico/chimici.
+ const stem = token => token.replace(/(?:che|chi|ca|co|ci|ce)$/,'c').replace(/[aeio]$/,'');
+ return query.length>=5 && stem(query).length>=4 && stem(query)===stem(word);
+}
 function suggestionMatches(value, category, classRecord) {
  const terms = normalized(value);
  const code = degreeCode(value)||packed(value);
- if (!terms) return [];
  return titleIndex.flatMap(item=>{
-  const categoryMatch = category==='afam' ? item.type==='afam' : category==='lm' ? item.type==='lm' :
-   category==='diploma' ? ['diploma','diploma_vo','its'].includes(item.type) : item.type===category;
-  if (!categoryMatch) return [];
-  const itemCode = item.code && packed(item.code);
-  let score = itemCode && itemCode===code ? 0 : itemCode && itemCode.startsWith(code) ? 1 : Infinity;
+  if (!categoryMatches(item,category)) return [];
+  const itemCode = item.code && (degreeCode(item.code)||packed(item.code));
+  const fullName = normalized(titleDisplay(item));
+  let score = !terms ? 5 : itemCode && itemCode===code || fullName===terms ? 0 :
+   itemCode && itemCode.startsWith(code) || fullName.startsWith(terms) ? 1 : Infinity;
   for (const name of item.terms) {
    if (name.startsWith(terms)) score = Math.min(score,2);
    else if ((' '+name).includes(' '+terms)) score = Math.min(score,3);
-   else if (terms.split(' ').every(part=>name.split(' ').some(word=>word.startsWith(part)))) score = Math.min(score,4);
+   else if (terms.split(' ').every(part=>name.split(' ').some(word=>wordMatches(part,word)))) score = Math.min(score,4);
   }
   if (!Number.isFinite(score)) return [];
-  if (![...item.entries].some(({r})=>r.corrente&&(!classRecord||r===classRecord))) return [];
+  if (!currentTitle(item,classRecord)) return [];
   return [{item,score}];
  }).sort((a,b)=>a.score-b.score||italianOrder.compare(a.item.code||a.item.name,b.item.code||b.item.name))
    .slice(0,suggestionLimit).map(({item})=>item);
@@ -288,7 +310,7 @@ const find = code => records.get(code) || records.get(aliases.get(code)?.classe)
 function titles(row, code, kind) {
   return row?.titoli_codificati.filter(title=>packed(title.codice)===degreeCode(code) && title.categoria===kind) || [];
 }
-return {data,records,aliases,find,titles,suggestionMatches,titleIndex,normalized,typeLabels,degreeCode,packed};
+return {data,records,aliases,find,titles,suggestionMatches,titleIndex,normalized,typeLabels,degreeCode,packed,titleDisplay,resolveDegree};
 })();
 const normalize = text => text.toUpperCase().replace(/[\s–—-]/g, "");
 function classCode(text) {
@@ -409,7 +431,7 @@ function current() {
   const studyTitle = value("title");
   const enrolled = byId("enrolled").checked && ["lm","afam"].includes(studyTitle);
   return {code:classCode(value("cdc")),title:enrolled ? "student" : studyTitle,studyTitle,
-    degree:codingKinds.includes(studyTitle) ? degreeCode(value("degree")) : value("degree"),diploma:value("diploma"),
+    degree:codingKinds.includes(studyTitle) ? catalog.resolveDegree(value("degree"),studyTitle) : value("degree"),diploma:value("diploma"),
     student:value("student"),qualification:byId("qualified-same").checked ? "same" : byId("qualified").checked ? value("qualification") : "none",
     contest:value("contest"),basis:value("basis"),old24:value("old24"),iefp:byId("iefp").checked};
 }
@@ -1276,7 +1298,7 @@ function suggestTitles() {
   const row = catalog.find(classCode(value("cdc")));
   titleSuggestions = catalog.suggestionMatches(value("degree"),value("title"),mode==="class" ? row : null);
   for (const [index,title] of titleSuggestions.entries()) {
-    const item = el(titleMenu,"li",title.code ? title.code+" · "+title.name : title.name);
+    const item = el(titleMenu,"li",catalog.titleDisplay(title));
     item.id = "pfi-suggerimento-"+index;
     item.dataset.index = index;
     item.setAttribute("role","option");
@@ -1289,21 +1311,29 @@ function suggestTitles() {
 function pickTitle(index) {
   const title = titleSuggestions[index];
   if (!title) return;
-  titleInput.value = title.code || title.name;
+  titleInput.value = codingKinds.includes(value("title")) ? catalog.titleDisplay(title) : title.code || title.name;
   hideTitles();
   refresh();
 }
 titleInput.addEventListener("input",suggestTitles);
 titleInput.addEventListener("focus",suggestTitles);
-titleInput.addEventListener("blur",hideTitles);
+titleInput.addEventListener("blur",()=>{
+  const kind=value("title");
+  if (codingKinds.includes(kind)) {
+    const code=catalog.resolveDegree(titleInput.value,kind);
+    const item=code && catalog.suggestionMatches(code,kind,null).find(t=>(catalog.degreeCode(t.code)||catalog.packed(t.code))===code);
+    if(item) {titleInput.value=catalog.titleDisplay(item);refresh();}
+  }
+  hideTitles();
+});
 titleInput.addEventListener("keydown",event=>{
   if (event.isComposing) return;
   if (event.key==="Escape" && !titleMenu.hidden) {
     event.preventDefault();
     hideTitles();
-  } else if (event.key==="Enter" && activeTitle>=0) {
+  } else if (event.key==="Enter" && (activeTitle>=0 || titleSuggestions.length===1)) {
     event.preventDefault();
-    pickTitle(activeTitle);
+    pickTitle(activeTitle>=0 ? activeTitle : 0);
   } else if (["ArrowDown","ArrowUp"].includes(event.key)) {
     if (titleMenu.hidden) suggestTitles();
     if (!titleSuggestions.length) return;
