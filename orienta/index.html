@@ -22,6 +22,7 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 .catalog-picker{position:relative}.catalog-picker ul{position:absolute;z-index:2;inset:100% 0 auto;margin:4px 0 0;padding:4px 0;list-style:none;max-height:16rem;overflow:auto;background:var(--paper);border:1px solid #a9bdc3;border-radius:8px;box-shadow:0 8px 18px #11283726}.catalog-picker li{padding:7px 11px;cursor:pointer}.catalog-picker li:hover,.catalog-picker [aria-selected="true"]{background:#eaf8f5}.catalog-picker small{margin:0}.catalog-sheet{border:1px solid var(--line);border-radius:8px;padding:9px 12px;overflow-wrap:anywhere}.catalog-sheet details{margin-top:.55rem}.catalog-sheet p{margin:.4rem 0}.catalog-text{white-space:pre-line}.matches button[aria-current="true"]{border-color:var(--accent);background:#eaf8f5}.matches+small{margin:.5rem 0}
 .cfu-entry{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;align-items:end}.cfu-entry button{min-height:44px}.cfu-profile{list-style:none;padding:0;margin:8px 0}.cfu-profile li{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px}.cfu-profile span{flex:1;min-width:8rem}.cfu-profile button{padding:4px 8px;font-size:.85rem}.cfu-message:empty{display:none}.cfu-message{margin:.5rem 0 0}.cfu-box{margin-bottom:14px}.cfu-box>p{margin:.4rem 0}.cfu-count{display:block;font-size:.86rem;color:var(--muted)}@media(max-width:520px){.cfu-entry{grid-template-columns:2fr 1fr}.cfu-entry button{grid-column:1 / -1}}
 #step-credits .catalog-sheet,#credits-feedback{margin-top:12px}
+.requirement-source{display:block;color:var(--muted);font-weight:400;margin-top:.3rem;line-height:1.45}
 #requirement-flags label{padding:5px 0;margin:0}
 #requirement-flags label:first-child{margin-top:6px}
 @media(max-width:490px){.steps li{flex-wrap:wrap;align-content:flex-start;font-size:.78rem}}
@@ -76,7 +77,8 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 <h2 id="credits-head" tabindex="-1">Verifica i requisiti del titolo</h2>
 <p id="credits-selection" class="muted"></p>
 <div id="credits-box" class="hint requirements-check">
-<p>Spunta le condizioni che soddisfi. Quando una voce elenca più SSD con «o», controlla la soglia usando gli SSD indicati in quella voce.</p>
+<p>Spunta ogni requisito che puoi confermare. Le voci lasciate vuote restano da verificare.</p>
+<p id="credits-ssd-help" hidden>Se la voce raggruppa più SSD con «o», usa i crediti degli SSD indicati per verificare la soglia di quella voce.</p>
 <p id="credits-allocation" hidden>Il totale include le quote indicate sotto. Quando due quote ammettono lo stesso SSD, usa porzioni distinte dei crediti disponibili per raggiungere le due soglie.</p>
 <div id="requirement-flags"></div>
 </div>
@@ -485,11 +487,24 @@ function synchronizeSheet(data) {
     }
   }
 }
+function proseTitleEntries(row, degree, kind) {
+  const selected = catalog.normalized(degree);
+  if (!selected || !["vo","afam"].includes(kind)) return [];
+  const column = row.titoli[kind==="afam" ? "lm" : "vo"] || "";
+  const chunks = column.split(/\n\s*\n|\n(?=\s*(?:Laure[ae]|Diplom[ai]|DA(?:SL|CS|PL|RL)?|DISL|LM(?:G|R)?\s*[-/0-9])\b)/i);
+  return chunks.map(text=>{
+    const refs = [...text.matchAll(/\((\d{1,2})\)/g)].map(match=>match[1]);
+    const content = catalog.normalized(text.replace(/\(\d{1,2}\)/g," ").replace(/\b(\p{L}+)-\s*\n(\p{L}+)/gu,"$1$2"));
+    if (!(" "+content+" ").includes(" "+selected+" ")) return null;
+    return {text:text.replace(/\s+/g," ").trim(),refs};
+  }).filter(Boolean);
+}
 function studyNotes(code, degree, kind) {
   const row = catalog.find(code);
+  if (!row || !degree) return [];
   const matches = catalog.titles(row,degree,kind);
-  if (!matches.length) return [];
-  const refs = [...new Set(matches.flatMap(title=>title.note))];
+  const entries = codingKinds.includes(kind) ? matches.map(title=>({refs:title.note})) : proseTitleEntries(row,degree,kind);
+  const refs = [...new Set(entries.flatMap(entry=>entry.refs))];
   return refs.map(ref=>row.note_indice[ref] || "Vedi nota "+ref+" nella tabella.");
 }
 function titleOptions(code, degree, kind) {
@@ -503,22 +518,16 @@ function titleOptions(code, degree, kind) {
     return matchesKind && (item.code===degree || item.terms.includes(name)) && [...item.entries].some(entry=>entry.r===row);
   });
 }
-function conditions(data) {
-  const {code,degree,studyTitle:kind} = data;
-  const row = catalog.find(code);
-  if (!row || !titleOptions(code,degree,kind)) return [];
-  if (codingKinds.includes(kind)) {
-    const exact = row.codice==="A041" && studyNotes(code,degree,kind).every(note=>!note.includes("MAT/08")) ?
-      [] : rules(row.codice,degree,kind);
-    if (exact.length) return exact;
-    if (studyNotes(code,degree,kind).length || /\([a-z]\)/i.test(row.codici_stampati) || row.stato) {
-      return ["Ho verificato di soddisfare tutte le condizioni applicabili al mio titolo indicate nella scheda."];
-    }
-    return [];
-  }
-  if (kind==="vo" && vo[row.codice] && voTitles(vo[row.codice]).includes(degree)) return rules(row.codice,degree,kind);
-  return ["Ho verificato la denominazione del titolo e tutte le condizioni applicabili, inclusi eventuali esami, date e titoli congiunti."];
+function curatedConditions(data, row, notes) {
+  if (data.studyTitle==="vo") return rules(row.codice,data.degree,"vo");
+  if (!codingKinds.includes(data.studyTitle) || !notes.length) return [];
+  if (row.codice==="A041" && notes.every(note=>!note.includes("MAT/08"))) return [];
+  return rules(row.codice,data.degree,data.studyTitle);
 }
+const classRequirements = {
+  A023:{note:"a",label:"Possiedo un titolo di specializzazione per l’insegnamento dell’italiano L2 tra quelli riconosciuti."},
+  A055:{note:"a",label:"Possiedo il diploma di conservatorio o accademico di primo livello per lo specifico strumento."}
+};
 const ownedCredits = new Map();
 let relevantSsd = [];
 const sectorPattern = /\b[A-Z]{2,}(?:-[A-Z]{1,})*\/\d{2}\b/g;
@@ -570,20 +579,89 @@ function creditBreakdown(note) {
     ...clauses.map(clause=>({label:clause.replace(/^almeno /i,"")+".",breakdown:true}))
   ];
 }
-function creditChecks(data) {
-  const labels = conditions(data);
-  const row = catalog.find(data.code);
-  const refs = studyNotes(data.code,data.degree,data.studyTitle);
-  if (labels.length && labels.every(label=>knownThresholds.has(label))) return labels.map(label=>knownThresholds.get(label));
-  if (refs.length && !/\([a-z]\)/i.test(row.codici_stampati)) {
-    if (refs.length===1) {
-      const breakdown = creditBreakdown(refs[0]);
-      if (breakdown.length) return breakdown;
-    }
-    const parts = refs.map(simpleNumericNote);
-    if (parts.every(part=>part.length)) return parts.flat();
+const hasCreditTerms = text => /\b(?:CFU|CFA|SSD|credit[oi])\b/i.test(text);
+const hasCreditCheck = check => Boolean(check.sectors || check.breakdown);
+function noteCheck(note) {
+  const qualification = /^(?:purché )?congiunt[oaie] (?:ad? |all[’'])abilitazione (?:ad? )?(.+)$/i.exec(note);
+  if (qualification) {
+    return {label:"Possiedo l’abilitazione a "+qualification[1].replace(/\.$/,"")+".",source:note};
   }
-  return labels.map(label=>({label}));
+  const time = /^(?:purché )?conseguit[oaie] entro (.+)$/i.exec(note);
+  if (time) return {label:"Ho conseguito il titolo entro "+time[1].replace(/\.$/,"")+".",source:note};
+  if (/^Vedi nota \d+ nella tabella\.$/.test(note)) {
+    return {label:"Ho controllato nella tabella il requisito indicato dalla "+note.slice(5).replace(/\.$/,"")+
+      " e lo soddisfo.",source:note};
+  }
+  if (note.length<=180) return {label:note[0].toUpperCase()+note.slice(1)};
+  return {label:hasCreditTerms(note) ? "Soddisfo il requisito indicato per il mio piano di studi." :
+    "Soddisfo la condizione riportata nella nota.",source:note};
+}
+function annualExamChecks(note) {
+  const match = /un corso annuale, o due semestrali, per ciascuna delle seguenti aree ([^:]+): (.+)\.$/i.exec(note);
+  if (!match) return [];
+  const areas = match[2].split(", ");
+  if (areas.length<2 || areas.some(area=>/[;:.]/.test(area))) return [];
+  return areas.map(area=>({label:"Ho un corso annuale o due semestrali in "+area+".",source:match[1]+"."}));
+}
+function creditChecks(data) {
+  const row = catalog.find(data.code);
+  if (!row || !titleOptions(data.code,data.degree,data.studyTitle)) return [];
+  const notes = studyNotes(data.code,data.degree,data.studyTitle);
+  const extra = [];
+  const classRule = classRequirements[row.codice];
+  if (classRule && row.note_indice[classRule.note]) {
+    extra.push({label:classRule.label,source:row.note_indice[classRule.note]});
+  }
+  if (row.codice==="A053" || row.stato) {
+    extra.push({label:"Ho controllato per quale insegnamento o classe il titolo è utilizzabile.",
+      source:row.stato || row.note_indice.a+" "+row.note_indice.b});
+  }
+  const curated = curatedConditions(data,row,notes);
+  if (curated.length) {
+    return [...curated.map(label=>knownThresholds.get(label) || {label}),...extra];
+  }
+  if (notes.length===1) {
+    const breakdown = creditBreakdown(notes[0]);
+    if (breakdown.length) return [...breakdown,...extra];
+    const numeric = simpleNumericNote(notes[0]);
+    if (numeric.length) return [...numeric,...extra];
+    const exams = annualExamChecks(notes[0]);
+    if (exams.length) return [...exams,...extra];
+    return [noteCheck(notes[0]),...extra];
+  }
+  if (notes.length>1) {
+    // Multiple references can encode distinct routes, dates or disciplines. The extracted
+    // references alone do not establish which of those conditions must be combined.
+    return [{label:"Ho individuato le condizioni applicabili al mio titolo e le soddisfo.",sources:notes},...extra];
+  }
+  if (codingKinds.includes(data.studyTitle)) return extra;
+  const kind = data.studyTitle;
+  const name = catalog.normalized(data.degree);
+  const matchingTitle = catalog.titleIndex.find(item=>(kind==="diploma" ? ["its","diploma","diploma_vo"].includes(item.type) : item.type===kind) &&
+    (item.code===data.degree || item.terms.includes(name)) && [...item.entries].some(entry=>entry.r===row));
+  if (matchingTitle?.type==="its") {
+    const item = catalog.data.its_academy.find(entry=>entry.classe===row.codice && entry.figura===matchingTitle.code);
+    return [{label:"Possiedo il diploma ITS Academy «"+matchingTitle.name+"».",source:item?.condizione},
+      {label:"Ho verificato di possedere anche gli eventuali titoli congiunti richiesti per questa figura.",
+        source:"Controlla nella scheda della classe la corrispondenza ITS Academy e i titoli richiesti."},...extra];
+  }
+  if (kind==="diploma" && /^qualsiasi diploma/.test(name)) {
+    const column = row.titoli[matchingTitle?.category || "diploma"]?.replace(/\s+/g," ") || "";
+    const route = column.match(/Qualsiasi Diploma.+?purché congiunt[oaie] (.+)$/i);
+    if (route) return [
+      {label:"Possiedo un diploma di istruzione secondaria di secondo grado."},
+      {label:"Possiedo anche il titolo congiunto previsto per questa voce.",source:route[1]},...extra
+    ];
+  }
+  const entries = proseTitleEntries(row,data.degree,kind);
+  if (entries.length===1 && /\b(?:purché|congiunt[oaie]|conseguit[oaie] entro)\b/i.test(entries[0].text)) {
+    return [noteCheck(entries[0].text),...extra];
+  }
+  return [{label:kind==="diploma" ? "Il mio diploma corrisponde alla voce della tabella, per indirizzo, articolazione e opzione." :
+    "La denominazione e l’ordinamento del mio titolo corrispondono alla voce della tabella.",
+    source:entries.length===1 ? entries[0].text : data.degree},
+    {label:"Ho controllato nella scheda eventuali condizioni aggiuntive per il mio titolo e le soddisfo.",
+      source:"Apri la tabella della classe e verifica eventuali esami, date limite e titoli congiunti associati alla voce."},...extra];
 }
 function creditResult(rule,manual=false) {
   if (!rule.sectors) return {satisfied:manual};
@@ -753,7 +831,7 @@ function showInputs(data) {
   if (known) {
     el(requirements,"strong","Requisiti del titolo per "+data.code);
     if (specificNotes.length) list(requirements,specificNotes);
-    else if (codingKinds.includes(kind) && !conditions(data).length) {
+    else if (codingKinds.includes(kind) && !creditChecks(data).length) {
       el(requirements,"div","Titolo riportato nella tabella senza un rinvio a requisiti disciplinari specifici per questa laurea. Consulta le eventuali condizioni generali della classe.");
     } else {
       el(requirements,"div","Controlla la voce, le condizioni e i titoli congiunti nella scheda ministeriale.");
@@ -765,6 +843,7 @@ function showInputs(data) {
   const flags = byId("requirement-flags");
   const context = flagKey(data);
   const hasProfile = hasCreditProfile();
+  show("credits-ssd-help",required.some(hasCreditCheck));
   show("credits-allocation",required.some(check=>check.breakdown));
   show("cfu-box",required.some(check=>check.sectors) && relevantSsd.length>0);
   if (flags.dataset.context !== context) {
@@ -782,6 +861,8 @@ function showInputs(data) {
       const text = el(label,"span");
       el(text,"span",check.label);
       el(text,"small",null,"cfu-count");
+      if (check.source) el(text,"small",check.source,"requirement-source");
+      if (check.sources) for (const note of check.sources) el(text,"small",note,"requirement-source");
     });
   }
   const manual = confirmed.get(context) || [];
@@ -809,16 +890,16 @@ function creditCheck(data) {
     const state = states[index];
     const detail = check.sectors && (hasCreditProfile())
       ? " "+creditNumber.format(state.total)+" / "+creditNumber.format(check.min)+" CFU rilevati." : "";
-    return (state.satisfied ? "Confermato · " : "Da completare o verificare · ")+check.label+detail;
+    const description = check.sources?.join(" ") || check.label+(check.source ? " "+check.source : "");
+    return (state.satisfied ? "Confermato · " : "Da verificare · ")+description+detail;
   });
   if (!missing.length) return {state:"ok",lines};
-  const credits = codingKinds.includes(data.studyTitle);
-  if (credits && data.title === "student") {
-    lines.push("Per il PF60 puoi fare domanda con riserva se rientri nei requisiti del bando. Consegui il titolo e integra i CFU disciplinari mancanti entro il termine fissato dall’ateneo per la prova finale.");
+  const credits = required.some((check,index)=>!states[index].satisfied && hasCreditCheck(check));
+  if (data.title === "student") {
+    lines.push("Per il PF60 puoi fare domanda con riserva se rientri nei requisiti del bando. Consegui il titolo e soddisfa i requisiti entro il termine fissato dall’ateneo.");
     return {state:"conditional",lines};
   }
-  if (credits) lines.push("Consegui i CFU disciplinari mancanti entro il termine stabilito dal bando. Per chi ha già conseguito il titolo, verifica il possesso dei CFU entro la chiusura delle domande, salvo diversa previsione espressa.");
-  else lines.push("Controlla le condizioni della tabella, comprese le eventuali salvaguardie, con il bando dell’ateneo.");
+  if (credits) lines.push("Se mancano CFU disciplinari, verifica il termine per acquisirli nel bando dell’ateneo.");
   return {state:"missing",lines};
 }
 function serviceData(code) {
@@ -877,7 +958,7 @@ function titleCheck(data) {
   if (isItp && ["lm","ls","student"].includes(data.title)) return {state:"pending",lines:["Verifica il diploma o la combinazione di titoli previsti per questa classe ITP dalla tabella B."]};
   if (data.title === "student" && data.studyTitle === "lm" && data.student === "under") return {state:"missing",lines:["Per iscriversi al PF60 durante un corso a ciclo unico servono almeno 180 CFU."]};
   if (data.title === "student" && data.studyTitle === "lm" && !data.student) return {state:"pending",lines:["Indica il tipo di corso in svolgimento e, se è a ciclo unico, se hai raggiunto 180 CFU."]};
-  if (data.title === "diploma" && info?.diplomas && /^\d+$/.test(data.diploma)) {
+  if (data.title === "diploma" && !titleOptions(data.code,data.degree,data.studyTitle) && info?.diplomas && /^\d+$/.test(data.diploma)) {
     const selected = info.diplomas[Number(data.diploma)];
     if (selected.includes("verifica") || selected.includes("ITS")) return {state:"pending",lines:[selected,info.its || "Fai verificare il diploma e l’opzione esatta sulla tabella B."]};
     return {state:"ok",lines:[selected,"Diploma coerente con la classe nel regime transitorio ITP."]};
@@ -904,9 +985,11 @@ function showAccessPreview(data) {
   show("access-preview",visible);
   if (!visible) return;
   const check = titleCheck(data);
-  const computed = creditChecks(data).filter(rule=>rule.sectors).map(rule=>creditResult(rule));
-  const deficit = byId("cfu-complete").checked && computed.some(rule=>rule.deficit>0);
-  const hasRequirements = creditChecks(data).length>0;
+  const required = creditChecks(data);
+  const deficit = byId("cfu-complete").checked && required.some(rule=>rule.sectors && creditResult(rule).deficit>0);
+  const manual = confirmed.get(flagKey(data)) || [];
+  const unchecked = required.filter((rule,index)=>!creditResult(rule,manual[index]).satisfied);
+  const hasRequirements = required.length>0;
   const headings = {
     ok:"Titolo e requisiti compatibili",
     missing:deficit ? "CFU disciplinari da integrare" : "Requisiti da completare o verificare",
@@ -917,11 +1000,11 @@ function showAccessPreview(data) {
   target.replaceChildren();
   el(target,"strong",headings[check.state]);
   const description = check.state==="ok" && hasRequirements
-    ? "Il titolo è previsto per la classe e i requisiti risultano soddisfatti in base ai CFU inseriti e alle eventuali conferme."
+    ? "Il titolo è previsto per la classe. Hai confermato tutti i requisiti mostrati."
     : deficit && ["missing","conditional"].includes(check.state)
     ? "Il titolo è previsto. Le soglie e i CFU ancora necessari sono indicati nella verifica dei requisiti."
-    : hasRequirements && check.state==="missing"
-    ? "Il titolo è previsto. Completa il confronto dei CFU o verifica le condizioni specifiche indicate nella scheda."
+    : unchecked.length && ["missing","conditional"].includes(check.state)
+    ? unchecked.length===1 ? "Da verificare · "+unchecked[0].label : "Requisiti ancora da verificare: "+unchecked.length+"."
     : check.lines[0];
   if (description) el(target,"div",description);
   if (check.state==="ok") el(target,"small","L’ateneo verifica l’ammissione secondo il bando.");
