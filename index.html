@@ -96,6 +96,8 @@
 <div id="uniFilters" class="grid two hidden"><div><label for="university">Università / istituzione</label><select id="university"><option value="">Tutte le istituzioni</option></select><p class="small" style="margin:5px 0 0">Selezionando una regione, la ricerca include tutte le istituzioni di quella regione.</p></div><div><label for="uniRegion">Regione dei posti autorizzati (facoltativa)</label><select id="uniRegion"><option value="">Tutte le regioni</option></select></div></div>
 <label class="check" for="onlyHolders"><input id="onlyHolders" type="checkbox" aria-describedby="holdersHint" checked> Solo istituzioni titolari dei posti</label>
 <p class="small" id="holdersHint" style="margin:4px 0 0">Apri «Mostra aggregate» nella riga della capofila. Togli la spunta e premi Cerca per aprire tutte le liste e, in «Per università», cercare anche per nome dell’aggregata.</p>
+<label class="check" for="onlyStateUniversities"><input id="onlyStateUniversities" type="checkbox" aria-describedby="stateUniversitiesHint"> Solo università pubbliche (statali)</label>
+<p class="small" id="stateUniversitiesHint" style="margin:4px 0 0">Esclude università non statali, telematiche e istituzioni AFAM. Nei centri aggregati il filtro si applica alla capofila titolare; i posti restano quelli complessivi del centro.</p>
 <div class="actions"><button id="searchBtn">Cerca</button><button id="resetBtn" class="secondary">Azzera filtri</button></div><div id="searchStatus" class="small" style="margin-top:10px"></div></section>
 <section class="card searchResults"><h2 id="resultTitle">Risultati</h2><p id="resultCriteria" class="searchCriteria" aria-label="Criteri di ricerca" hidden></p><div id="resultSummary" class="summary"></div><p class="printOnly sharedPrintNote">Il simbolo † indica i posti assegnati alla capofila per il centro, da ripartire tra le aggregate che attivano il percorso.</p>
 <div class="actions resultActions">
@@ -143,7 +145,7 @@
 
 
 <script src="database-export.js?v=1" defer></script>
-<script src="ricerca.js?v=15" defer></script>
+<script src="ricerca.js?v=16" defer></script>
 <script>
 (() => {
   const results = document.querySelector("#results");
