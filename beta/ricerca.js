@@ -77,10 +77,66 @@ for(const group of repeatGroups){group.id=group.cdc+"|"+norm(group.institution)+
  let lastRows = null;
 let searchCriteria = [];
  let includeAggregates = false;
- let onlyStateUniversities = false;
-
-function isStateUniversity(row) {
-  return PFI_DETAILS[row.detailId]?.tipologia === "Università statale";
+const institutionFilterGroups = [
+  {master:"natureAll", fields:["naturePublic","naturePrivate","natureTelematic"], values:["pubbliche","private","telematiche"], labels:["Pubbliche (statali e regionali)","Private non telematiche","Università telematiche"]},
+  {master:"typeAll", fields:["typeUniversity","typeAfam"], values:["universita","afam"], labels:["Università e politecnici","Istituzioni AFAM"]}
+];
+function readInstitutionFilters() {
+  return institutionFilterGroups.map(g => g.fields.map((id,i)=>$("#"+id).checked ? g.values[i] : null).filter(Boolean));
+}
+let appliedInstitutionFilters = institutionFilterGroups.map(g=>g.values.slice());
+function matchesInstitution(id, filters = appliedInstitutionFilters) {
+  const classification = PFI_DETAILS[id]?.tipologia;
+  const classes = {
+    "Università statale":["pubbliche","universita"],
+    "Università non statale riconosciuta":["private","universita"],
+    "Università telematica non statale":["telematiche","universita"],
+    "AFAM statale":["pubbliche","afam"],
+    "AFAM pubblico regionale":["pubbliche","afam"],
+    "AFAM non statale riconosciuto":["private","afam"]
+  };
+  const entry = classes[classification];
+  if (!entry) return filters.every((f,i)=>f.length===institutionFilterGroups[i].values.length);
+  return filters[0].includes(entry[0]) && filters[1].includes(entry[1]);
+}
+function syncInstitutionMasters() {
+  for (const g of institutionFilterGroups) {
+    const count = g.fields.filter(id=>$("#"+id).checked).length;
+    const master = $("#"+g.master);
+    master.checked = count===g.fields.length;
+    master.indeterminate = count>0 && count<g.fields.length;
+  }
+}
+function setInstitutionFilters(filters) {
+  institutionFilterGroups.forEach((g,i)=>g.fields.forEach((id,j)=>{$("#"+id).checked=filters[i].includes(g.values[j]);}));
+  syncInstitutionMasters();
+}
+function resetInstitutionFilters() {
+  const all = institutionFilterGroups.map(g=>g.values.slice());
+  setInstitutionFilters(all);
+  appliedInstitutionFilters = all;
+}
+function bindInstitutionFilters() {
+  for (const g of institutionFilterGroups) {
+    $("#"+g.master).onchange=()=>{g.fields.forEach(id=>{$("#"+id).checked=$("#"+g.master).checked;});syncInstitutionMasters();updateInstitutionOptions();};
+    for (const id of g.fields) $("#"+id).onchange=()=>{syncInstitutionMasters();updateInstitutionOptions();};
+  }
+  syncInstitutionMasters();
+}
+function describeInstitutionFilters(i) {
+  const group=institutionFilterGroups[i], selected=appliedInstitutionFilters[i];
+  return selected.length===group.values.length ? "Tutte" : group.values.filter(v=>selected.includes(v)).map(v=>group.labels[group.values.indexOf(v)]).join(", ") || "Nessuna";
+}
+function encodeInstitutionFilters(i) {
+  const selected=appliedInstitutionFilters[i];
+  return selected.length===institutionFilterGroups[i].values.length ? "" : selected.join(",") || "nessuna";
+}
+function decodeInstitutionFilters(i, value) {
+  const all=institutionFilterGroups[i].values;
+  return value===null ? all.slice() : all.filter(v=>value.split(",").includes(v));
+}
+function visiblePartners(row, filters=appliedInstitutionFilters) {
+  return row.partners.filter(name=>matchesInstitution(row.partnerProfiles.get(name),filters));
 }
 
 function showCriteria(selectedInstitution = "") {
@@ -127,8 +183,9 @@ function updateInstitutionOptions() {
   const select = $("#university");
   const previous = select.value;
   const term = norm($("#institutionText").value);
+  const filters=readInstitutionFilters();
   const candidates = ($("#onlyHolders").checked ? searchRows : institutionRows)
-    .filter(row => !$("#onlyStateUniversities").checked || isStateUniversity(row));
+    .filter(row => matchesInstitution(row.detailId,filters));
   const groups = new Map();
   for (const region of regions) groups.set(region, new Map());
   for (const row of candidates) {
@@ -253,8 +310,7 @@ function renderCourseSite(row) {
 }
 
 function renderPartners(row) {
-  const partners = row.partners.filter(name => !onlyStateUniversities ||
-    PFI_DETAILS[row.partnerProfiles.get(name)]?.tipologia === "Università statale");
+  const partners = visiblePartners(row);
   if (row.tipo !== 1 || !partners.length) return "";
   const state = includeAggregates ? " open" : "";
   const count = partners.length;
@@ -452,20 +508,20 @@ function showInstitutionPosts(institution, matches) {
  }
  includeAggregates = !$("#onlyHolders").checked;
  searchCriteria.push(["Solo titolari dei posti", includeAggregates ? "No" : "Sì"]);
- onlyStateUniversities = $("#onlyStateUniversities").checked;
- if (onlyStateUniversities) searchCriteria.push(["Solo università pubbliche (statali)", "Sì"]);
+ appliedInstitutionFilters = readInstitutionFilters();
+ searchCriteria.push(["Natura giuridica", describeInstitutionFilters(0)], ["Tipologia di istituzione", describeInstitutionFilters(1)]);
  showCriteria();
  const institutionTerm = mode === "uni" && !uni ? norm($("#institutionText").value) : "";
  window.PfiBeta.searchLink({mode, cdc:mode==="cdc"?$("#cdc").value.trim():"", regione:reg, istituzione:mode==="uni"?selection:"",
    nome:mode==="uni"?$("#institutionText").value.trim():"", partenza:mode==="cdc"?originValue:"", raggio:mode==="cdc"&&origin?radius:"",
-   aggregate:includeAggregates?"1":"", statali:onlyStateUniversities?"1":""});
+   aggregate:includeAggregates?"1":"", natura:encodeInstitutionFilters(0), tipologia:encodeInstitutionFilters(1)});
  if (institutionTerm) {
    searchCriteria.splice(1, 1, ["Nome istituzione", $("#institutionText").value.trim()]);
    showCriteria();
  }
- let arr=searchRows.filter(x=>(!reg||x.regione===reg)&&(mode==="cdc"?(!cdc||x.cdc===cdc||norm(x.descrizione).includes(norm(cdc))):(!uni||((norm(x.universita)===norm(uni)||(includeAggregates&&x.partners.some(name=>norm(name)===norm(uni))))&&x.regione===uniReg))));
- if (institutionTerm) arr=arr.filter(x=>norm(x.universita).includes(institutionTerm)||(includeAggregates&&x.partners.some(n=>norm(n).includes(institutionTerm))));
- if (onlyStateUniversities) arr = arr.filter(isStateUniversity);
+ let arr=searchRows.filter(x=>(!reg||x.regione===reg)&&(mode==="cdc"?(!cdc||x.cdc===cdc||norm(x.descrizione).includes(norm(cdc))):(!uni||((norm(x.universita)===norm(uni)||(includeAggregates&&visiblePartners(x).some(name=>norm(name)===norm(uni))))&&x.regione===uniReg))));
+ if (institutionTerm) arr=arr.filter(x=>norm(x.universita).includes(institutionTerm)||(includeAggregates&&visiblePartners(x).some(n=>norm(n).includes(institutionTerm))));
+ arr = arr.filter(row=>matchesInstitution(row.detailId));
  if (mode === "uni") {
    $("#searchStatus").textContent = "";
    renderInstitutions(arr);
@@ -487,7 +543,7 @@ function showInstitutionPosts(institution, matches) {
  }
  render(arr);
  }
-populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#uniRegion").onchange=syncInstitutionFilter;$("#onlyHolders").onchange=updateInstitutionOptions;$("#onlyStateUniversities").onchange=updateInstitutionOptions;$("#institutionText").oninput=updateInstitutionOptions;$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{++searchRevision;searchCriteria=[];showCriteria();window.PfiBeta.clearSearchLink();$("#institutionText").value="";$("#onlyHolders").checked=true;$("#onlyStateUniversities").checked=false;onlyStateUniversities=false;updateInstitutionOptions();$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";syncInstitutionFilter();$("#searchStatus").textContent="";render([])};
+populateOrigins();$("#origin").onchange=()=>{const selected=Boolean($("#origin").value),region=$("#region");if(selected){region.value="";region.disabled=true;$("#searchStatus").textContent="Località selezionata: il filtro della regione è disattivato e la ricerca include tutte le regioni."}else{region.disabled=false;$("#searchStatus").textContent=""}};$("#uniRegion").onchange=syncInstitutionFilter;$("#onlyHolders").onchange=updateInstitutionOptions;bindInstitutionFilters();$("#institutionText").oninput=updateInstitutionOptions;$("#searchBtn").onclick=search;$("#resetBtn").onclick=()=>{++searchRevision;searchCriteria=[];showCriteria();window.PfiBeta.clearSearchLink();$("#institutionText").value="";$("#onlyHolders").checked=true;resetInstitutionFilters();updateInstitutionOptions();$("#cdc").value="";$("#region").value="";$("#origin").value="";$("#region").disabled=false;$("#radius").value="";$("#university").value="";$("#uniRegion").value="";syncInstitutionFilter();$("#searchStatus").textContent="";render([])};
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(q=>q.classList.remove("active"));b.classList.add("active");++searchRevision;searchCriteria=[];showCriteria();window.PfiBeta.clearSearchLink();$("#searchStatus").textContent="";mode=b.dataset.mode;$("#cdcFilters").classList.toggle("hidden",mode!=="cdc");$("#uniFilters").classList.toggle("hidden",mode!=="uni");render([])});
 window.PfiDatabaseExport?.bind(rows, courseSites, PFI_DETAILS, PFI_ADDRESSES, PFI_BANDO_SITES, quality);
 options();
@@ -508,7 +564,10 @@ if (["cdc","uni"].includes(params.get("mode"))) {
   const choice = params.get("mode");
   $$(".tabs button").find(button=>button.dataset.mode===choice).click();
   $("#onlyHolders").checked = params.get("aggregate") !== "1";
-  $("#onlyStateUniversities").checked = params.get("statali") === "1";
+  const legacyState = params.get("statali")==="1" && !params.has("natura") && !params.has("tipologia");
+  setInstitutionFilters(legacyState ? [["pubbliche"],["universita"]] : [
+    decodeInstitutionFilters(0,params.get("natura")), decodeInstitutionFilters(1,params.get("tipologia"))
+  ]);
   $("#institutionText").value = params.get("nome") || "";
   updateInstitutionOptions();
   if (choice === "uni") {
