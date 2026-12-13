@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 13/12/2026 alle 09:22 (ora italiana).
+Controllo eseguito il 13/12/2026 alle 20:34 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -27,8 +27,7 @@ Controllo eseguito il 13/12/2026 alle 09:22 (ora italiana).
 
 ## Copertura delle fonti
 
-6 fonti senza errori registrati su 9.
-- Sapienza · TLC 2026/27 · [Errno 104] Connection reset by peer
+7 fonti senza errori registrati su 9.
 - UniCamillus · PFI Lazio · Verificati solo 12 dei 38 PDF collegati.
 - eCampus · PFI 2026/27 · Verificati solo 12 dei 30 PDF collegati.
 
