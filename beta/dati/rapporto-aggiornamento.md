@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 16/12/2026 alle 20:01 (ora italiana).
+Controllo eseguito il 17/12/2026 alle 08:21 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
