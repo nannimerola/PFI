@@ -1,20 +1,21 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 21/12/2026 alle 08:44 (ora italiana).
+Controllo eseguito il 21/12/2026 alle 20:08 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
-- **Link Campus University** — Possibile proroga o rettifica. Visualizzata la pagina ufficiale per la scadenza.
+- **Link Campus University** — verifica incompleta (Bando ordinario univoco non identificato nella pagina ufficiale).
 - **UniCamillus Lazio** — Sezione bando aggiornata. Visualizzato il collegamento ufficiale.
 - **eCampus** — Domande dal 27/11/2026 17:00 al 18/12/2026 15:00 (ora italiana).
 - **eCampus** — Domande dal 16/11/2026 17:00 al 18/12/2026 15:00 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-12 documenti, di cui 0 nuovi rispetto al rapporto precedente.
+13 documenti, di cui 1 nuovi rispetto al rapporto precedente.
 
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf>
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf>
+- Link Campus · PFI 2026/27 · NUOVO BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/2___BANDO_60.pdf>
 - Link Campus · PFI 2026/27 · [2° PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Proroga_Scadenza_Bando_extracontingentati_ex_all._2_e_5_DPCM_4.8.2023-3.pdf>
 - Link Campus · PFI 2026/27 · [INTEGRAZIONE] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Decreto_integrazione_bando_n4045_19novembre2026.pdf>
 - Link Campus · PFI 2026/27 · [PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/PROROGA_BANDO181226_30CFUAll2-36CFU_All5.pdf>
@@ -29,7 +30,7 @@ Controllo eseguito il 21/12/2026 alle 08:44 (ora italiana).
 ## Copertura delle fonti
 
 7 fonti senza errori registrati su 9.
-- UniCamillus · PFI Lazio · Verificati solo 12 dei 61 PDF collegati.
+- UniCamillus · PFI Lazio · Verificati solo 12 dei 75 PDF collegati.
 - eCampus · PFI 2026/27 · Verificati solo 12 dei 30 PDF collegati.
 
 Le fonti giornalistiche servono alla scoperta. Le pagine senza estrazione strutturata alimentano l’elenco dei documenti ufficiali. I posti autorizzati dell’Allegato A restano nel database ministeriale originale.
