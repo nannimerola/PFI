@@ -652,7 +652,8 @@
         ]
       },
       "apertura": "2026-11-27T17:00:00+01:00",
-      "scadenza": "2026-12-18T15:00:00+01:00"
+      "scadenza": "2026-12-18T15:00:00+01:00",
+      "verificaSospesa": true
     },
     {
       "istituzione": "universitatelematicaecampus",
@@ -712,7 +713,7 @@
       "scadenza": "2026-12-18T15:00:00+01:00"
     }
   ],
-  "controllatoIl": "2026-12-22T15:17+01:00",
+  "controllatoIl": "2026-12-23T00:15+01:00",
   "avvisi": [
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
@@ -782,6 +783,16 @@
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/720-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Contingentati.pdf",
       "titolo": "Bando percorsi abilitanti A.A. 2026-2027 - Contingentati",
+      "fonte": "eCampus · PFI 2026/27"
+    },
+    {
+      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/819-26_Bando_posti_vacanti_percorsi_contingentati_A.A._20262027.doc.pdf",
+      "titolo": "Bando posti vacanti percorsi contingentati",
+      "fonte": "eCampus · PFI 2026/27"
+    },
+    {
+      "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/818-26_Riapertura_termini_percorsi_di_completamento_A.A._2026-2027.doc.pdf",
+      "titolo": "Bando riapertura termini percorsi di completamento",
       "fonte": "eCampus · PFI 2026/27"
     }
   ]

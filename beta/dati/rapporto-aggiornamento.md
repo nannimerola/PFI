@@ -1,17 +1,17 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 22/12/2026 alle 15:17 (ora italiana).
+Controllo eseguito il 23/12/2026 alle 00:15 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
 - **Link Campus University** — verifica incompleta (Bando ordinario univoco non identificato nella pagina ufficiale).
 - **UniCamillus Lazio** — Sezione bando aggiornata. Visualizzato il collegamento ufficiale.
-- **eCampus** — Domande dal 27/11/2026 17:00 al 18/12/2026 15:00 (ora italiana).
+- **eCampus** — verifica incompleta (Documento eCampus non univoco nella pagina ufficiale).
 - **eCampus** — Domande dal 16/11/2026 17:00 al 18/12/2026 15:00 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-14 documenti, di cui 1 nuovi rispetto al rapporto precedente.
+16 documenti, di cui 2 nuovi rispetto al rapporto precedente.
 
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf>
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf>
@@ -27,11 +27,13 @@ Controllo eseguito il 22/12/2026 alle 15:17 (ora italiana).
 - eCampus · PFI 2026/27 · Bando 26-27 percorsi abilitanti docenti <https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/664-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Vincitori_di_concorso.pdf>
 - eCampus · PFI 2026/27 · Bando Proroga percorsi abilitanti - Vincitori di concorso <https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/735-26_Bando_Proroga_percorsi_abilitanti_-_Vincitori_di_concorso.pdf>
 - eCampus · PFI 2026/27 · Bando percorsi abilitanti A.A. 2026-2027 - Contingentati <https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/720-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Contingentati.pdf>
+- eCampus · PFI 2026/27 · Bando posti vacanti percorsi contingentati <https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/819-26_Bando_posti_vacanti_percorsi_contingentati_A.A._20262027.doc.pdf>
+- eCampus · PFI 2026/27 · Bando riapertura termini percorsi di completamento <https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/818-26_Riapertura_termini_percorsi_di_completamento_A.A._2026-2027.doc.pdf>
 
 ## Copertura delle fonti
 
 7 fonti senza errori registrati su 9.
 - UniCamillus · PFI Lazio · Verificati solo 12 dei 75 PDF collegati.
-- eCampus · PFI 2026/27 · Verificati solo 12 dei 30 PDF collegati.
+- eCampus · PFI 2026/27 · Verificati solo 12 dei 47 PDF collegati.
 
 Le fonti giornalistiche servono alla scoperta. Le pagine senza estrazione strutturata alimentano l’elenco dei documenti ufficiali. I posti autorizzati dell’Allegato A restano nel database ministeriale originale.
