@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 23/12/2026 alle 00:15 (ora italiana).
+Controllo eseguito il 23/12/2026 alle 14:59 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -11,11 +11,36 @@ Controllo eseguito il 23/12/2026 alle 00:15 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-16 documenti, di cui 2 nuovi rispetto al rapporto precedente.
+41 documenti, di cui 26 nuovi rispetto al rapporto precedente.
 
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf>
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf>
-- Link Campus · PFI 2026/27 · NUOVO BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/2___BANDO_60.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/ABRUZZO_-_PESCARA_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/BASILICATA_-_MATERA_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CALABRIA_-_NOCERA_TERINESE_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CAMPANIA_-_NAPOLI_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LAZIO_-_ROMA_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LIGURIA_-_PIETRA_LIGURE_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_FANO_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_MACERATA_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/SICILIA_-_CATANIA_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_30_CFU_Allegato_2_2312.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/UMBRIA_-_CITTA_DI_CASTELLO_30_CFU_Allegato_2.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/ABRUZZO_-_PESCARA_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/BASILICATA_-_MATERA_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CALABRIA_-_NOCERA_TERINESE_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CAMPANIA_-_NAPOLI_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LAZIO_-_ROMA_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LIGURIA_-_PIETRA_LIGURE_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_FANO_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_MACERATA_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/_SICILIA_-_CATANIA_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/UMBRIA_-_CITTA_DI_CASTELLO_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 - 5% Riservato (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_60_CFU_Allegato_1_-_5__Riservato.pdf>
+- Link Campus · PFI 2026/27 · NUOVO BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Bando_60CFU_posti_vacanti_DEF.pdf>
 - Link Campus · PFI 2026/27 · [2° PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Proroga_Scadenza_Bando_extracontingentati_ex_all._2_e_5_DPCM_4.8.2023-3.pdf>
 - Link Campus · PFI 2026/27 · [INTEGRAZIONE] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Decreto_integrazione_bando_n4045_19novembre2026.pdf>
 - Link Campus · PFI 2026/27 · [PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/PROROGA_BANDO181226_30CFUAll2-36CFU_All5.pdf>
@@ -32,7 +57,8 @@ Controllo eseguito il 23/12/2026 alle 00:15 (ora italiana).
 
 ## Copertura delle fonti
 
-7 fonti senza errori registrati su 9.
+6 fonti senza errori registrati su 9.
+- Link Campus · PFI 2026/27 · Verificati solo 12 dei 31 PDF collegati.
 - UniCamillus · PFI Lazio · Verificati solo 12 dei 75 PDF collegati.
 - eCampus · PFI 2026/27 · Verificati solo 12 dei 47 PDF collegati.
 
