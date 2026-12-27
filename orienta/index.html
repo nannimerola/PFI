@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Verifica titolo, crediti disciplinari e modalità di accesso ai percorsi abilitanti per la scuola secondaria.">
-<title>Orienta PFI 2026/27</title>
+<meta name="description" content="Orienta PFI 2026/27: verifica classi di concorso, titoli, CFU e accesso ai percorsi abilitanti per la scuola secondaria. Informazioni sul bando di Tor Vergata.">
+<title>Orienta PFI 2026/27 – Percorsi abilitanti docenti, classi di concorso e CFU</title>
+<link rel="canonical" href="https://nannimerola.github.io/PFI/orienta/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Orienta PFI 2026/27 – Percorsi abilitanti docenti">
+<meta property="og:description" content="Verifica il tuo titolo di studio, le classi di concorso, i CFU e il percorso abilitante. Informazioni sul bando di Tor Vergata.">
+<meta property="og:url" content="https://nannimerola.github.io/PFI/orienta/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Orienta PFI 2026/27 – Percorsi abilitanti docenti">
+<meta name="twitter:description" content="Verifica il tuo titolo, le classi di concorso, i CFU e il percorso abilitante. Informazioni sul bando di Tor Vergata.">
 <style>
 :root{color-scheme:light;--ink:#112837;--muted:#425867;--bg:#edf3f4;--line:#d2dfe2;--paper:#fff;--accent:#087468;--deep:#102e3b;--mint:#a2ede0}
 *{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}a{color:#00665d;text-underline-offset:.2em}button,select,input,textarea{font:inherit}button,a,select,input,textarea,summary{outline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #087f73}[hidden]{display:none!important}.wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
@@ -26,14 +35,46 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 #requirement-flags label{padding:5px 0;margin:0}
 #requirement-flags label:first-child{margin-top:6px}
 @media(max-width:490px){.steps li{flex-wrap:wrap;align-content:flex-start;font-size:.78rem}}
+
+/* Scheda locale informativa; indipendente dal questionario */
+.pfi-local{margin-bottom:20px;border-top:4px solid var(--accent)}
+.pfi-local .cycle-label{color:var(--accent);font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.pfi-local h2{margin-bottom:8px}
+.pfi-local .pfi-deadline{font-size:1.04rem;color:var(--deep);font-weight:750}
+.pfi-local .pfi-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.pfi-local .pfi-facts>div{background:#edf5f4;border-radius:9px;padding:12px;min-width:0}
+.pfi-local .pfi-facts dt{font-size:1.32rem;font-weight:800;line-height:1.2;color:#07564f}
+.pfi-local .pfi-facts dd{margin:5px 0 0;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.pfi-local .pfi-links{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 6px}
+.pfi-local .pfi-link{display:inline-flex;align-items:center;padding:9px 13px;border-radius:8px;border:1px solid var(--accent);font-weight:750;line-height:1.3}
+.pfi-local .pfi-link:first-child{background:var(--accent);color:white;text-decoration:none}
+@media(max-width:560px){.pfi-local .pfi-facts{grid-template-columns:1fr}.pfi-local .pfi-link{display:block;width:100%;text-align:center}}
+@media print{.pfi-local{display:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><div class="brand"><span class="mark" aria-hidden="true">PFI</span> Orienta PFI</div><nav aria-label="Navigazione"><a href="#questionario">Questionario</a><a href="#regole">Regole del IV ciclo</a><a href="https://nannimerola.github.io/PFI/" target="_blank" rel="noopener">Cerca atenei</a><a href="#fonti">Fonti</a><a id="download" href="./index.html" download="Orienta_PFI_2026-27.html">Scarica HTML</a></nav></div>
+<header><div class="wrap"><div class="top"><div class="brand"><span class="mark" aria-hidden="true">PFI</span> Orienta PFI</div><nav aria-label="Navigazione"><a href="#questionario">Questionario</a><a href="#tor-vergata">Bando Tor Vergata</a><a href="#regole">Regole del IV ciclo</a><a href="https://nannimerola.github.io/PFI/" target="_blank" rel="noopener">Cerca atenei</a><a href="#fonti">Fonti</a><a id="download" href="./index.html" download="Orienta_PFI_2026-27.html">Scarica HTML</a></nav></div>
 <div class="hero"><div class="cycle">Scuola secondaria · IV ciclo 2026/27</div><h1>Quale PFI fa per me?</h1><p>Verifica la classe di concorso, i requisiti del titolo e come accedere al percorso di formazione iniziale o di completamento.</p></div></div></header>
 <main class="wrap">
 <noscript><p class="hint warn">Attiva JavaScript nel browser per usare il questionario.</p></noscript>
 <div class="layout">
+
+<section class="card pfi-local" id="tor-vergata" aria-labelledby="tor-vergata-head">
+<p class="cycle-label">Bando di ateneo · IV ciclo 2026/27</p>
+<h2 id="tor-vergata-head">Università di Roma Tor Vergata</h2>
+<p class="pfi-deadline">Domande entro il <time datetime="2027-01-12T14:00:00+01:00">12 gennaio 2027, ore 14:00</time> (ora italiana).</p>
+<dl class="pfi-facts">
+<div><dt>30 €</dt><dd>Contributo per la domanda, se dovuto; non è la quota di iscrizione.</dd></div>
+<div><dt>2.486 €</dt><dd>PFI 60 CFU: quota ordinaria, bollo incluso.</dd></div>
+<div><dt>1.886 €</dt><dd>PFI 60 CFU: quota agevolata per gli studenti aventi diritto (art. 3, comma 2 del bando), bollo incluso.</dd></div>
+</dl>
+<p><strong>Risparmio di 600 € (24,1%)</strong> per gli studenti aventi diritto. Prova finale: 150 € a parte.</p>
+<div class="pfi-links">
+<a class="pfi-link" href="https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/" target="_blank" rel="noopener noreferrer">Consulta il bando ufficiale</a>
+<a class="pfi-link" href="https://chat.whatsapp.com/GEqXcrKLFsFKBtdxOUYL5U" target="_blank" rel="noopener noreferrer">Gruppo WhatsApp di supporto dei tutor</a>
+</div>
+<small>Il gruppo offre supporto informativo dei tutor e non è un canale ufficiale dell’ateneo; non condividere documenti o dati personali nella chat. Per requisiti e condizioni fa fede il bando ufficiale. Orienta PFI è uno strumento nazionale di orientamento: il questionario sottostante vale anche per altri atenei.</small>
+</section>
 <ol class="steps" aria-label="Passaggi del questionario">
 <li id="progress-title" aria-current="step"><span class="step-number" aria-hidden="true">1</span>Titolo e classe</li>
 <li id="progress-credits"><span class="step-number" aria-hidden="true">2</span>Requisiti del titolo</li>
