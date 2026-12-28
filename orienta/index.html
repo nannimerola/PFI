@@ -479,7 +479,7 @@ const vo = {
 const voTitles = row => [...row.direct,...row.notes.flatMap(([names]) => names)];
 const isClassCode = code => Boolean(catalog.find(code));
 const diplomaSource = "DPR 19/2016, tabella B e successive modifiche. Il diploma deve corrispondere al titolo e all’articolazione della tabella. Regime transitorio ITP fino al 31 dicembre 2027.";
-const torVergata = new Set("AB22 AC22 A011 A012 A013 A019 A020 A023 A026 A027 A028 A030 A034 A041 A046 A047 A048 A050 A054 B015 B016".split(" "));
+const torVergata = new Set("AB22 AC22 A011 A012 A013 A018 A019 A020 A021 A023 A026 A027 A028 A030 A034 A041 A046 A047 A048 A050 A054 B015 B016".split(" "));
 const areas = ["Pedagogia","Inclusione e bisogni educativi speciali","Area linguistico-digitale","Discipline psico-socio-antropologiche","Metodologie didattiche generali","Didattica e metodologie della disciplina","Legislazione scolastica","Tirocinio diretto","Tirocinio indiretto"];
 const plan = {
   1:[10,3,3,4,2,16,2,15,5],
