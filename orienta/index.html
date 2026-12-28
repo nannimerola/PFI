@@ -50,11 +50,56 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 .pfi-local .pfi-link:first-child{background:var(--accent);color:white;text-decoration:none}
 @media(max-width:560px){.pfi-local .pfi-facts{grid-template-columns:1fr}.pfi-local .pfi-link{display:block;width:100%;text-align:center}}
 @media print{.pfi-local{display:none!important}}
+
+/* Mobile/touch only: preserve the desktop layout and native desktop controls. */
+.mobile-start{display:none}
+@media screen and (max-width:700px), screen and (hover:none) and (pointer:coarse){
+  .wrap{width:calc(100% - 24px)}
+  .top{padding:10px 0;gap:8px;align-items:flex-start}
+  .brand{min-height:32px}
+  nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+  nav a{font-size:.84rem;line-height:1.25;display:flex;align-items:center;min-height:38px;overflow-wrap:anywhere}
+  .hero{padding:16px 0 18px}
+  .hero h1{font-size:clamp(1.95rem,7.9vw,2.7rem);line-height:1.08;letter-spacing:-.04em;margin:5px 0 8px}
+  .hero p{font-size:.95rem;line-height:1.45}
+  .cycle{font-size:.76rem;letter-spacing:.065em}
+  .mobile-start{display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin-top:12px;padding:8px 14px;background:var(--mint);color:var(--deep);font-weight:750;border-radius:8px;text-decoration:none}
+  .layout{padding:14px 0}
+  .card{padding:14px;min-width:0;overflow-wrap:anywhere}
+  .pfi-local{margin-bottom:14px}
+  .pfi-local .pfi-facts{grid-template-columns:1fr;gap:6px;margin:10px 0}
+  .pfi-local .pfi-facts>div{display:grid;grid-template-columns:minmax(5.15rem,auto) minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px}
+  .pfi-local .pfi-facts dt{font-size:1.16rem;white-space:nowrap}
+  .pfi-local .pfi-facts dd{margin:0;font-size:.84rem;line-height:1.35}
+  .pfi-local .pfi-links{gap:7px;margin:10px 0 5px}
+  .pfi-local .pfi-link{display:flex;width:100%;min-height:44px;justify-content:center;text-align:center}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .steps li{min-width:0;padding:7px 8px;gap:6px;font-size:.82rem;flex-wrap:nowrap}
+  .step-number{width:22px;height:22px}
+  .tablist button{min-width:0;min-height:44px;flex:1 1 44%;padding:8px 6px;font-size:.9rem;line-height:1.3}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .fields,.catalog-picker,.catalog-sheet,.service-fields{min-width:0}
+  input:not([type=checkbox]),select,textarea{font-size:16px;max-width:100%;min-height:44px}
+  .tick input[type=checkbox]{width:19px;height:19px;flex:0 0 19px}
+  .actions{gap:8px;margin-top:14px}
+  .actions button,.cfu-entry button{min-height:44px;max-width:100%;white-space:normal}
+  .actions .primary{flex:1 1 100%;order:-1}
+  .catalog-picker ul,.mobile-class-list{position:static;z-index:auto;inset:auto;list-style:none;padding:0;margin:6px 0 0;max-height:17rem;overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid #a9bdc3;border-radius:8px;box-shadow:none;-webkit-overflow-scrolling:touch}
+  .catalog-picker li,.mobile-class-list li{padding:10px 11px;min-height:44px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .catalog-picker li+li,.mobile-class-list li+li{border-top:1px solid var(--line)}
+  .mobile-class-list [aria-selected=true]{background:#eaf8f5}
+  .mobile-class-list small{margin:2px 0 0}
+  #class-fields.mobile-class-searching #class-guide{display:none!important}
+  #questionario,#tor-vergata,#esito{scroll-margin-top:12px}
+  .plan{font-size:.84rem;table-layout:fixed;overflow-wrap:anywhere}
+  .plan th,.plan td{padding:5px 4px}
+  .plan th:last-child,.plan td:last-child{width:28%}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="top"><div class="brand"><span class="mark" aria-hidden="true">PFI</span> Orienta PFI</div><nav aria-label="Navigazione"><a href="#questionario">Questionario</a><a href="#tor-vergata">Bando Tor Vergata</a><a href="#regole">Regole del IV ciclo</a><a href="https://nannimerola.github.io/PFI/" target="_blank" rel="noopener">Cerca atenei</a><a href="#fonti">Fonti</a><a id="download" href="./index.html" download="Orienta_PFI_2026-27.html">Scarica HTML</a></nav></div>
-<div class="hero"><div class="cycle">Scuola secondaria · IV ciclo 2026/27</div><h1>Quale PFI fa per me?</h1><p>Verifica la classe di concorso, i requisiti del titolo e come accedere al percorso di formazione iniziale o di completamento.</p></div></div></header>
+<div class="hero"><div class="cycle">Scuola secondaria · IV ciclo 2026/27</div><h1>Quale PFI fa per me?</h1><p>Verifica la classe di concorso, i requisiti del titolo e come accedere al percorso di formazione iniziale o di completamento.</p><a class="mobile-start" href="#questionario">Inizia il questionario</a></div></div></header>
 <main class="wrap">
 <noscript><p class="hint warn">Attiva JavaScript nel browser per usare il questionario.</p></noscript>
 <div class="layout">
@@ -92,6 +137,7 @@ header{background:var(--deep);color:white;border-bottom:5px solid #21b8a2}.top{p
 <label>Classe di concorso
 <input id="cdc" list="classes" maxlength="16" autocomplete="off" placeholder="Es. A034, A-50, B012"><datalist id="classes"></datalist>
 <small>Cerca per codice o denominazione. Il catalogo include 109 classi delle tabelle A e B e i codici collegati.</small></label>
+<div id="mobile-class-picker" hidden><ul id="mobile-class-options" class="mobile-class-list" role="listbox" aria-label="Classi di concorso suggerite"></ul><small id="mobile-class-status" role="status" aria-live="polite"></small></div>
 <p id="class-guide" class="hint" hidden></p><details id="catalog-class" class="catalog-sheet" hidden><summary>Titoli e note della classe</summary><div id="catalog-class-content"></div></details></div>
 <div id="title-fields" class="fields">
 <label>Tipo di titolo di studio<select id="title"><option value="">Seleziona il titolo</option><option value="lm">Laurea magistrale o a ciclo unico</option><option value="ls">Laurea specialistica</option><option value="vo">Laurea del vecchio ordinamento</option><option value="afam">Diploma accademico AFAM di II livello o titolo equiparato</option><option value="diploma">Diploma di scuola secondaria (ITP)</option><option value="bachelor">Solo laurea triennale conseguita</option><option value="foreign">Titolo conseguito all’estero</option><option value="none">Nessun titolo utile</option></select></label>
@@ -1307,6 +1353,7 @@ function validateTitle(data) {
 function activateTab(next,focus = false) {
   mode = next;
   hideTitles();
+  hideMobileClasses();
   for (const name of ["degree","class"]) {
     const active = name === mode;
     const tab = byId("tab-" + name);
@@ -1442,6 +1489,7 @@ function pickTitle(index) {
 titleInput.addEventListener("input",suggestTitles);
 titleInput.addEventListener("focus",suggestTitles);
 titleInput.addEventListener("blur",()=>{
+  if (mobileSearchEnabled() && mobileTitlePointerInside) return;
   const kind=value("title");
   if (codingKinds.includes(kind)) {
     const code=catalog.resolveDegree(titleInput.value,kind);
@@ -1475,8 +1523,148 @@ titleInput.addEventListener("keydown",event=>{
 titleMenu.addEventListener("mousedown",event=>event.preventDefault());
 titleMenu.addEventListener("click",event=>{
   const item = event.target.closest("[data-index]");
-  if (item) pickTitle(Number(item.dataset.index));
+  if (item) {
+    pickTitle(Number(item.dataset.index));
+    if (mobileSearchEnabled()) {
+      mobileTitlePointerInside = false;
+      titleInput.blur();
+    }
+  }
 });
+
+
+/* A visible touch-friendly class picker replaces the native datalist only on mobile.
+   The original input, datalist, lookup and evaluation remain unchanged on desktop. */
+const mobileMedia = window.matchMedia("(max-width:700px), (hover:none) and (pointer:coarse)");
+function mobileSearchEnabled(){return mobileMedia.matches;}
+const classInput = byId("cdc");
+const mobileClassPicker = byId("mobile-class-picker");
+const mobileClassList = byId("mobile-class-options");
+const mobileClassEntries = [
+  ...[...catalog.records].map(([code,row])=>({code,name:row.denominazione,extra:""})),
+  ...[...catalog.aliases].map(([code,alias])=>({code,name:catalog.find(code).denominazione,extra:alias.descrizione||""}))
+].map(entry=>({...entry,key:catalog.normalized(entry.code+" "+entry.name+" "+entry.extra)}));
+let mobileClassSuggestions = [];
+let mobileClassActive = -1;
+let mobileTitlePointerInside = false;
+function hideMobileClasses(){
+  mobileClassPicker.hidden=true;
+  mobileClassList.replaceChildren();
+  byId("class-fields").classList.remove("mobile-class-searching");
+  mobileClassSuggestions=[];
+  mobileClassActive=-1;
+  if(mobileSearchEnabled()){
+    classInput.setAttribute("aria-expanded","false");
+    classInput.removeAttribute("aria-activedescendant");
+  }
+}
+function mobileClassMatches(raw){
+  const words=catalog.normalized(raw).split(" ").filter(Boolean);
+  const code=classCode(raw);
+  const packed=catalog.packed(raw);
+  const stem=word=>word.replace(/(?:che|chi|ca|co|ci|ce)$/,"c").replace(/[aeio]$/,"");
+  const matchesWord=(query,word)=>word.startsWith(query)||(query.length>=5&&stem(query).length>=4&&stem(query)===stem(word));
+  return mobileClassEntries.map(entry=>{
+    let score=0;
+    if(words.length){
+      if(entry.code===code || catalog.packed(entry.code)===packed)score=0;
+      else if(catalog.packed(entry.code).startsWith(packed))score=1;
+      else if(words.every(word=>entry.key.includes(word)||entry.key.split(" ").some(part=>matchesWord(word,part))))score=2;
+      else score=Infinity;
+    }
+    return {entry,score};
+  }).filter(x=>Number.isFinite(x.score)).sort((a,b)=>a.score-b.score||a.entry.code.localeCompare(b.entry.code,"it",{numeric:true})).map(x=>x.entry);
+}
+function suggestMobileClasses(){
+  if(!mobileSearchEnabled())return;
+  hideMobileClasses();
+  const raw=classInput.value.trim();
+  const matched=mobileClassMatches(raw);
+  mobileClassSuggestions=matched.slice(0,30);
+  mobileClassPicker.hidden=false;
+  mobileClassList.hidden=!mobileClassSuggestions.length;
+  byId("class-fields").classList.toggle("mobile-class-searching", !catalog.find(classCode(raw)));
+  byId("mobile-class-status").textContent=matched.length ? (matched.length>30?"Mostrate le prime 30 classi. Digita per restringere la ricerca.":"Seleziona una classe fra "+matched.length+" risultati.") : "Nessuna classe corrispondente. Prova un codice o una parte del nome.";
+  mobileClassSuggestions.forEach((entry,index)=>{
+    const item=el(mobileClassList,"li",entry.code+" · "+entry.name);
+    item.id="mobile-class-option-"+index;
+    item.dataset.index=index;
+    item.setAttribute("role","option");
+    item.setAttribute("aria-selected","false");
+    if(entry.extra)el(item,"small",entry.extra);
+  });
+  classInput.setAttribute("aria-expanded",String(!!mobileClassSuggestions.length));
+}
+function pickMobileClass(index,fromTouch=false){
+  const entry=mobileClassSuggestions[index];
+  if(!entry)return;
+  classInput.value=entry.code;
+  hideMobileClasses();
+  refresh();
+  if(fromTouch)classInput.blur();
+}
+function setMobileClassMode(){
+  hideMobileClasses();
+  if(mobileSearchEnabled()){
+    classInput.removeAttribute("list");
+    classInput.removeAttribute("maxlength");
+    classInput.setAttribute("role","combobox");
+    classInput.setAttribute("aria-autocomplete","list");
+    classInput.setAttribute("aria-controls","mobile-class-options");
+    classInput.setAttribute("aria-expanded","false");
+    classInput.setAttribute("autocapitalize","characters");
+    classInput.setAttribute("spellcheck","false");
+  } else {
+    classInput.setAttribute("list","classes");
+    classInput.setAttribute("maxlength","16");
+    ["role","aria-autocomplete","aria-controls","aria-expanded","aria-activedescendant","autocapitalize","spellcheck"].forEach(attr=>classInput.removeAttribute(attr));
+  }
+}
+classInput.addEventListener("focus",suggestMobileClasses);
+classInput.addEventListener("input",suggestMobileClasses);
+classInput.addEventListener("keydown",event=>{
+  if(!mobileSearchEnabled()||event.isComposing)return;
+  if(event.key==="Escape"||event.key==="Tab"){
+    if(event.key==="Escape"&&!mobileClassPicker.hidden)event.preventDefault();
+    hideMobileClasses();
+    return;
+  }
+  if(event.key==="Enter"&&!mobileClassPicker.hidden){
+    event.preventDefault();
+    const exact=mobileClassSuggestions.findIndex(x=>x.code===classCode(classInput.value));
+    if(mobileClassActive>=0||exact>=0||mobileClassSuggestions.length===1)pickMobileClass(mobileClassActive>=0?mobileClassActive:exact>=0?exact:0);
+    return;
+  }
+  if(!["ArrowUp","ArrowDown"].includes(event.key))return;
+  if(mobileClassPicker.hidden)suggestMobileClasses();
+  if(!mobileClassSuggestions.length)return;
+  event.preventDefault();
+  mobileClassList.children[mobileClassActive]?.setAttribute("aria-selected","false");
+  const delta=event.key==="ArrowDown"?1:-1;
+  const count=mobileClassSuggestions.length;
+  mobileClassActive=mobileClassActive<0?(delta>0?0:count-1):(mobileClassActive+delta+count)%count;
+  const option=mobileClassList.children[mobileClassActive];
+  option.setAttribute("aria-selected","true");
+  classInput.setAttribute("aria-activedescendant",option.id);
+  option.scrollIntoView({block:"nearest"});
+});
+mobileClassList.addEventListener("mousedown",event=>event.preventDefault());
+mobileClassList.addEventListener("click",event=>{
+  const option=event.target.closest("[data-index]");
+  if(option)pickMobileClass(Number(option.dataset.index),true);
+});
+titleMenu.addEventListener("pointerdown",()=>{if(mobileSearchEnabled())mobileTitlePointerInside=true;});
+document.addEventListener("pointerdown",event=>{
+  if(!mobileSearchEnabled())return;
+  if(!mobileClassPicker.contains(event.target)&&event.target!==classInput)hideMobileClasses();
+  if(!titleMenu.contains(event.target)&&event.target!==titleInput){
+    mobileTitlePointerInside=false;
+    hideTitles();
+  }
+});
+if(mobileMedia.addEventListener)mobileMedia.addEventListener("change",setMobileClassMode);
+else if(mobileMedia.addListener)mobileMedia.addListener(setMobileClassMode);
+setMobileClassMode();
 
 activateTab("degree");
 openStep("title",false);
