@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 27/12/2026 alle 23:26 (ora italiana).
+Controllo eseguito il 28/12/2026 alle 17:53 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -59,7 +59,7 @@ Controllo eseguito il 27/12/2026 alle 23:26 (ora italiana).
 
 6 fonti senza errori registrati su 9.
 - Link Campus · PFI 2026/27 · Verificati solo 12 dei 31 PDF collegati.
-- UniCamillus · PFI Lazio · Verificati solo 12 dei 75 PDF collegati.
+- UniCamillus · PFI Lazio · Verificati solo 12 dei 83 PDF collegati.
 - eCampus · PFI 2026/27 · Verificati solo 12 dei 47 PDF collegati.
 
 Le fonti giornalistiche servono alla scoperta. Le pagine senza estrazione strutturata alimentano l’elenco dei documenti ufficiali. I posti autorizzati dell’Allegato A restano nel database ministeriale originale.
