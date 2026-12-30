@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 30/12/2026 alle 00:46 (ora italiana).
+Controllo eseguito il 30/12/2026 alle 15:29 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -11,7 +11,7 @@ Controllo eseguito il 30/12/2026 alle 00:46 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-41 documenti, di cui 0 nuovi rispetto al rapporto precedente.
+41 documenti, di cui 1 nuovi rispetto al rapporto precedente.
 
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf>
 - Link Campus · PFI 2026/27 · BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5 <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf>
@@ -37,7 +37,7 @@ Controllo eseguito il 30/12/2026 alle 00:46 (ora italiana).
 - Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_FANO_60_CFU_Allegato_1.pdf>
 - Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_MACERATA_60_CFU_Allegato_1.pdf>
 - Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/SICILIA_-_CATANIA_60_CFU_Allegato_1_2312.pdf>
-- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_60_CFU_Allegato_1.pdf>
+- Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_60_CFU_Allegato_1_3012.pdf>
 - Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/UMBRIA_-_CITTA_DI_CASTELLO_60_CFU_Allegato_1.pdf>
 - Link Campus · PFI 2026/27 · Graduatoria Provvisoria 60 CFU Allegato 1 - 5% Riservato (pubblicato 23/12/26) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_60_CFU_Allegato_1_-_5__Riservato.pdf>
 - Link Campus · PFI 2026/27 · NUOVO BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati) <https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Bando_60CFU_posti_vacanti_DEF.pdf>
