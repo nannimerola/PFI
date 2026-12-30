@@ -399,7 +399,7 @@ const find = code => records.get(code) || records.get(aliases.get(code)?.classe)
 function titles(row, code, kind) {
   return row?.titoli_codificati.filter(title=>packed(title.codice)===degreeCode(code) && title.categoria===kind) || [];
 }
-return {data,records,aliases,find,titles,suggestionMatches,titleIndex,normalized,typeLabels,degreeCode,packed,titleDisplay,resolveDegree};
+return {data,records,aliases,find,titles,suggestionMatches,titleIndex,normalized,typeLabels,degreeCode,packed,titleDisplay,resolveDegree,proseTitles};
 })();
 const normalize = text => text.toUpperCase().replace(/[\s–—-]/g, "");
 function classCode(text) {
@@ -463,7 +463,7 @@ const vo = {
     ]
   },
   A034: {
-    direct: ["Chimica","Chimica industriale","Chimica e tecnologia farmaceutiche","Ingegneria chimica","Ingegneria dei materiali","Scienze agrarie tropicali e subtropicali","Scienze forestali ed ambientali","Scienze e tecnologie agrarie","Scienze e tecnologie alimentari","Agricoltura tropicale e subtropicale","Ingegneria industriale – indirizzo chimico","Scienze agrarie","Scienze forestali","Scienze delle preparazioni alimentari","Scienza dei materiali"],
+    direct: ["Chimica","Chimica industriale","Chimica e tecnologia farmaceutiche","Ingegneria chimica","Ingegneria dei materiali","Scienze agrarie tropicali e subtropicali","Scienze forestali ed ambientali","Scienze e tecnologie agrarie","Scienze e tecnologie alimentari","Agricoltura tropicale e subtropicale","Ingegneria delle tecnologie industriali - indirizzo chimico","Scienze agrarie","Scienze forestali","Scienze delle preparazioni alimentari","Scienza dei materiali"],
     notes: [
       [["Chimica e farmacia","Farmacia","Scienze della produzione animale"],["Laurea conseguita entro l’a.a. 1986/1987."]],
       [["Scienze biologiche","Scienze naturali"],["Laurea conseguita entro l’a.a. 1993/1994."]]
@@ -500,7 +500,7 @@ function selectOption(text, val) {
   return new Option(text, val);
 }
 function rules(code, degree, kind) {
-  if (kind === "vo") return vo[code]?.notes.find(([names]) => names.includes(degree))?.[1] || [];
+  if (kind === "vo") return vo[code]?.notes.find(([names]) => names.some(name=>catalog.normalized(name)===catalog.normalized(degree)))?.[1] || [];
   if (code === "A028") return math;
   if (code === "A041" && ["LM25","LM44","LM72","LS29","LS50","LS80"].includes(degree)) {
     return ["Almeno 12 CFU in MAT/01.","Almeno 12 CFU in MAT/04.","Almeno 12 CFU in MAT/08."];
@@ -574,6 +574,18 @@ function synchronizeSheet(data) {
     }
   }
 }
+// Do not inherit notes from a different degree merely containing the search phrase.
+// A list may use semicolons or commas; an exact full title or an independent list
+// entry is required. Unresolved names fall back to manual table verification.
+function exactVoInChunk(text, selected) {
+  const names = catalog.proseTitles("vo",text);
+  return names.some(name=>catalog.normalized(name)===selected ||
+    name.split(/,\s*/).some(part=>catalog.normalized(part)===selected));
+}
+function directA034Vo(code,degree,kind) {
+  return kind==="vo" && catalog.find(code)?.codice==="A034" &&
+    vo.A034.direct.some(name=>catalog.normalized(name)===catalog.normalized(degree));
+}
 function proseTitleEntries(row, degree, kind) {
   const selected = catalog.normalized(degree);
   if (!selected || !["vo","afam"].includes(kind)) return [];
@@ -582,6 +594,16 @@ function proseTitleEntries(row, degree, kind) {
   return chunks.map(text=>{
     const refs = [...text.matchAll(/\((\d{1,2})\)/g)].map(match=>match[1]);
     const content = catalog.normalized(text.replace(/\(\d{1,2}\)/g," ").replace(/\b(\p{L}+)-\s*\n(\p{L}+)/gu,"$1$2"));
+    if (kind==="vo") {
+      if (!exactVoInChunk(text,selected)) return null;
+      // When a single item is explicitly annotated, keep its references rather
+      // than accumulating footnotes attached to other semicolon-separated titles.
+      const items=text.split(/;/);
+      const explicit=items.filter(item=>exactVoInChunk(item,selected)).flatMap(item=>
+        [...item.matchAll(/\((\d{1,2})\)/g)].map(match=>match[1]));
+      const applicable=explicit.length ? explicit : refs;
+      return {text:text.replace(/\s+/g," ").trim(),refs:applicable};
+    }
     if (!(" "+content+" ").includes(" "+selected+" ")) return null;
     return {text:text.replace(/\s+/g," ").trim(),refs};
   }).filter(Boolean);
@@ -589,6 +611,7 @@ function proseTitleEntries(row, degree, kind) {
 function studyNotes(code, degree, kind) {
   const row = catalog.find(code);
   if (!row || !degree) return [];
+  if (directA034Vo(code,degree,kind)) return [];
   const matches = catalog.titles(row,degree,kind);
   const entries = codingKinds.includes(kind) ? matches.map(title=>({refs:title.note})) : proseTitleEntries(row,degree,kind);
   const refs = [...new Set(entries.flatMap(entry=>entry.refs))];
@@ -598,7 +621,7 @@ function titleOptions(code, degree, kind) {
   const row = catalog.find(code);
   if (!row || !degree) return false;
   if (codingKinds.includes(kind)) return catalog.titles(row,degree,kind).length > 0;
-  if (kind==="vo" && vo[row.codice] && voTitles(vo[row.codice]).includes(degree)) return true;
+  if (kind==="vo" && vo[row.codice] && voTitles(vo[row.codice]).some(name=>catalog.normalized(name)===catalog.normalized(degree))) return true;
   const name = catalog.normalized(degree);
   return catalog.titleIndex.some(item=>{
     const matchesKind = kind==="diploma" ? ["diploma","diploma_vo","its"].includes(item.type) : item.type===kind;
@@ -703,6 +726,7 @@ function creditChecks(data) {
     extra.push({label:"Ho controllato per quale insegnamento o classe il titolo è utilizzabile.",
       source:row.stato || row.note_indice.a+" "+row.note_indice.b});
   }
+  if (directA034Vo(data.code,data.degree,data.studyTitle)) return extra;
   const curated = curatedConditions(data,row,notes);
   if (curated.length) {
     return [...curated.map(label=>knownThresholds.get(label) || {label}),...extra];
@@ -918,7 +942,9 @@ function showInputs(data) {
   if (known) {
     el(requirements,"strong","Requisiti del titolo per "+data.code);
     if (specificNotes.length) list(requirements,specificNotes);
-    else if (codingKinds.includes(kind) && !creditChecks(data).length) {
+    else if (directA034Vo(data.code,data.degree,kind)) {
+      el(requirements,"div","Laurea del vecchio ordinamento espressamente prevista per A034, senza limiti temporali specifici per questa denominazione. Le note 1986/87 e 1993/94 riguardano altri titoli storici indicati separatamente nella tabella.");
+    } else if (codingKinds.includes(kind) && !creditChecks(data).length) {
       el(requirements,"div","Titolo riportato nella tabella senza un rinvio a requisiti disciplinari specifici per questa laurea. Consulta le eventuali condizioni generali della classe.");
     } else {
       el(requirements,"div","Controlla la voce, le condizioni e i titoli congiunti nella scheda ministeriale.");
@@ -1059,6 +1085,7 @@ function titleCheck(data) {
         lines:[summary+" · Voce riportata nella scheda della classe.",...checked.lines]};
     }
     if (data.title==="student") return {state:"conditional",lines:[summary+" · Corso riportato nella tabella. Consegui il titolo entro il termine per la prova finale."]};
+    if (directA034Vo(data.code,data.degree,data.studyTitle)) return {state:"ok",lines:[summary+" · Laurea del vecchio ordinamento prevista per A034, senza una data limite specifica."]};
     return {state:"ok",lines:[summary+" · Titolo compatibile secondo i requisiti consultati."]};
   }
   if (pickerKinds.includes(data.studyTitle) && data.degree) {
