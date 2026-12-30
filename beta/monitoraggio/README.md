@@ -13,3 +13,9 @@ Il monitor legge le pagine elencate in `fonti.json`; per Orizzonte Scuola segue 
 Il workflow pubblica le scadenze riconosciute nelle fonti ufficiali e segnala le verifiche incomplete. Per eCampus confronta le date della pagina del ciclo con i documenti collegati e legge la Tabella A dei bandi. Le schede mostrano il bando contingentato per la coppia regione e classe con posti positivi nella tabella eCampus. Il bando per vincitori è abbinato alle classi elencate nel D.R. originario e mostra l’eventuale proroga.
 
 Il pulsante **Cerca bandi** ricarica l’ultimo elenco pubblicato e apre i documenti ufficiali individuati. La consultazione della fonte d’ateneo avviene nel workflow agli orari indicati sopra.
+
+## Verifica estesa
+
+La lista comprende ora le pagine ufficiali di ulteriori atenei, con priorità Lazio, Campania, Abruzzo e Molise. I PDF sono controllati a rotazione, fino a 12 per fonte preesistente o 3 per nuova fonte, dando precedenza ai documenti non ancora verificati. L’elenco distingue bandi, proroghe/riaperture, rettifiche, graduatorie e pagine informative. Il numero di fonti senza errori e i limiti di copertura sono pubblicati nel rapporto.
+
+Per Tor Vergata vengono confrontati pagina ufficiale e PDF, verificando le classi e la ripartizione riportata nell’art. 2 e la scadenza dell’art. 7. Eventuali incongruenze o avvisi successivi sospendono la conferma della scadenza, con rinvio alla fonte. Per alcune nuove pagine si estraggono solo termini con percorso e data non ambigui (quando l’ora manca, resta da verificare). Non si inferiscono posti residui per singola CDC. I posti ministeriali, v9 e il questionario Orienta PFI restano invariati.

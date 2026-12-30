@@ -1,7 +1,7 @@
 {
   "versione": 1,
   "annoAccademico": "2026/27",
-  "aggiornatoIl": "2026-12-08",
+  "aggiornatoIl": "2026-12-30",
   "bandi": [
     {
       "istituzione": "linkcampusuniversity",
@@ -711,214 +711,958 @@
       "bandoOriginario": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/664-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Vincitori_di_concorso.pdf",
       "apertura": "2026-11-16T17:00:00+01:00",
       "scadenza": "2026-12-18T15:00:00+01:00"
+    },
+    {
+      "istituzione": "universitadeglistudidiromatorvergata",
+      "regioni": [
+        "Lazio"
+      ],
+      "titolo": "PF60 e PF30 riservato",
+      "fonte": "https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/",
+      "cdc": [
+        "A011",
+        "A012",
+        "A013",
+        "A018",
+        "A019",
+        "A020",
+        "A021",
+        "A023",
+        "A026",
+        "A027",
+        "A028",
+        "A030",
+        "A034",
+        "A041",
+        "A046",
+        "A047",
+        "A048",
+        "A050",
+        "A054",
+        "AB22",
+        "AC22",
+        "B015",
+        "B016"
+      ],
+      "apertura": "2026-12-22T00:00:00+01:00",
+      "aperturaSoloGiorno": true,
+      "scadenza": "2027-01-12T14:00:00+01:00",
+      "documento": "https://teachinglearningcenter.uniroma2.it/wp-content/uploads/2026/12/BANDO_PFI60_CFU_PFI30_CFU_aa26_27-1.pdf",
+      "postiBando": {
+        "A011": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A012": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A013": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A018": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A019": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A020": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A021": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A023": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A026": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A027": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A028": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A030": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A034": [
+          25,
+          14,
+          10,
+          1
+        ],
+        "A041": [
+          12,
+          7,
+          4,
+          1
+        ],
+        "A046": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A047": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A048": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A050": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "A054": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "AB22": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "AC22": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "B015": [
+          10,
+          5,
+          4,
+          1
+        ],
+        "B016": [
+          10,
+          5,
+          4,
+          1
+        ]
+      },
+      "riferimento": "Articoli 2 e 7 del bando"
     }
   ],
-  "controllatoIl": "2026-12-30T15:29+01:00",
+  "controllatoIl": "2026-12-30T20:15+01:00",
   "avvisi": [
+    {
+      "url": "https://www.unicam.it/bandi/2026/bando-202627-formazione-iniziale-e-abilitazione-dei-docenti-delle-scuole-secondarie-di",
+      "titolo": "Consulta le graduatorie provvisorie",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://www.unicam.it/sites/default/files/documenti-pag/2026/Esiti%20della%20prima%20fase%20di%20ammissione%20e%20riapertura%20delle%20candidature%20per%20i%20posti%20residui%20-%20.pdf",
+      "titolo": "Esiti della prima fase di ammissione e riapertura delle candidature per i posti residui",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Proroga / riapertura"
+    },
+    {
+      "url": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unicam.it/bandi/2026/bando-2026-2027-l%E2%80%99ammissione-ai-percorsi-universitari-di-formazione-iniziale-e",
+      "titolo": "VAI AL BANDO",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unicam.it/bandi/2026/bando-2026-27-l%E2%80%99ammissione-ai-percorsi-universitari-di-30-cfu-ex-art-13-dpcm-4-agosto",
+      "titolo": "VAI AL BANDO",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unicam.it/bandi/2026/percorsi-universitari-di-formazione-iniziale-e-abilitazione-dei-docenti-pf60-e-pf30-aa",
+      "titolo": "VAI AL BANDO DI RIAPERTURA",
+      "fonte": "Camerino · Percorsi abilitanti 2026/27",
+      "categoria": "Proroga / riapertura"
+    },
+    {
+      "url": "https://www.unich.it/sites/default/files/2026-12/avviso%20webinar%20informativo%2022%20dicembre.pdf",
+      "titolo": "22 dicembre ore 17.30 - Webinar informativo online sul Bando di ammissione",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unich.it/sites/default/files/2026-08/avviso%20bando%20tutor.pdf",
+      "titolo": "Avviso graduatoria ammessi a colloqui Bando Tutor Coordinatore",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://www.unich.it/sites/default/files/2026-12/bando%20Percorsi%20abilitazione%2026-27.pdf",
+      "titolo": "Bando Percorsi abilitazione",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unich.it/sites/default/files/2026-07/bando_tutor_coordinatori_camafi.pdf",
+      "titolo": "Bando Tutor",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unich.it/sites/default/files/2026-08/GRADUATORIA%20FINALE%20BANDO%20TUTOR%20COORDINATORE.pdf",
+      "titolo": "Graduatoria finale Bando Tutor Coordinatore",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://www.unich.it/didattica/post-lauream/formazione-insegnanti/camafi",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Chieti-Pescara · CAMAFI",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unifi.it/it/studia-con-noi/dopo-la-laurea/formazione-continua-e-percorsi-insegnanti/formazione-insegnanti-1",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Firenze · Formazione insegnanti",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unifg.it/sites/default/files/2026-12/60-36-30-cfu-ammissione-2027-allegato-e.docx",
+      "titolo": "Allegato E) Autocertificazione possesso di titolo di studio non abilitante conseguito all’estero",
+      "fonte": "Foggia · Percorsi 2026/27",
+      "categoria": "Documento ufficiale"
+    },
+    {
+      "url": "https://www.unifg.it/sites/default/files/2026-12/60-36-30-cfu-ammissione-2027-bando.pdf",
+      "titolo": "Bando",
+      "fonte": "Foggia · Percorsi 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unifg.it/en/node/7938",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Foggia · Percorsi 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO__60CFU_completo.pdf",
       "titolo": "BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Bando"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/_BANDO_2026-2027__Formazione_Insegnanti_-_Extracontingentati_ex_All.2_e_All.5.pdf",
       "titolo": "BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Bando"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/ABRUZZO_-_PESCARA_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/BASILICATA_-_MATERA_30_CFU_Allegato_2_2312.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CALABRIA_-_NOCERA_TERINESE_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CAMPANIA_-_NAPOLI_30_CFU_Allegato_2_2312.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LAZIO_-_ROMA_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LIGURIA_-_PIETRA_LIGURE_30_CFU_Allegato_2_2312.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_30_CFU_Allegato_2_2312.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_FANO_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_MACERATA_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/SICILIA_-_CATANIA_30_CFU_Allegato_2_2312_.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_30_CFU_Allegato_2_2312.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/UMBRIA_-_CITTA_DI_CASTELLO_30_CFU_Allegato_2.pdf",
       "titolo": "Graduatoria Provvisoria 30 CFU Allegato 2 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/ABRUZZO_-_PESCARA_60_CFU_Allegato_1_2312.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/BASILICATA_-_MATERA_60_CFU_Allegato_1_2312.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CALABRIA_-_NOCERA_TERINESE_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/CAMPANIA_-_NAPOLI_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LAZIO_-_ROMA_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LIGURIA_-_PIETRA_LIGURE_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_FANO_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/MARCHE_-_MACERATA_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/SICILIA_-_CATANIA_60_CFU_Allegato_1_2312.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/TOSCANA_-_FIRENZE_60_CFU_Allegato_1_3012.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/UMBRIA_-_CITTA_DI_CASTELLO_60_CFU_Allegato_1.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/graduatorieprovvisorie/LOMBARDIA_-_NOVEDRATE_60_CFU_Allegato_1_-_5__Riservato.pdf",
       "titolo": "Graduatoria Provvisoria 60 CFU Allegato 1 - 5% Riservato (pubblicato 23/12/26)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Graduatorie / esiti"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Bando_60CFU_posti_vacanti_DEF.pdf",
       "titolo": "NUOVO BANDO Formazione Insegnanti 2026/2027 - 60 CFU All.1 e 30 CFU All.2 (posti contingentati)",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Proroga_Scadenza_Bando_extracontingentati_ex_all._2_e_5_DPCM_4.8.2023-3.pdf",
       "titolo": "[2° PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/Decreto_integrazione_bando_n4045_19novembre2026.pdf",
       "titolo": "[INTEGRAZIONE] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Rettifica / integrazione"
     },
     {
       "url": "https://www.unilink.it/fileadmin/user_upload/percorsi_formativi/26-27/PROROGA_BANDO181226_30CFUAll2-36CFU_All5.pdf",
       "titolo": "[PROROGA] BANDO Formazione Insegnanti 2026/2027 - Vincitori di Concorso 30 CFU All.2 e 36 CFU All.5",
-      "fonte": "Link Campus · PFI 2026/27"
+      "fonte": "Link Campus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
     },
     {
       "url": "https://www.mur.gov.it/sites/default/files/2026-11/ALLEGATO%20A_decreto%20autorizzazione%20posti%202026.pdf",
       "titolo": "ALLEGATO A_decreto autorizzazione posti 2026.pdf",
-      "fonte": "MUR · D.M. 1611 e Allegato A"
+      "fonte": "MUR · D.M. 1611 e Allegato A",
+      "categoria": "Documento ufficiale"
     },
     {
       "url": "https://www.mur.gov.it/sites/default/files/2026-11/Allegato%20B_decreto%20autorizzazione%20posti%202026.pdf",
       "titolo": "Allegato B_decreto autorizzazione posti 2026.pdf",
-      "fonte": "MUR · D.M. 1611 e Allegato A"
+      "fonte": "MUR · D.M. 1611 e Allegato A",
+      "categoria": "Documento ufficiale"
     },
     {
       "url": "https://www.mur.gov.it/sites/default/files/2026-11/DM%201611.26-11-2026.pdf",
       "titolo": "DM 1611.26-11-2026.pdf",
-      "fonte": "MUR · D.M. 1611 e Allegato A"
+      "fonte": "MUR · D.M. 1611 e Allegato A",
+      "categoria": "Documento ufficiale"
     },
     {
       "url": "https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-1609-del-24-11-2026",
       "titolo": "Decreto Ministeriale n. 1609 del 24-11-2026 - Riserva dei posti per l’attivazione dei percorsi di formazione iniziale docenti per l’a.a. 2026/2027",
-      "fonte": "MUR · D.M. 1611 e Allegato A"
+      "fonte": "MUR · D.M. 1611 e Allegato A",
+      "categoria": "Documento ufficiale"
+    },
+    {
+      "url": "https://www.unimo.it/sites/default/files/2026-12/bandopercorsiabilitanti20262027_firmato%20e%20prot.pdf",
+      "titolo": "Bando selezione Percorsi abilitanti IV edizione",
+      "fonte": "Modena e Reggio Emilia · Bando 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unimo.it/it/ateneo/bandi/bando-percorsi-abilitanti-insegnanti-aa-2026-2027",
+      "titolo": "Cambia idea sui cookie",
+      "fonte": "Modena e Reggio Emilia · Bando 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Molise · Formazione iniziale docenti",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unior.it/sites/default/files/2026-12/F.%20Decreto%20e%20Bando%20Percorsi%20abilitanti%20da%2030%20e%2060%20CFU%20a.a.%202026%202027%20%281%29_0.pdf",
+      "titolo": "F. Decreto e Bando Percorsi abilitanti da 30 e 60 CFU a.a. 2026 2027 (1).pdf",
+      "fonte": "Napoli L’Orientale · Bando 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unior.it/it/bandi-e-concorsi/decreto-bando-percorsi-abilitanti-30-e-60-cfu-aa-2026-2027",
+      "titolo": "Rivedi le tue scelte sui cookie",
+      "fonte": "Napoli L’Orientale · Bando 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/320/",
+      "titolo": "Bandi e ammissioni",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/graduatorie-e-immatricolazioni-aa-20262027/538/",
+      "titolo": "Consulta gli esiti ›",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/bando-vincitori-di-concorso-aa-20262027/536/",
+      "titolo": "Consulta il bando dedicato ›",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/wedit/fileman/Uploads/Bando%20PF60%20a.a.%202026-27/BANDO_DI_SELEZIONE_PF60_a_a.%202026-27_signed.pdf",
+      "titolo": "Consulta il bando ›",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/calendario-e-organizzazione-didattica-aa-20262027/537/",
+      "titolo": "Consulta il calendario ›",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/wedit/fileman/Uploads/Bando%20PF60%20a.a.%202026-27/DC_Proroga_apertura_iscrizioni_p.pdf",
+      "titolo": "Consulta il decreto di proroga ›",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Proroga / riapertura"
+    },
+    {
+      "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/bando-di-ammissione-aa-20262027/535/",
+      "titolo": "Percorsi abilitanti",
+      "fonte": "Parma · Bando PF60 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unipegaso.it/percorsi-abilitanti-insegnanti-60-30-36-cfu",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Pegaso · Percorsi abilitanti 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/wp-content/uploads/sites/2/file_locked/2026/12/Bando-PeF30-36-Vincitori-concorso-2026-27-1.pdf",
+      "titolo": "Bando di accesso PeF 30 CFU (all.2) e PeF 36 CFU (all.5) – Vincitori di concorso",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/wp-content/uploads/sites/2/file_locked/2026/12/Bando-PeF30-art.13-Ulteriori-abilitazioni-2026-27-1.pdf",
+      "titolo": "Bando di accesso PeF 30 CFU (art. 13) – Ulteriori abilitazioni",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/wp-content/uploads/sites/2/file_locked/2026/12/Bando-PeF60-30-Percorsi-ordinari-2026-27.pdf",
+      "titolo": "Bando di accesso PeF 60 CFU (all. 1) e PeF 30 CFU (all.2)",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/graduatorie-definitive-di-accesso-pef60-cfu-e-pef30-cfu-procedure-selettive-a-a-2026-27-bozza/",
+      "titolo": "Graduatorie definitive di accesso ai percorsi ed eventuali scorrimenti di graduatoria",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/graduatorie-provvisorie-di-accesso-pef60-cfu-e-pef30-cfu-procedure-selettive-a-a-2026-27/",
+      "titolo": "Graduatorie provvisorie",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Graduatorie / esiti"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://portalestudente.uniroma3.it/wp-content/uploads/sites/2/file_locked/2026/12/Titoli-valutabili-%E2%80%93-PeF-60-cfu-allegato-1-%E2%80%93-Note-esplicative-2.pdf",
+      "titolo": "Titoli valutabili – PeF 60 cfu allegato 1 – Note esplicative",
+      "fonte": "Roma Tre · PeF 2026/27",
+      "categoria": "Documento ufficiale"
+    },
+    {
+      "url": "https://tlc-s.web.uniroma1.it/index.php/it/percorsi-formazione-insegnanti-aa-20262027",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Sapienza · TLC 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-12",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Siena · Art. 13 2026/27",
+      "categoria": "Pagina ufficiale"
+    },
+    {
+      "url": "https://www.unisi.it/unisilife/notizie/aperti-i-bandi-i-percorsi-abilitanti-2026-2027",
+      "titolo": "Salta al contenuto principale",
+      "fonte": "Siena · Bandi 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-3",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Siena · Selezione PFI 2026/27",
+      "categoria": "Pagina ufficiale"
     },
     {
       "url": "https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/",
       "titolo": "Bando di ammissione ai percorsi di formazione iniziale a.a. 2026-2027",
-      "fonte": "Tor Vergata · Bandi TLC"
+      "fonte": "Tor Vergata · Bandi TLC",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://teachinglearningcenter.uniroma2.it/wp-content/uploads/2026/12/BANDO_PFI60_CFU_PFI30_CFU_aa26_27-1.pdf",
+      "titolo": "VAI AL BANDO",
+      "fonte": "Tor Vergata · Bando PFI 60/30 2026/27",
+      "categoria": "Bando"
+    },
+    {
+      "url": "https://www.unitus.it/post-laurea/unitus-per-insegnamento/percorso-formativo-abilitante-da-60-cfu/",
+      "titolo": "Pagina di riferimento dell’ateneo",
+      "fonte": "Tuscia · PF60",
+      "categoria": "Pagina ufficiale"
     },
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/664-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Vincitori_di_concorso.pdf",
       "titolo": "Bando 26-27 percorsi abilitanti docenti",
-      "fonte": "eCampus · PFI 2026/27"
+      "fonte": "eCampus · PFI 2026/27",
+      "categoria": "Bando"
     },
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/735-26_Bando_Proroga_percorsi_abilitanti_-_Vincitori_di_concorso.pdf",
       "titolo": "Bando Proroga percorsi abilitanti - Vincitori di concorso",
-      "fonte": "eCampus · PFI 2026/27"
+      "fonte": "eCampus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
     },
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/720-26_Bando_percorsi_abilitanti_A.A._2026-2027_-_Contingentati.pdf",
       "titolo": "Bando percorsi abilitanti A.A. 2026-2027 - Contingentati",
-      "fonte": "eCampus · PFI 2026/27"
+      "fonte": "eCampus · PFI 2026/27",
+      "categoria": "Bando"
     },
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/819-26_Bando_posti_vacanti_percorsi_contingentati_A.A._20262027.doc.pdf",
       "titolo": "Bando posti vacanti percorsi contingentati",
-      "fonte": "eCampus · PFI 2026/27"
+      "fonte": "eCampus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
     },
     {
       "url": "https://www.uniecampus.it/fileadmin/public/percorsi_formativi_abilitanti/2026-2027/818-26_Riapertura_termini_percorsi_di_completamento_A.A._2026-2027.doc.pdf",
       "titolo": "Bando riapertura termini percorsi di completamento",
-      "fonte": "eCampus · PFI 2026/27"
+      "fonte": "eCampus · PFI 2026/27",
+      "categoria": "Proroga / riapertura"
+    }
+  ],
+  "copertura": {
+    "fonti": 25,
+    "senzaErrori": 15,
+    "parziali": 9,
+    "note": [
+      {
+        "fonte": "Link Campus · PFI 2026/27",
+        "errore": "Controllo a rotazione: fino a 12 dei 31 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "UniCamillus · PFI Lazio",
+        "errore": "Controllo a rotazione: fino a 12 dei 83 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "eCampus · PFI 2026/27",
+        "errore": "Controllo a rotazione: fino a 12 dei 47 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Roma Tre · PeF 2026/27",
+        "errore": "Controllo a rotazione: fino a 3 dei 9 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Chieti-Pescara · CAMAFI",
+        "errore": "Controllo a rotazione: fino a 3 dei 13 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Pegaso · Percorsi abilitanti 2026/27",
+        "errore": "Controllo a rotazione: fino a 3 dei 28 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Firenze · Formazione insegnanti",
+        "errore": "Controllo a rotazione: fino a 3 dei 30 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Tuscia · PF60",
+        "errore": "Controllo a rotazione: fino a 3 dei 127 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Napoli Federico II · CIFI 2026/27",
+        "errore": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "fonte": "Siena · Selezione PFI 2026/27",
+        "errore": "Controllo a rotazione: fino a 3 dei 4 PDF collegati per esecuzione."
+      },
+      {
+        "fonte": "Siena · Selezione PFI 2026/27",
+        "errore": "PDF non verificato: https://www.mur.gov.it/sites/default/files/2026-11/Allegato%20B_decreto%20autorizzazione%20posti%202026.pdf (<urlopen error timed out>)"
+      }
+    ]
+  },
+  "pagineAteneo": [
+    {
+      "istituzione": "universitadeglistudidiromalasapienza",
+      "fonte": "https://tlc-s.web.uniroma1.it/index.php/it/percorsi-formazione-insegnanti-aa-20262027",
+      "nome": "Sapienza · TLC 2026/27",
+      "controllo": "2026-12-30T19:13+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidiromatorvergata",
+      "fonte": "https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/",
+      "nome": "Tor Vergata · Bando PFI 60/30 2026/27",
+      "controllo": "2026-12-30T19:13+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidiromatre",
+      "fonte": "https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/",
+      "nome": "Roma Tre · PeF 2026/27",
+      "controllo": "2026-12-30T19:13+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidelmolise",
+      "fonte": "https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti",
+      "nome": "Molise · Formazione iniziale docenti",
+      "controllo": "2026-12-30T19:13+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudigdannunziochietipescara",
+      "fonte": "https://www.unich.it/didattica/post-lauream/formazione-insegnanti/camafi",
+      "nome": "Chieti-Pescara · CAMAFI",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidinapolifedericoii",
+      "fonte": "https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27",
+      "nome": "Napoli Federico II · CIFI 2026/27",
+      "controllo": null,
+      "verificaSospesa": true
+    },
+    {
+      "istituzione": "universitadeglistudidinapolilorientale",
+      "fonte": "https://www.unior.it/it/bandi-e-concorsi/decreto-bando-percorsi-abilitanti-30-e-60-cfu-aa-2026-2027",
+      "nome": "Napoli L’Orientale · Bando 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidicamerino",
+      "fonte": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+      "nome": "Camerino · Percorsi abilitanti 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidiparma",
+      "fonte": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/bando-di-ammissione-aa-20262027/535/",
+      "nome": "Parma · Bando PF60 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidisiena",
+      "fonte": "https://www.unisi.it/unisilife/notizie/aperti-i-bandi-i-percorsi-abilitanti-2026-2027",
+      "nome": "Siena · Bandi 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidifoggia",
+      "fonte": "https://www.unifg.it/en/node/7938",
+      "nome": "Foggia · Percorsi 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidimodenaereggioemilia",
+      "fonte": "https://www.unimo.it/it/ateneo/bandi/bando-percorsi-abilitanti-insegnanti-aa-2026-2027",
+      "nome": "Modena e Reggio Emilia · Bando 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitatelematicapegaso",
+      "fonte": "https://www.unipegaso.it/percorsi-abilitanti-insegnanti-60-30-36-cfu",
+      "nome": "Pegaso · Percorsi abilitanti 2026/27",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidifirenze",
+      "fonte": "https://www.unifi.it/it/studia-con-noi/dopo-la-laurea/formazione-continua-e-percorsi-insegnanti/formazione-insegnanti-1",
+      "nome": "Firenze · Formazione insegnanti",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidellatuscia",
+      "fonte": "https://www.unitus.it/post-laurea/unitus-per-insegnamento/percorso-formativo-abilitante-da-60-cfu/",
+      "nome": "Tuscia · PF60",
+      "controllo": "2026-12-30T19:14+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidisiena",
+      "fonte": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-3",
+      "nome": "Siena · Selezione PFI 2026/27",
+      "controllo": "2026-12-30T19:15+00:00",
+      "verificaSospesa": false
+    },
+    {
+      "istituzione": "universitadeglistudidisiena",
+      "fonte": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-12",
+      "nome": "Siena · Art. 13 2026/27",
+      "controllo": "2026-12-30T19:15+00:00",
+      "verificaSospesa": false
+    }
+  ],
+  "scadenzeAteneo": [
+    {
+      "percorso": "PF60 / PF30 riservato",
+      "scadenza": "2026-12-21T12:00:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Roma Tre · PeF 2026/27",
+      "fonte": "https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/",
+      "istituzione": "universitadeglistudidiromatre",
+      "controllo": "2026-12-30T19:13+00:00"
+    },
+    {
+      "percorso": "PF30/36 completamento e art. 13",
+      "scadenza": "2027-01-11T12:00:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Roma Tre · PeF 2026/27",
+      "fonte": "https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/",
+      "istituzione": "universitadeglistudidiromatre",
+      "controllo": "2026-12-30T19:13+00:00"
+    },
+    {
+      "percorso": "PF60, PF30 riservato e completamento",
+      "scadenza": "2027-01-15T12:00:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Molise · Formazione iniziale docenti",
+      "fonte": "https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti",
+      "istituzione": "universitadeglistudidelmolise",
+      "controllo": "2026-12-30T19:13+00:00"
+    },
+    {
+      "percorso": "PF60 / PF30 — solo posti residui",
+      "scadenza": "2027-01-15",
+      "oraVerificata": false,
+      "ateneo": "Camerino · Percorsi abilitanti 2026/27",
+      "fonte": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+      "istituzione": "universitadeglistudidicamerino",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF30/36 completamento",
+      "scadenza": "2027-01-29",
+      "oraVerificata": false,
+      "ateneo": "Camerino · Percorsi abilitanti 2026/27",
+      "fonte": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+      "istituzione": "universitadeglistudidicamerino",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF30 art. 13",
+      "scadenza": "2027-01-29",
+      "oraVerificata": false,
+      "ateneo": "Camerino · Percorsi abilitanti 2026/27",
+      "fonte": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+      "istituzione": "universitadeglistudidicamerino",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF60, PF30 e PF36",
+      "scadenza": "2027-01-14T23:59:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Foggia · Percorsi 2026/27",
+      "fonte": "https://www.unifg.it/en/node/7938",
+      "istituzione": "universitadeglistudidifoggia",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF60 / PF30 riservato",
+      "scadenza": "2027-01-10T23:59:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Pegaso · Percorsi abilitanti 2026/27",
+      "fonte": "https://www.unipegaso.it/percorsi-abilitanti-insegnanti-60-30-36-cfu",
+      "istituzione": "universitatelematicapegaso",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF30/36 completamento",
+      "scadenza": "2027-02-11T23:59:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Pegaso · Percorsi abilitanti 2026/27",
+      "fonte": "https://www.unipegaso.it/percorsi-abilitanti-insegnanti-60-30-36-cfu",
+      "istituzione": "universitatelematicapegaso",
+      "controllo": "2026-12-30T19:14+00:00"
+    },
+    {
+      "percorso": "PF60, PF30 e PF36",
+      "scadenza": "2027-01-11T23:59:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Siena · Selezione PFI 2026/27",
+      "fonte": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-3",
+      "istituzione": "universitadeglistudidisiena",
+      "controllo": "2026-12-30T19:15+00:00"
+    },
+    {
+      "percorso": "PF30 art. 13 — preiscrizione",
+      "scadenza": "2027-01-15T23:59:00+01:00",
+      "oraVerificata": true,
+      "ateneo": "Siena · Art. 13 2026/27",
+      "fonte": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-12",
+      "istituzione": "universitadeglistudidisiena",
+      "controllo": "2026-12-30T19:15+00:00"
     }
   ]
 }

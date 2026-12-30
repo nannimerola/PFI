@@ -28,6 +28,8 @@ jobs:
           path: .monitor-pfi
           key: pfi-beta-fonti-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: pfi-beta-fonti-v1-
+      - name: Test del monitoraggio
+        run: python3 -m unittest discover -s beta/monitoraggio -p 'test_monitoraggio.py'
       - name: Controlla fonti e genera i dati pubblici
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)

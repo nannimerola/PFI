@@ -1,5 +1,7 @@
 """Publish official documents and deadlines that can be read unambiguously."""
 import argparse
+import http.client
+from html import unescape
 from datetime import datetime
 import json
 from pathlib import Path
@@ -13,8 +15,11 @@ from controlla import read_url, ROOT
 ROME = ZoneInfo("Europe/Rome")
 CYCLE = re.compile(r"2026\s*[/_–-]\s*(?:2027|27)|\b26[/_-]27\b|20262027", re.I)
 PFI = re.compile(r"abilitant|formazione\s+(?:iniziale|insegnanti)|\bpfi\b|(?:30|36|60)\s*cf[ua]", re.I)
-NOTICE = re.compile(r"\b(?:bando|rettifica|proroga|avviso|allegato|decreto)\b", re.I)
-OFFICIAL_HOSTS = ("mur.gov.it", "uniroma2.it", "uniroma1.it", "unilink.it", "unicamillus.org", "uniecampus.it")
+NOTICE = re.compile(r"\b(?:band[oi]|rettific\w*|prorog\w*|avvis[oi]|allegat[oi]|decret[oi]|riapertur\w*|graduatori\w*|scorriment\w*)\b", re.I)
+OFFICIAL_HOSTS = ("mur.gov.it", "uniroma2.it", "uniroma1.it", "unilink.it", "unicamillus.org", "uniecampus.it", "uniroma3.it", "unimol.it", "unich.it", "unina.it", "unior.it", "unicam.it", "unipr.it", "unisi.it", "unifg.it", "unimo.it", "unipegaso.it", "unifi.it", "unitus.it")
+TV_NAME = "Tor Vergata · Bando PFI 60/30 2026/27"
+TV_PAGE = "https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/"
+TV_ID = "universitadeglistudidiromatorvergata"
 ECAMPUS_NAME = 'eCampus · PFI 2026/27'
 ECAMPUS_PAGE = 'https://www.uniecampus.it/didattica/formazione-post-lauream-mondo-scuola-e-percorsi-abilitanti-docenti/percorsi-abilitanti-di-formazione-iniziale-degli-insegnanti-dpcm-4/8/23'
 LINK_PAGE = "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27"
@@ -34,12 +39,23 @@ def official_read(url):
     return charset, payload
 
 
+def notice_category(text):
+    if re.search(r"prorog|riapertur|posti.vacanti|posti.residui", text, re.I): return "Proroga / riapertura"
+    if re.search(r"rettific|integrazion", text, re.I): return "Rettifica / integrazione"
+    if re.search(r"graduatori|scorriment|ammessi", text, re.I): return "Graduatorie / esiti"
+    if re.search(r"bando|bandi", text, re.I): return "Bando"
+    return "Documento ufficiale"
+
+
 def official_notices(sources, state):
     found = {}
     for source in sources:
         if source["settore"] not in {"mur", "ateneo"}:
             continue
-        for url, label in state.get(source["nome"], {}).get("links", {}).items():
+        recorded = state.get(source["nome"], {})
+        if source.get("istituzione") and recorded.get("ultimoControlloRiuscito") and official(source["url"]):
+            found.setdefault(source["url"], {"url": source["url"], "titolo": "Pagina di riferimento dell’ateneo", "fonte": source["nome"], "categoria": "Pagina ufficiale"})
+        for url, label in recorded.get("links", {}).items():
             if not official(url):
                 continue
             path = urlsplit(url).path
@@ -47,12 +63,87 @@ def official_notices(sources, state):
             if source["settore"] == "mur":
                 relevant = re.search(r"\b(?:1611|1609)\b|allegato[ _]+[ab](?:\b|_)", label, re.I)
             else:
-                relevant = CYCLE.search(description) and PFI.search(description) and NOTICE.search(description)
+                # On explicitly current-cycle pages, the linked label may omit the year.
+                old_cycle = re.search(r"202[345]\s*[/_–-]\s*(?:202[456]|2[456])|\b(?:23|24|25)[/_-](?:24|25|26)\b", description)
+                relevant = (CYCLE.search(description) and PFI.search(description) and NOTICE.search(description)) or (
+                    source.get("pagina_ciclo") and not old_cycle and NOTICE.search(label) and
+                    (PFI.search(description) or re.search(r"bando|riapertura|proroga|rettifica|graduatori|scorriment", label, re.I)))
             if source["nome"] == ECAMPUS_NAME:
                 relevant = relevant and re.match(r"bando\b", label, re.I) and not re.search(r"tutor", path, re.I)
             if relevant:
-                found[url] = {"url": url, "titolo": label, "fonte": source["nome"]}
+                found[url] = {"url": url, "titolo": label, "fonte": source["nome"], "categoria": notice_category(description)}
     return sorted(found.values(), key=lambda record: (record["fonte"], record["titolo"]))
+
+
+
+def it_date(day, month, year, hour="00:00"):
+    months = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+    return datetime(int(year), months.index(month.lower()) + 1, int(day), *map(int, hour.replace(".", ":").split(":")), tzinfo=ROME)
+
+
+def torvergata_classes(text):
+    section = re.search(r"Articolo\s+2\s*[–—-]\s*Posti disponibili(.*?)Articolo\s+3\s*[–—-]", text, re.I | re.S)
+    if not section:
+        raise ValueError("Tabella delle classi del bando Tor Vergata non riconosciuta")
+    blocks = re.split(r"(?m)^\s*([AB][0-9O]\d{2}|[A-Z]{2}\d{2})\s*[-–—]", section.group(1))[1:]
+    result = {}
+    for raw, block in zip(blocks[::2], blocks[1::2]):
+        code = raw.replace("BO", "B0")
+        rows = re.findall(r"(?m)^.*?\s{2,}(\d+)\s{2,}(\d+)\s{2,}(\d+)\s{2,}(\d+)\s*$", block)
+        if len(rows) != 1 or code in result:
+            raise ValueError(f"Riga {code} non univoca nel bando Tor Vergata")
+        total, ordinary, reserved, iefp = map(int, rows[0])
+        if total != ordinary + reserved + iefp:
+            raise ValueError(f"Totale incoerente per {code}")
+        result[code] = [total, ordinary, reserved, iefp]
+    if not result:
+        raise ValueError("Nessuna classe verificabile nel bando Tor Vergata")
+    return result
+
+
+def apply_torvergata(bando, notices):
+    charset, payload = official_read(TV_PAGE)
+    page = payload.decode(charset, errors="replace")
+    plain = " ".join(unescape(re.sub(r"<[^>]*>", " ", page)).split())
+    if not CYCLE.search(plain) or not re.search(r"PFI 60 CFU e PFI 30 CFU", plain, re.I):
+        raise ValueError("Pagina Tor Vergata del ciclo non riconosciuta")
+    interval = re.findall(r"aperta dal (\d{1,2}) ([a-z]+) (\d{4}) fino alle ore (\d{1,2}[:.]\d{2}) del (\d{1,2}) ([a-z]+) (\d{4})", plain, re.I)
+    if len(set(interval)) != 1:
+        raise ValueError("Date di iscrizione Tor Vergata non univoche")
+    d1, m1, y1, hour, d2, m2, y2 = interval[0]
+    start, end = it_date(d1,m1,y1), it_date(d2,m2,y2,hour)
+    if start.year != 2026 or end.year not in (2026,2027) or end <= start:
+        raise ValueError("Date Tor Vergata incompatibili con il ciclo")
+    from controlla import Page
+    from urllib.parse import urljoin
+    parser = Page(); parser.feed(page)
+    candidates = {urljoin(TV_PAGE, href) for href,label in parser.links if re.fullmatch(r"(?:VAI AL BANDO|BANDO)",label.strip(),re.I) and urlsplit(href).path.lower().endswith(".pdf")}
+    if len(candidates) != 1:
+        raise ValueError("PDF del bando Tor Vergata non univoco")
+    pdf_url = candidates.pop()
+    _, pdf = official_read(pdf_url)
+    if not pdf.startswith(b"%PDF-"):
+        raise ValueError("Bando Tor Vergata non leggibile")
+    text = subprocess.run(["pdftotext","-layout","-","-"],input=pdf,capture_output=True,check=True,timeout=20).stdout.decode()
+    if not CYCLE.search(text):
+        raise ValueError("PDF riferito a un ciclo diverso")
+    classes = torvergata_classes(text)
+    section = re.search(r"Articolo\s+7\s*[–—-]\s*Procedura di iscrizione(.*?)Articolo\s+8\b", text, re.I | re.S)
+    if not section:
+        raise ValueError("Procedura di iscrizione non riconosciuta")
+    date = re.search(r"fino alle ore\s+(\d{1,2}[:.]\d{2})\s+del\s+(\d{2}/\d{2}/\d{4})", section.group(), re.I)
+    if not date or datetime.strptime(date[2]+" "+date[1].replace(".",":"),"%d/%m/%Y %H:%M").replace(tzinfo=ROME) != end:
+        raise ValueError("Scadenza della pagina e del PDF non concordanti: verificare eventuale proroga")
+    bando.update(apertura=start.isoformat(), aperturaSoloGiorno=True, scadenza=end.isoformat(), fonte=TV_PAGE, documento=pdf_url, cdc=sorted(classes), postiBando=classes, riferimento="Articoli 2 e 7 del bando")
+    bando.pop("stato", None)
+    # New notices concerning ordinary admission may supersede this deadline.
+    subsequent = [n for n in notices if n["fonte"].startswith("Tor Vergata") and n["url"] not in {TV_PAGE,pdf_url} and n.get("categoria") in {"Proroga / riapertura","Rettifica / integrazione"} and not re.search(r"vincitor|art\.?\s*13|completamento",n["titolo"],re.I)]
+    if subsequent:
+        bando["stato"] = "avviso_successivo"
+        bando["avvisiSuccessivi"] = subsequent
+        return "Possibile avviso successivo: verificare la scadenza nella fonte."
+    bando.pop("avvisiSuccessivi",None)
+    return f"{len(classes)} classi, {sum(v[0] for v in classes.values())} posti nel bando. Domande dal {start:%d/%m/%Y} al {end:%d/%m/%Y %H:%M}."
 
 
 def apply_link(bando, notices):
@@ -241,13 +332,17 @@ def main():
     lines = ["# Rapporto aggiornamento automatico PFI · beta", "",
              f"Controllo eseguito il {now:%d/%m/%Y alle %H:%M} (ora italiana).", "",
              "## Bandi nelle schede di ricerca", ""]
-    names = {"linkcampusuniversity": "Link Campus University", "unicamillus": "UniCamillus Lazio",
+    if not any(b["istituzione"] == TV_ID for b in data["bandi"]):
+        data["bandi"].append({"istituzione": TV_ID, "regioni": ["Lazio"], "titolo": "PF60 e PF30 riservato", "fonte": TV_PAGE, "cdc": [], "verificaSospesa": True})
+    names = {TV_ID: "Tor Vergata", "linkcampusuniversity": "Link Campus University", "unicamillus": "UniCamillus Lazio",
              "universitatelematicaecampus": "eCampus"}
     changed = False
     for bando in data["bandi"]:
         before = dict(bando)
         try:
-            if bando["istituzione"] == "linkcampusuniversity":
+            if bando["istituzione"] == TV_ID:
+                message = apply_torvergata(bando, notices)
+            elif bando["istituzione"] == "linkcampusuniversity":
                 message = apply_link(bando, notices)
             elif bando["istituzione"] == "unicamillus":
                 message = apply_unicamillus(bando)
@@ -255,7 +350,7 @@ def main():
                 message = apply_ecampus(bando, notices)
             else:
                 continue
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
+        except (OSError, ValueError, http.client.HTTPException, subprocess.SubprocessError) as error:
             bando.clear()
             bando.update(before)
             if before.get("stato") != "avviso_successivo":
@@ -268,6 +363,21 @@ def main():
     if changed or not previous_notices:
         data["aggiornatoIl"] = now.date().isoformat()
     failed = {item["fonte"] for item in diagnostics["errori"]}
+    partial = {item["fonte"] for item in diagnostics["errori"] if item["errore"].startswith("Controllo a rotazione:")}
+    page_failed = {item["fonte"] for item in diagnostics["errori"] if not item["errore"].startswith(("Controllo a rotazione:", "PDF non verificato:"))}
+    data["copertura"] = {"fonti":len(sources), "senzaErrori":len(sources)-len(failed), "parziali":len(partial), "note":diagnostics["errori"]}
+    data["pagineAteneo"] = [{"istituzione":src["istituzione"], "fonte":src["url"], "nome":src["nome"], "controllo":state.get(src["nome"],{}).get("ultimoControlloRiuscito"), "verificaSospesa":src["nome"] in page_failed} for src in sources if src.get("istituzione") and official(src["url"])]
+    data["scadenzeAteneo"] = []
+    for src in sources:
+        recorded = state.get(src["nome"], {})
+        for term in recorded.get("termini", []):
+            entry = {**term, "ateneo":src["nome"], "fonte":src["url"], "istituzione":src.get("istituzione"), "controllo":recorded.get("ultimoControlloRiuscito")}
+            if src["nome"] in page_failed: entry["verificaSospesa"] = True
+            data["scadenzeAteneo"].append(entry)
+    lines.extend(["", "## Scadenze pubblicate dalle pagine degli atenei", ""])
+    for term in data["scadenzeAteneo"]:
+        value = "da verificare" if term.get("verificaSospesa") else term.get("scadenza", "da verificare")
+        lines.append(f"- {term['ateneo']} · {term['percorso']}: {value} <{term['fonte']}>")
     data["controllatoIl"] = now.isoformat(timespec="minutes")
     data["avvisi"] = notices
     lines.extend(["", "## Documenti ufficiali individuati", "",

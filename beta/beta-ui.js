@@ -7,6 +7,7 @@ window.PfiBeta = (() => {
   const normalized = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const when = new Intl.DateTimeFormat("it-IT",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Rome"});
   const displayDate = value => when.format(new Date(value));
+  const dayOnly = value => new Intl.DateTimeFormat("it-IT",{dateStyle:"long",timeZone:"Europe/Rome"}).format(new Date(value.slice(0,10)+"T12:00:00+01:00"));
   const selected = new Map(), available = new Map();
   let bandi = window.pfiOfflineBandi || {bandi:[]};
   let searchUrl, rerunSearch;
@@ -30,7 +31,7 @@ window.PfiBeta = (() => {
     if (b.verificaSospesa) return ["Controllo non concluso · consulta la fonte", "pending"];
     if (b.stato === "avviso_successivo") return ["Avviso successivo · consulta la fonte", "pending"];
     if (b.stato === "pagina_aggiornata") return ["Sezione bando aggiornata · consulta la fonte", "pending"];
-    if (b.apertura && now < Date.parse(b.apertura)) return ["In apertura dal " + displayDate(b.apertura),"pending"];
+    if (b.apertura && now < Date.parse(b.apertura)) return ["In apertura dal " + (b.aperturaSoloGiorno ? dayOnly(b.apertura) : displayDate(b.apertura)),"pending"];
     if (b.scadenza && now >= Date.parse(b.scadenza)) return ["Domande chiuse · " + displayDate(b.scadenza),"pending"];
     if (b.apertura && b.scadenza) return ["Domande aperte fino al " + displayDate(b.scadenza),"confirmed"];
     if (b.scadenza) return ["Scadenza: " + displayDate(b.scadenza),"pending"];
@@ -40,12 +41,27 @@ window.PfiBeta = (() => {
     if (!url?.startsWith("https://")) return "";
     return ' <a href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+escape(label)+'</a>';
   }
+  function termStatus(t, now=Date.now()){
+    if(t.verificaSospesa || !t.scadenza) return "Termine da verificare";
+    if(!t.oraVerificata) return "Scadenza indicata: "+dayOnly(t.scadenza)+" (orario da verificare)";
+    return (now>=Date.parse(t.scadenza) ? "Termine trascorso: " : "Scadenza indicata: ")+displayDate(t.scadenza);
+  }
   function callInfo(row, profile){
     const found = offers(row);
-    if (!found.length) return '<div class="callInfo small"><span class="statusTag pending">Bando da verificare</span>'+officialLink(profile?.paginaPFI,"Pagina PFI")+'</div>';
+    const key = normalized(row.universita);
+    const pages = (bandi.pagineAteneo||[]).filter(p => key===p.istituzione);
+    const terms = (bandi.scadenzeAteneo||[]).filter(t => key===t.istituzione);
+    if (!found.length) {
+      const page = pages[0];
+      const details=terms.map(t=>'<div class="small"><strong>'+escape(t.percorso)+'</strong><br>'+escape(termStatus(t))+'</div>').join("");
+      return '<div class="callInfo small"><span class="statusTag pending">'+(page?"Avvisi ateneo · verifica classe e percorso":"Bando da verificare")+'</span>'+officialLink(page?.fonte||profile?.paginaPFI,page?"Bandi e avvisi ufficiali":"Pagina PFI")+details+'</div>';
+    }
     return found.map(b => {
       const [label, kind] = status(b);
-      return '<div class="callInfo small"><strong>'+escape(b.titolo)+'</strong><br><span class="statusTag '+kind+'">'+escape(label)+'</span>'+officialLink(b.fonte,b.bandoOriginario ? "Proroga" : "Bando ufficiale")+officialLink(b.bandoOriginario,"Bando originario")+'</div>';
+      const allocation=b.postiBando?.[row.cdc];
+      const counts=allocation?'<br><span class="small">Posti a bando: '+escape(allocation[0])+' (PF60: '+escape(allocation[1])+', PF30 riservato: '+escape(allocation[2])+', PF60 IeFP: '+escape(allocation[3])+')</span>':'';
+      const extra=b.avvisiSuccessivi?.map(n=>'<br>'+officialLink(n.url,n.titolo)).join("")||"";
+      return '<div class="callInfo small"><strong>'+escape(b.titolo)+'</strong><br><span class="statusTag '+kind+'">'+escape(label)+'</span>'+officialLink(b.fonte,b.bandoOriginario ? "Proroga" : "Bando ufficiale")+officialLink(b.documento,"PDF del bando")+officialLink(b.bandoOriginario,"Bando originario")+counts+extra+'</div>';
     }).join("");
   }
   function beginResults(){available.clear();}
@@ -121,8 +137,18 @@ window.PfiBeta = (() => {
     const notices = Array.isArray(bandi.avvisi) ? bandi.avvisi.filter(a =>
       typeof a?.url === "string" && a.url.startsWith("https://") && typeof a.titolo === "string") : [];
     $("betaNotices").hidden = notices.length === 0;
-    $("betaNoticesList").innerHTML = notices.map(a =>
-      "<li>"+escape(a.fonte)+" ·"+officialLink(a.url,a.titolo)+"</li>").join("");
+    const coverage=bandi.copertura;
+    if(coverage) $("bandoCoverage").textContent=coverage.senzaErrori+" fonti senza errori su "+coverage.fonti+"; "+coverage.parziali+" con controllo PDF a rotazione. La copertura non è esaustiva a livello nazionale.";
+    const order=["Proroga / riapertura","Rettifica / integrazione","Bando","Graduatorie / esiti","Pagina ufficiale","Documento ufficiale"];
+    const classified=notices.map(n=>({...n,categoria:order.includes(n.categoria)?n.categoria:"Documento ufficiale"}));
+    $("betaNoticesList").innerHTML = order.map(category=>{
+      const group=classified.filter(a=>a.categoria===category);
+      if(!group.length)return "";
+      return '<li><strong>'+escape(category)+' ('+group.length+')</strong><ul>'+group.map(a=>'<li>'+escape(a.fonte)+' ·'+officialLink(a.url,a.titolo)+'</li>').join("")+'</ul></li>';
+    }).join("");
+    const termEntries=(bandi.scadenzeAteneo||[]).filter(t=>t.fonte?.startsWith("https://"));
+    $("betaDeadlines").hidden=termEntries.length===0;
+    $("betaDeadlinesList").innerHTML=termEntries.map(t=>'<li><strong>'+escape(t.ateneo)+'</strong> · '+escape(t.percorso)+' — '+escape(termStatus(t))+officialLink(t.fonte,"Fonte ufficiale")+'</li>').join("");
   }
   async function readBandi(url){
     const response = await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(6000)});

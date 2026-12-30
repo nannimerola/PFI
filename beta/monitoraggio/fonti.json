@@ -1,11 +1,246 @@
 [
- {"nome":"MUR · D.M. 1611 e Allegato A","url":"https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-1611-del-26-11-2026","settore":"mur"},
- {"nome":"Tor Vergata · TLC","url":"https://teachinglearningcenter.uniroma2.it/pfi/","settore":"ateneo"},
- {"nome":"Tor Vergata · Bandi TLC","url":"https://teachinglearningcenter.uniroma2.it/bandi-accesso-graduatorie-e-attivita-didattiche/","settore":"ateneo"},
- {"nome":"Sapienza · TLC 2026/27","url":"https://tlc-s.web.uniroma1.it/index.php/it/percorsi-formazione-insegnanti-aa-20262027","settore":"ateneo"},
- {"nome":"Link Campus · PFI 2026/27","url":"https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27","settore":"ateneo"},
- {"nome":"UniCamillus · PFI Lazio","url":"https://unicamillus.org/corsi/formazione-insegnanti/60-30-cfu-dpcm/","settore":"ateneo"},
- {"nome":"eCampus · PFI 2026/27","url":"https://www.uniecampus.it/didattica/formazione-post-lauream-mondo-scuola-e-percorsi-abilitanti-docenti/percorsi-abilitanti-di-formazione-iniziale-degli-insegnanti-dpcm-4/8/23","settore":"ateneo"},
- {"nome":"Orizzonte Scuola · Elenco bandi 2026/27","url":"https://www.orizzontescuola.it/percorsi-abilitanti-iv-ciclo-2026-27-ecco-le-pagine-delle-universita/","settore":"elenco"},
- {"nome":"Orizzonte Scuola · Diventare insegnanti","url":"https://www.orizzontescuola.it/diventareinsegnanti/","settore":"notizie"}
+  {
+    "nome": "MUR · D.M. 1611 e Allegato A",
+    "url": "https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-1611-del-26-11-2026",
+    "settore": "mur"
+  },
+  {
+    "nome": "Tor Vergata · TLC",
+    "url": "https://teachinglearningcenter.uniroma2.it/pfi/",
+    "settore": "ateneo"
+  },
+  {
+    "nome": "Tor Vergata · Bandi TLC",
+    "url": "https://teachinglearningcenter.uniroma2.it/bandi-accesso-graduatorie-e-attivita-didattiche/",
+    "settore": "ateneo"
+  },
+  {
+    "nome": "Sapienza · TLC 2026/27",
+    "url": "https://tlc-s.web.uniroma1.it/index.php/it/percorsi-formazione-insegnanti-aa-20262027",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidiromalasapienza",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Link Campus · PFI 2026/27",
+    "url": "https://www.unilink.it/didattica/percorsi-formativi-abilitanti-60-30-36cfu-aa26-27",
+    "settore": "ateneo"
+  },
+  {
+    "nome": "UniCamillus · PFI Lazio",
+    "url": "https://unicamillus.org/corsi/formazione-insegnanti/60-30-cfu-dpcm/",
+    "settore": "ateneo"
+  },
+  {
+    "nome": "eCampus · PFI 2026/27",
+    "url": "https://www.uniecampus.it/didattica/formazione-post-lauream-mondo-scuola-e-percorsi-abilitanti-docenti/percorsi-abilitanti-di-formazione-iniziale-degli-insegnanti-dpcm-4/8/23",
+    "settore": "ateneo"
+  },
+  {
+    "nome": "Orizzonte Scuola · Elenco bandi 2026/27",
+    "url": "https://www.orizzontescuola.it/percorsi-abilitanti-iv-ciclo-2026-27-ecco-le-pagine-delle-universita/",
+    "settore": "elenco"
+  },
+  {
+    "nome": "Orizzonte Scuola · Diventare insegnanti",
+    "url": "https://www.orizzontescuola.it/diventareinsegnanti/",
+    "settore": "notizie"
+  },
+  {
+    "nome": "Tor Vergata · Bando PFI 60/30 2026/27",
+    "url": "https://teachinglearningcenter.uniroma2.it/bando-di-ammissione-ai-percorsi-di-formazione-iniziale-a-a-2026-2027/",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidiromatorvergata",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Roma Tre · PeF 2026/27",
+    "url": "https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidiromatre",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60 / PF30 riservato",
+        "pattern": "Termini presentazione domande: dalle ore \\d{1,2}[:.]\\d{2} del \\d{1,2} dicembre alle ore (?P<ora>\\d{1,2}[:.]\\d{2}) del (?P<giorno>\\d{1,2}) (?P<mese>dicembre)",
+        "anno": 2026
+      },
+      {
+        "percorso": "PF30/36 completamento e art. 13",
+        "pattern": "Termini presentazione domande: dalle ore \\d{1,2}[:.]\\d{2} del \\d{1,2} dicembre alle ore (?P<ora>\\d{1,2}[:.]\\d{2}) dell[’\\u0027](?P<giorno>\\d{1,2}) (?P<mese>gennaio)",
+        "anno": 2027
+      }
+    ]
+  },
+  {
+    "nome": "Molise · Formazione iniziale docenti",
+    "url": "https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidelmolise",
+    "pagina_ciclo": false,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60, PF30 riservato e completamento",
+        "pattern": "Le iscrizioni alla selezione si apriranno il giorno \\d{1,2} [a-z]+ 2026 e si chiuderanno inderogabilmente alle ore (?P<ora>\\d{1,2}[:.]\\d{2}) del (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      }
+    ]
+  },
+  {
+    "nome": "Chieti-Pescara · CAMAFI",
+    "url": "https://www.unich.it/didattica/post-lauream/formazione-insegnanti/camafi",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudigdannunziochietipescara",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Napoli Federico II · CIFI 2026/27",
+    "url": "https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidinapolifedericoii",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60/PF30 riservato e percorsi in soprannumero",
+        "pattern": "Procedura disponibile fino alle ore (?P<ora>\\d{1,2}[:.]\\d{2}) del (?P<giorno>\\d{1,2})/01/(?P<anno>2027)",
+        "mese": "gennaio"
+      }
+    ]
+  },
+  {
+    "nome": "Napoli L’Orientale · Bando 2026/27",
+    "url": "https://www.unior.it/it/bandi-e-concorsi/decreto-bando-percorsi-abilitanti-30-e-60-cfu-aa-2026-2027",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidinapolilorientale",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Camerino · Percorsi abilitanti 2026/27",
+    "url": "https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidicamerino",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60 / PF30 — solo posti residui",
+        "pattern": "riapertura delle candidature per i posti residui\\s*[-–]\\s*scadenza (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      },
+      {
+        "percorso": "PF30/36 completamento",
+        "pattern": "36 e 30 CFU di completamento\\s*\\|\\s*scadenza (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      },
+      {
+        "percorso": "PF30 art. 13",
+        "pattern": "30 CFU,? ex art\\.\\s*13\\s*\\|\\s*scadenza (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      }
+    ]
+  },
+  {
+    "nome": "Parma · Bando PF60 2026/27",
+    "url": "https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/bando-di-ammissione-aa-20262027/535/",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidiparma",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Siena · Bandi 2026/27",
+    "url": "https://www.unisi.it/unisilife/notizie/aperti-i-bandi-i-percorsi-abilitanti-2026-2027",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidisiena",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Foggia · Percorsi 2026/27",
+    "url": "https://www.unifg.it/en/node/7938",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidifoggia",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60, PF30 e PF36",
+        "pattern": "dalle ore \\d{1,2}[:.]\\d{2} del \\d{1,2} [a-z]+ 2026 fino alle ore (?P<ora>\\d{1,2}[:.]\\d{2}) del (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      }
+    ]
+  },
+  {
+    "nome": "Modena e Reggio Emilia · Bando 2026/27",
+    "url": "https://www.unimo.it/it/ateneo/bandi/bando-percorsi-abilitanti-insegnanti-aa-2026-2027",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidimodenaereggioemilia",
+    "pagina_ciclo": true,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Pegaso · Percorsi abilitanti 2026/27",
+    "url": "https://www.unipegaso.it/percorsi-abilitanti-insegnanti-60-30-36-cfu",
+    "settore": "ateneo",
+    "istituzione": "universitatelematicapegaso",
+    "pagina_ciclo": false,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60 / PF30 riservato",
+        "pattern": "Percorso di Tipo A \\(60 CFU/CFA\\)\\s*[-–]\\s*Allegato 1 entro le ore (?P<ora>\\d{1,2}[:.]\\d{2}) del (?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      },
+      {
+        "percorso": "PF30/36 completamento",
+        "pattern": "Percorso di Tipo B \\(30 CFU/CFA\\)\\s*[-–]\\s*Allegato 2 entro le ore (?P<ora>\\d{1,2}[:.]\\d{2}) dell[’\\u0027](?P<giorno>\\d{1,2})\\s+(?P<mese>[a-z]+)\\s+(?P<anno>202[67])"
+      }
+    ]
+  },
+  {
+    "nome": "Firenze · Formazione insegnanti",
+    "url": "https://www.unifi.it/it/studia-con-noi/dopo-la-laurea/formazione-continua-e-percorsi-insegnanti/formazione-insegnanti-1",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidifirenze",
+    "pagina_ciclo": false,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Tuscia · PF60",
+    "url": "https://www.unitus.it/post-laurea/unitus-per-insegnamento/percorso-formativo-abilitante-da-60-cfu/",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidellatuscia",
+    "pagina_ciclo": false,
+    "max_pdf": 3
+  },
+  {
+    "nome": "Siena · Selezione PFI 2026/27",
+    "url": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-3",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidisiena",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF60, PF30 e PF36",
+        "pattern": "Le iscrizioni alla selezione si aprono venerdì \\d{1,2} dicembre 2026 alle ore \\d{1,2}[:.]\\d{2} e si chiudono lunedì (?P<giorno>\\d{1,2}) (?P<mese>gennaio) alle ore (?P<ora>\\d{1,2}[:.]\\d{2})",
+        "anno": 2027
+      }
+    ]
+  },
+  {
+    "nome": "Siena · Art. 13 2026/27",
+    "url": "https://www.unisi.it/didattica/formazione-insegnanti/percorsi-universitari-e-accademici-di-formazione-iniziale-degli-insegnanti-60-36-30-12",
+    "settore": "ateneo",
+    "istituzione": "universitadeglistudidisiena",
+    "pagina_ciclo": true,
+    "max_pdf": 3,
+    "termini": [
+      {
+        "percorso": "PF30 art. 13 — preiscrizione",
+        "pattern": "La pre-iscrizione è possibile dalle ore \\d{1,2}[:.]\\d{2} del giorno \\d{1,2} dicembre 2026 entro e non oltre le ore (?P<ora>\\d{1,2}[:.]\\d{2}) del giorno (?P<giorno>\\d{1,2}) (?P<mese>[a-z]+) (?P<anno>2027)"
+      }
+    ]
+  }
 ]
