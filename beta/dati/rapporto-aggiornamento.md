@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
+Controllo eseguito il 31/12/2026 alle 00:28 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -15,6 +15,7 @@ Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
 - Roma Tre · PeF 2026/27 · PF60 / PF30 riservato: 2026-12-21T12:00:00+01:00 <https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/>
 - Roma Tre · PeF 2026/27 · PF30/36 completamento e art. 13: 2027-01-11T12:00:00+01:00 <https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/>
 - Molise · Formazione iniziale docenti · PF60, PF30 riservato e completamento: 2027-01-15T12:00:00+01:00 <https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti>
+- Napoli Federico II · CIFI 2026/27 · PF60/PF30 riservato e percorsi in soprannumero: 2027-01-15T14:00:00+01:00 <https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27>
 - Camerino · Percorsi abilitanti 2026/27 · PF60 / PF30 — solo posti residui: 2027-01-15 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
 - Camerino · Percorsi abilitanti 2026/27 · PF30/36 completamento: 2027-01-29 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
 - Camerino · Percorsi abilitanti 2026/27 · PF30 art. 13: 2027-01-29 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
@@ -26,7 +27,7 @@ Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-83 documenti, di cui 42 nuovi rispetto al rapporto precedente.
+87 documenti, di cui 4 nuovi rispetto al rapporto precedente.
 
 - Camerino · Percorsi abilitanti 2026/27 · Consulta le graduatorie provvisorie <https://www.unicam.it/bandi/2026/bando-202627-formazione-iniziale-e-abilitazione-dei-docenti-delle-scuole-secondarie-di>
 - Camerino · Percorsi abilitanti 2026/27 · Esiti della prima fase di ammissione e riapertura delle candidature per i posti residui <https://www.unicam.it/sites/default/files/documenti-pag/2026/Esiti%20della%20prima%20fase%20di%20ammissione%20e%20riapertura%20delle%20candidature%20per%20i%20posti%20residui%20-%20.pdf>
@@ -82,6 +83,10 @@ Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
 - Modena e Reggio Emilia · Bando 2026/27 · Bando selezione Percorsi abilitanti IV edizione <https://www.unimo.it/sites/default/files/2026-12/bandopercorsiabilitanti20262027_firmato%20e%20prot.pdf>
 - Modena e Reggio Emilia · Bando 2026/27 · Cambia idea sui cookie <https://www.unimo.it/it/ateneo/bandi/bando-percorsi-abilitanti-insegnanti-aa-2026-2027>
 - Molise · Formazione iniziale docenti · Pagina di riferimento dell’ateneo <https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti>
+- Napoli Federico II · CIFI 2026/27 · Bando <https://www.unina.it/documents/d/guest/26-27_soprannumerari_bando>
+- Napoli Federico II · CIFI 2026/27 · Bando <https://www.unina.it/documents/d/guest/26-27_PFI_ord_riserv_bando>
+- Napoli Federico II · CIFI 2026/27 · Pagina di riferimento dell’ateneo <https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27>
+- Napoli Federico II · CIFI 2026/27 · Rettifica <https://www.unina.it/documents/d/guest/26-27_PFI_ord_riserv_bando_rettifica>
 - Napoli L’Orientale · Bando 2026/27 · F. Decreto e Bando Percorsi abilitanti da 30 e 60 CFU a.a. 2026 2027 (1).pdf <https://www.unior.it/sites/default/files/2026-12/F.%20Decreto%20e%20Bando%20Percorsi%20abilitanti%20da%2030%20e%2060%20CFU%20a.a.%202026%202027%20%281%29_0.pdf>
 - Napoli L’Orientale · Bando 2026/27 · Rivedi le tue scelte sui cookie <https://www.unior.it/it/bandi-e-concorsi/decreto-bando-percorsi-abilitanti-30-e-60-cfu-aa-2026-2027>
 - Parma · Bando PF60 2026/27 · Bandi e ammissioni <https://www.formazioneinsegnanti.unipr.it/percorsi-abilitanti/pf60/bandi-di-ammissione-pf60/320/>
@@ -114,7 +119,7 @@ Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
 
 ## Copertura delle fonti
 
-15 fonti senza errori registrati su 25.
+16 fonti senza errori registrati su 25.
 - Link Campus · PFI 2026/27 · Controllo a rotazione: fino a 12 dei 31 PDF collegati per esecuzione.
 - UniCamillus · PFI Lazio · Controllo a rotazione: fino a 12 dei 83 PDF collegati per esecuzione.
 - eCampus · PFI 2026/27 · Controllo a rotazione: fino a 12 dei 47 PDF collegati per esecuzione.
@@ -123,8 +128,6 @@ Controllo eseguito il 30/12/2026 alle 20:15 (ora italiana).
 - Pegaso · Percorsi abilitanti 2026/27 · Controllo a rotazione: fino a 3 dei 28 PDF collegati per esecuzione.
 - Firenze · Formazione insegnanti · Controllo a rotazione: fino a 3 dei 30 PDF collegati per esecuzione.
 - Tuscia · PF60 · Controllo a rotazione: fino a 3 dei 127 PDF collegati per esecuzione.
-- Napoli Federico II · CIFI 2026/27 · HTTP Error 503: Service Unavailable
 - Siena · Selezione PFI 2026/27 · Controllo a rotazione: fino a 3 dei 4 PDF collegati per esecuzione.
-- Siena · Selezione PFI 2026/27 · PDF non verificato: https://www.mur.gov.it/sites/default/files/2026-11/Allegato%20B_decreto%20autorizzazione%20posti%202026.pdf (<urlopen error timed out>)
 
 Le fonti giornalistiche servono alla scoperta. Le pagine senza estrazione strutturata alimentano l’elenco dei documenti ufficiali. I posti autorizzati dell’Allegato A restano nel database ministeriale originale.
