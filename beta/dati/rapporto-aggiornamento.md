@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 31/12/2026 alle 00:28 (ora italiana).
+Controllo eseguito il 31/12/2026 alle 00:43 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -27,7 +27,7 @@ Controllo eseguito il 31/12/2026 alle 00:28 (ora italiana).
 
 ## Documenti ufficiali individuati
 
-87 documenti, di cui 4 nuovi rispetto al rapporto precedente.
+87 documenti, di cui 0 nuovi rispetto al rapporto precedente.
 
 - Camerino · Percorsi abilitanti 2026/27 · Consulta le graduatorie provvisorie <https://www.unicam.it/bandi/2026/bando-202627-formazione-iniziale-e-abilitazione-dei-docenti-delle-scuole-secondarie-di>
 - Camerino · Percorsi abilitanti 2026/27 · Esiti della prima fase di ammissione e riapertura delle candidature per i posti residui <https://www.unicam.it/sites/default/files/documenti-pag/2026/Esiti%20della%20prima%20fase%20di%20ammissione%20e%20riapertura%20delle%20candidature%20per%20i%20posti%20residui%20-%20.pdf>
