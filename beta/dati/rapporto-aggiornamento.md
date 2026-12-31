@@ -1,6 +1,6 @@
 # Rapporto aggiornamento automatico PFI · beta
 
-Controllo eseguito il 31/12/2026 alle 15:41 (ora italiana).
+Controllo eseguito il 01/01/2027 alle 00:42 (ora italiana).
 
 ## Bandi nelle schede di ricerca
 
@@ -15,7 +15,7 @@ Controllo eseguito il 31/12/2026 alle 15:41 (ora italiana).
 - Roma Tre · PeF 2026/27 · PF60 / PF30 riservato: 2026-12-21T12:00:00+01:00 <https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/>
 - Roma Tre · PeF 2026/27 · PF30/36 completamento e art. 13: 2027-01-11T12:00:00+01:00 <https://portalestudente.uniroma3.it/dopo-la-laurea/formazione-insegnanti/percorsi-di-formazione-iniziale-dei-docenti-delle-scuole-secondarie-di-primo-e-secondo-grado-di-cui-al-d-p-c-m-4-agosto-2023-2/percorsi-di-formazione-iniziale-dei-docenti-a-a-2026-2027/>
 - Molise · Formazione iniziale docenti · PF60, PF30 riservato e completamento: 2027-01-15T12:00:00+01:00 <https://www3.unimol.it/didattica/percorsi_formazione_iniziale_docenti>
-- Napoli Federico II · CIFI 2026/27 · PF60/PF30 riservato e percorsi in soprannumero: da verificare <https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27>
+- Napoli Federico II · CIFI 2026/27 · PF60/PF30 riservato e percorsi in soprannumero: 2027-01-15T14:00:00+01:00 <https://www.unina.it/it/didattica/post-laurea/percorsi-formativi-abilitazione-insegnamento/2026-27>
 - Camerino · Percorsi abilitanti 2026/27 · PF60 / PF30 — solo posti residui: 2027-01-15 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
 - Camerino · Percorsi abilitanti 2026/27 · PF30/36 completamento: 2027-01-29 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
 - Camerino · Percorsi abilitanti 2026/27 · PF30 art. 13: 2027-01-29 <https://www.unicam.it/laureato/didattica-post-laurea/percorsi-abilitanti-di-formazione-iniziale-di-30-cfu-60-cfu-e-36-cfu>
@@ -119,13 +119,12 @@ Controllo eseguito il 31/12/2026 alle 15:41 (ora italiana).
 
 ## Copertura delle fonti
 
-15 fonti senza errori registrati su 25.
+16 fonti senza errori registrati su 25.
 - Link Campus · PFI 2026/27 · Controllo a rotazione: fino a 12 dei 31 PDF collegati per esecuzione.
 - UniCamillus · PFI Lazio · Controllo a rotazione: fino a 12 dei 83 PDF collegati per esecuzione.
 - eCampus · PFI 2026/27 · Controllo a rotazione: fino a 12 dei 47 PDF collegati per esecuzione.
 - Roma Tre · PeF 2026/27 · Controllo a rotazione: fino a 3 dei 9 PDF collegati per esecuzione.
 - Chieti-Pescara · CAMAFI · Controllo a rotazione: fino a 3 dei 13 PDF collegati per esecuzione.
-- Napoli Federico II · CIFI 2026/27 · Remote end closed connection without response
 - Pegaso · Percorsi abilitanti 2026/27 · Controllo a rotazione: fino a 3 dei 28 PDF collegati per esecuzione.
 - Firenze · Formazione insegnanti · Controllo a rotazione: fino a 3 dei 30 PDF collegati per esecuzione.
 - Tuscia · PF60 · Controllo a rotazione: fino a 3 dei 127 PDF collegati per esecuzione.
